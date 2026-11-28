@@ -13,9 +13,23 @@ function Hero() {
             <h1 id="hero-title">Competenze reali<br/>per un mondo<br/><span>che cambia.</span></h1>
             <p className="hero-description">Evocons Academy è lo spazio di formazione dedicato a professionisti, studenti e appassionati che vogliono acquisire competenze concrete nell'intelligenza artificiale e nelle tecnologie digitali.</p>
             <div className="hero-actions">
-              <a href="#corsi" className="button button-primary">Scopri i corsi <ArrowRight size={18}/></a>
-              <a href="#metodo" className="button button-outline">Come funziona <ArrowUpRight size={17}/></a>
-            </div>
+  <a href="#corsi" className="button button-primary">
+    Scopri i corsi <ArrowRight size={18}/>
+  </a>
+
+  {import.meta.env.DEV ? (
+    <a
+      href={withUtm('/orientamento/')}
+      className="button button-outline"
+    >
+      Trova il tuo percorso <ArrowRight size={18}/>
+    </a>
+  ) : (
+    <a href="#metodo" className="button button-outline">
+      Come funziona <ArrowUpRight size={17}/>
+    </a>
+  )}
+</div>
             <div className="hero-highlights" aria-label="Caratteristiche della formazione">
               <div><MonitorPlay size={22}/><span>Lezioni online<br/>in diretta</span></div>
               <div><Users size={22}/><span>Docenti<br/>esperti</span></div>

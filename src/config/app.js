@@ -57,7 +57,10 @@ export const courseSlug = pathname.match(/^\/corsi\/([a-z0-9-]+)$/)?.[1] ?? null
 export const isCoursePage = courseSlug !== null;
 export const isInterestPage = pathname === '/manifestazione-interesse';
 export const isPrivacyPage = pathname === '/privacy';
-export const isInnerPage = isCoursePage || isInterestPage || isPrivacyPage;
+export const isOrientationPage = pathname === '/orientamento';
+
+export const isInnerPage =
+  isCoursePage || isInterestPage || isPrivacyPage || isOrientationPage;
 export const interestUrl = courseSlug
   ? withUtm(`/manifestazione-interesse?corso=${encodeURIComponent(courseSlug)}`)
   : '/#corsi';
