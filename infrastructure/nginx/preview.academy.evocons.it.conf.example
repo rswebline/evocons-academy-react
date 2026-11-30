@@ -1,0 +1,57 @@
+# 'map' belongs in http context. Review include order and TLS/access settings.
+map $request_uri $academy_preview_api_path {
+    default 0;
+    ~^/api/academy/courses$ 1;
+    ~^/api/academy/courses/[a-z0-9-]+/(details|modules|image|hero-image|overview-image|outcomes-image)$ 1;
+    # Public upstream verified with GET and HEAD. Recheck before activation.
+    ~^/api/academy/courses/[a-z0-9-]+/editions$ 1;
+    "~^/api/academy/courses/[a-z0-9-]+/modules/[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}/image$" 1;
+}
+
+server {
+    listen 443 ssl;
+    server_name preview.academy.evocons.it;
+    # Mandatory site-specific files, owned and provisioned by the Product Owner.
+    include /etc/nginx/academy-preview/tls.conf;
+    # Require HTTP Basic auth with a dedicated preview-only password file.
+    auth_basic "Academy preview";
+    auth_basic_user_file /etc/nginx/academy-preview/htpasswd;
+
+    root /var/www/academy-preview-releases-v2/current;
+    add_header X-Robots-Tag "noindex, nofollow" always;
+    add_header Content-Security-Policy "connect-src 'self'; form-action 'none'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'" always;
+
+    location = /api { return 404; }
+    location ~ ^/(admin|items|users|roles|permissions|auth|server)(/|$) { return 404; }
+    location ^~ /api/ {
+        if ($academy_preview_api_path = 0) { return 404; }
+        error_page 405 = @academy_preview_method_denied;
+        if ($request_method !~ ^(GET|HEAD)$) { return 405; }
+
+        # Fixed upstream, canonical request URI, no identity headers or body.
+        # Confirm DNS, routing and the CA bundle path on the actual host.
+        proxy_pass https://academy.evocons.it;
+        proxy_ssl_server_name on;
+        proxy_ssl_verify on;
+        proxy_ssl_verify_depth 3;
+        proxy_ssl_trusted_certificate /etc/ssl/certs/ca-certificates.crt;
+        proxy_pass_request_headers off;
+        proxy_pass_request_body off;
+        proxy_set_header Host academy.evocons.it;
+        proxy_set_header Content-Length "";
+        proxy_hide_header Set-Cookie;
+        proxy_hide_header Location;
+        proxy_connect_timeout 5s;
+        proxy_read_timeout 15s;
+    }
+
+    location @academy_preview_method_denied {
+        add_header Allow "GET, HEAD" always;
+        add_header X-Robots-Tag "noindex, nofollow" always;
+        return 405;
+    }
+
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+}
