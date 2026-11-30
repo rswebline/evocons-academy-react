@@ -24,8 +24,8 @@ Le domande del quiz includono ID, testo, tipo di selezione, cardinalità e rispo
 
 ## Instradamento e stato delle evidenze
 
-- **Versionato.** Vite inoltra catalogo e orientamento a Directus locale. Il proxy del quiz gestisce l'autenticazione lato server. La modalità `DEV` abilita pagina e CTA. Il proxy Vite copre anche il percorso delle edizioni tramite la regola del catalogo. Le immagini richiedono URL coerenti con l'ambiente.
+- **Versionato.** Vite inoltra catalogo e orientamento a Directus locale. Il comando `npm run dev` usa il binding `127.0.0.1` dichiarato in `vite.config.js`. Il proxy del quiz gestisce l'autenticazione lato server. La modalità `DEV` abilita pagina e CTA. Il proxy Vite copre anche il percorso delle edizioni tramite la regola del catalogo. Le immagini richiedono URL coerenti con l'ambiente.
 - **Versionato.** Nginx inoltra catalogo, dettaglio, moduli, immagini e invio della manifestazione d'interesse. La route edizioni è implementata nel backend ma manca nelle regole Nginx versionate. Il draft orientamento è intenzionalmente escluso dalle route pubbliche. L'enrollment richiede una destinazione API appropriata perché il proxy Vite versionato lo esclude.
 - **Operativo dichiarato.** Lo sviluppo locale accede a Directus sul VPS tramite tunnel SSH. Non è ancora disponibile un ambiente dati di collaudo isolato.
-- **Operativo verificato.** Nessuna evidenza runtime raccolta per questo documento.
+- **Verificato in locale (T.01d).** Il listener Vite è risultato limitato a `127.0.0.1` con il comando npm su una porta alternativa. La prova ha verificato il socket senza inviare richieste a Directus.
 - **Da verificare.** Revisioni distribuite, mapping edizioni, configurazione di sviluppo e collaudo, origini ammesse per enrollment, versione dell'informativa e schema Directus effettivo. Usa configurazioni di test e dati fittizi.
