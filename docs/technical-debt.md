@@ -30,3 +30,10 @@ Inventario dei file di progetto, escluse dipendenze, output della build frontend
 | Copie Directus versionate | `infrastructure/directus/academy-catalog/` e `infrastructure/directus/academy-enrollment/`, inclusi i manifest. La fonte autorevole è il repository API. |
 
 Proposta di pulizia. Verificare riferimenti nel codice, nelle procedure e nei pacchetti di rilascio. Dopo approvazione, archiviare fuori dal repository gli eventuali file ancora utili e rimuovere i backup, lo ZIP e le copie Directus prive di consumatori. Concordare con il proprietario il trattamento dei backup locali.
+
+## Backlog H.01
+
+| Voce | Evidenza e criterio di completamento |
+| --- | --- |
+| Sforamento orizzontale a 320 px in «Perché Academy» | Riprodotto in Chrome anche sulla baseline precedente a H.01. Correggere il layout del blocco e verificare che la homepage non abbia scorrimento orizzontale a 320 px, mantenendo la resa alle larghezze maggiori. |
+| Attivazione delle CTA «Trova il tuo percorso» | Header e Hero mantengono le CTA disabilitate nelle build pubbliche. Attivarle dopo l'approvazione del flusso pubblico di orientamento, con una destinazione disponibile e verifiche su accessibilità, navigazione e parametri UTM. Preservare le versioni del quiz e l'accesso riservato alle API draft. |
