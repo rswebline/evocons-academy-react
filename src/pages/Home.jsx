@@ -1,54 +1,15 @@
 import React from 'react';
-import { ArrowRight, ArrowUpRight, BookOpen, ChartNoAxesCombined, GraduationCap, Menu, MonitorPlay, Sparkles, Users, X, Lightbulb, BriefcaseBusiness, Clock3, Code2, Workflow, Target, Laptop, MapPin, CheckCircle2, CalendarDays } from 'lucide-react';
+import { ArrowRight, GraduationCap, MonitorPlay, Users, Lightbulb, BriefcaseBusiness, Clock3, Code2, Workflow, Target, Laptop, MapPin, CheckCircle2, CalendarDays } from 'lucide-react';
 import { API_BASE_URL, contactUrl, COURSE_CATEGORY_LABELS, withUtm } from '../config/app';
 import { formatEditionDate, fetchEditions } from '../services/editions';
+import HomeHero from '../components/home/HomeHero';
+import MarketScenario from '../components/home/MarketScenario';
 
-function Hero() {
+function Home() {
   return (
     <main id="home">
-      <section className="hero" aria-labelledby="hero-title">
-        <div className="container hero-grid">
-          <div className="hero-copy">
-            <p className="eyebrow">FORMAZIONE TECH PER IL TUO FUTURO</p>
-            <h1 id="hero-title">Competenze reali<br/>per un mondo<br/><span>che cambia.</span></h1>
-            <p className="hero-description">Evocons Academy è lo spazio di formazione dedicato a professionisti, studenti e appassionati che vogliono acquisire competenze concrete nell'intelligenza artificiale e nelle tecnologie digitali.</p>
-            <div className="hero-actions">
-  <a href="#corsi" className="button button-primary">
-    Scopri i corsi <ArrowRight size={18}/>
-  </a>
-
-  {import.meta.env.DEV ? (
-    <a
-      href={withUtm('/orientamento/')}
-      className="button button-outline"
-    >
-      Trova il tuo percorso <ArrowRight size={18}/>
-    </a>
-  ) : (
-    <a href="#metodo" className="button button-outline">
-      Come funziona <ArrowUpRight size={17}/>
-    </a>
-  )}
-</div>
-            <div className="hero-highlights" aria-label="Caratteristiche della formazione">
-              <div><MonitorPlay size={22}/><span>Lezioni online<br/>in diretta</span></div>
-              <div><Users size={22}/><span>Docenti<br/>esperti</span></div>
-              <div><ChartNoAxesCombined size={22}/><span>Approccio<br/>pratico</span></div>
-            </div>
-          </div>
-          <div className="hero-visual" aria-label="Illustrazione della formazione digitale">
-            <div className="visual-glow"/>
-            <div className="visual-arch"/>
-            <div className="visual-photo">
-              <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=1100&q=85" alt="Professionista sorridente in un ambiente di lavoro" />
-            </div>
-            <div className="floating-card floating-card-top"><span className="floating-icon"><Sparkles size={22}/></span><span>Impara oggi.<br/>Cresci domani.</span></div>
-            <div className="floating-card floating-card-left"><BookOpen size={27}/></div>
-            <div className="floating-card floating-card-bottom"><span className="floating-icon"><GraduationCap size={22}/></span><span>Competenze<br/>da applicare.</span></div>
-            <p className="visual-note">Trasforma le tue competenze<br/>in nuove opportunità <span>↗</span></p>
-          </div>
-        </div>
-      </section>
+      <HomeHero />
+      <MarketScenario />
       <WhyAcademy/>
       <Courses/>
       <Audience/>
@@ -241,4 +202,4 @@ function Method(){
 
 function FinalCta(){return <section className="final-cta-section"><div className="container final-cta"><div><p className="eyebrow">DA DOVE COMINCIARE?</p><h2>Ogni percorso inizia<br/>da una scelta concreta.</h2><p>Confronta le proposte e individua quella più vicina ai tuoi obiettivi.</p></div><a href="#corsi" className="button final-cta-button">Confronta i corsi <ArrowRight size={18}/></a></div></section>}
 
-export default Hero;
+export default Home;

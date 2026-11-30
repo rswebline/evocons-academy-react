@@ -1,8 +1,9 @@
 import React from 'react';
-import { ArrowRight, ArrowUpRight, BookOpen, ChartNoAxesCombined, GraduationCap, Menu, MonitorPlay, Sparkles, Users, X, Lightbulb, BriefcaseBusiness, Clock3, Code2, Workflow, Target, Laptop, MapPin, CheckCircle2, CalendarDays } from 'lucide-react';
+import { ArrowRight, Menu, X } from 'lucide-react';
 import { isInnerPage, withUtm } from '../config/app';
+import HomeHeader from './home/HomeHeader';
 
-function Header() {
+function InnerHeader() {
   const [open, setOpen] = React.useState(false);
   return (
     <header className="site-header">
@@ -23,4 +24,6 @@ function Header() {
   );
 }
 
-export default Header;
+export default function Header() {
+  return isInnerPage ? <InnerHeader /> : <HomeHeader />;
+}
