@@ -4,14 +4,29 @@ import { API_BASE_URL, contactUrl, COURSE_CATEGORY_LABELS, withUtm } from '../co
 import { formatEditionDate, fetchEditions } from '../services/editions';
 import HomeHero from '../components/home/HomeHero';
 import MarketScenario from '../components/home/MarketScenario';
+import CareerProfiles from '../components/home/CareerProfiles';
+import OrientationBanner from '../components/home/OrientationBanner';
+import TrainingOffer from '../components/home/TrainingOffer';
 
 function Home() {
+  const [selectedArea, setSelectedArea] = React.useState('all');
+  const catalogRef = React.useRef(null);
+
+  function openCatalog(area) {
+    setSelectedArea(area);
+    catalogRef.current?.focus({ preventScroll: true });
+    catalogRef.current?.scrollIntoView();
+  }
+
   return (
     <main id="home">
       <HomeHero />
       <MarketScenario />
+      <CareerProfiles />
+      <OrientationBanner />
+      <TrainingOffer onSelectDiscipline={openCatalog} />
       <WhyAcademy/>
-      <Courses/>
+      <Courses selectedArea={selectedArea} setSelectedArea={setSelectedArea} catalogRef={catalogRef} />
       <Audience/>
       <Method/>
       <FinalCta/>
@@ -77,12 +92,11 @@ function normalizedCategory(category) {
   return category;
 }
 
-function Courses(){
+function Courses({ selectedArea, setSelectedArea, catalogRef }) {
   const [publishedCourses, setPublishedCourses] = React.useState([]);
   const [catalogStatus, setCatalogStatus] = React.useState('loading');
   const [editionsBySlug, setEditionsBySlug] = React.useState({});
   const [selectedLevel, setSelectedLevel] = React.useState('all');
-  const [selectedArea, setSelectedArea] = React.useState('all');
   const [courseAreas, setCourseAreas] = React.useState([]);
   const availableAreas = courseAreas.filter(area => publishedCourses.some(course => normalizeCourseTags(course).includes(area.value)));
   const filteredCourses = publishedCourses.filter(course => (selectedLevel === 'all' || normalizedCategory(course.category) === selectedLevel) && (selectedArea === 'all' || normalizeCourseTags(course).includes(selectedArea)));
@@ -119,7 +133,7 @@ function Courses(){
     return () => controller.abort();
   }, []);
 
-  return <section id="corsi" className="section courses-section" aria-labelledby="courses-title"><div className="container">
+  return <section id="corsi" ref={catalogRef} tabIndex={-1} className="section courses-section" aria-labelledby="courses-title"><div className="container">
     <div className="section-heading"><div><p className="eyebrow">I PERCORSI</p><h2 id="courses-title">Trova il percorso giusto per te.</h2><p>Dal primo utilizzo dell'AI alla specializzazione tecnica.</p></div><span className="section-hint">Corsi Base, Professional e Master</span></div>
     {catalogStatus === 'loading' && <p role="status">Caricamento dei corsi in corso…</p>}
     {catalogStatus === 'error' && <p role="alert">Il catalogo non è momentaneamente disponibile. Riprova più tardi.</p>}

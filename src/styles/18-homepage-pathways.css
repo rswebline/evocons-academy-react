@@ -1,0 +1,273 @@
+.academy-careers,
+.academy-offer {
+  color: #0a1429;
+}
+
+.academy-pathways-title {
+  margin: 0 0 .28em;
+  font-size: clamp(26px, 2.85vw, 46px);
+  font-weight: 850;
+  letter-spacing: -.05em;
+  line-height: 1.03;
+  text-wrap: balance;
+}
+
+.academy-pathways-intro {
+  max-width: 53ch;
+  margin: 0;
+  font-size: clamp(14px, 1.3vw, 19px);
+  line-height: 1.35;
+}
+
+.academy-careers {
+  margin-block: 8px;
+  padding-block: clamp(18px, 1.9vw, 30px);
+  background: linear-gradient(118deg, #f1f4fd, #d6e5f9);
+}
+
+.academy-career-grid,
+.academy-offer-cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(8px, 1vw, 16px);
+  margin: 13px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.academy-career-card {
+  min-width: 0;
+  padding: clamp(12px, 1.4vw, 22px);
+  border: 2px solid #fff;
+  border-radius: 12px;
+  background: var(--career-surface);
+}
+
+.academy-career-card--ai { --career-surface: #ece9fa; --career-icon: #333ed5; }
+.academy-career-card--data { --career-surface: #e4effa; --career-icon: #0867cb; }
+.academy-career-card--cyber { --career-surface: #e0f0ee; --career-icon: #087c99; }
+.academy-career-card--business { --career-surface: #f9f0e2; --career-icon: #0965a5; }
+
+.academy-career-card h3 {
+  display: flex;
+  align-items: center;
+  gap: clamp(7px, 1vw, 15px);
+  margin: 0 0 9px;
+  font-size: clamp(13px, 1.28vw, 19px);
+  letter-spacing: -.025em;
+  line-height: 1.15;
+}
+
+.academy-career-card h3 svg,
+.academy-career-message > svg {
+  flex: none;
+  width: clamp(25px, 2.9vw, 42px);
+  height: auto;
+  color: var(--career-icon, #132952);
+}
+
+.academy-career-roles {
+  display: grid;
+  justify-items: start;
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.academy-career-roles li {
+  max-width: 100%;
+  padding: 3px 9px;
+  border: 1px solid #b9cbe1;
+  border-radius: 12px;
+  background: #ffffff94;
+  font-size: clamp(12px, 1.08vw, 16px);
+  font-weight: 650;
+  line-height: 1.18;
+  overflow-wrap: anywhere;
+}
+
+.academy-career-message {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: clamp(13px, 1.6vw, 24px);
+}
+
+.academy-career-message p { margin: 0; }
+.academy-career-message p:first-child { font-size: clamp(16px, 1.65vw, 25px); }
+.academy-career-message p + p { margin-top: 3px; font-size: clamp(13px, 1.13vw, 17px); }
+
+.academy-orientation-banner {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: #fff;
+  background: linear-gradient(112deg, #142945, #132a4a);
+}
+
+.academy-orientation-photo {
+  position: absolute;
+  z-index: -2;
+  inset: 0 auto 0 0;
+  width: 35%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 58% 40%;
+}
+
+.academy-orientation-banner::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 25%, #142945 35%, transparent 58%);
+  content: '';
+}
+
+.academy-orientation-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 16px;
+  padding-block: clamp(20px, 2vw, 34px);
+  padding-left: 35.5%;
+}
+
+.academy-orientation-copy .academy-home-eyebrow { color: #fff; }
+
+.academy-orientation-steps {
+  display: grid;
+  gap: 5px;
+  margin: 11px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.academy-orientation-steps li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: clamp(13px, 1.15vw, 17px);
+  line-height: 1.25;
+}
+
+.academy-orientation-steps svg { flex: none; width: 1.2em; height: 1.2em; }
+
+.academy-orientation-cta {
+  margin-bottom: 8px;
+  background: #d7ecff;
+  color: #122744;
+}
+
+.academy-orientation-cta:disabled {
+  border-color: #9cacc1;
+  background: #bbc8da;
+  color: #364861;
+  cursor: not-allowed;
+}
+
+.academy-offer {
+  margin-top: 8px;
+  padding-block: clamp(18px, 2vw, 32px);
+  background: #fdfdfd;
+}
+
+.academy-offer-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 38%) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(12px, 2vw, 30px);
+}
+
+.academy-offer .academy-pathways-title { font-size: clamp(24px, 2.45vw, 40px); }
+
+.academy-offer-cards {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, .8fr);
+  margin: 0;
+}
+
+.academy-offer-card,
+.academy-offer-all {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid #e1e9f4;
+  border-radius: 10px;
+  background: #fff;
+  color: #0a1934;
+  cursor: pointer;
+  font-size: clamp(12px, 1.09vw, 16px);
+  font-weight: 750;
+}
+
+.academy-offer-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.95;
+  object-fit: cover;
+}
+
+.academy-offer-card span {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3px;
+  width: 100%;
+  padding: 7px;
+  text-align: left;
+}
+
+.academy-offer-card svg,
+.academy-offer-all svg { flex: none; }
+
+.academy-offer-all {
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 100px;
+  padding: 6px;
+  background: #e6f0fc;
+  line-height: 1.2;
+}
+
+.academy-offer-card:hover,
+.academy-offer-all:hover { border-color: #2755be; }
+
+.academy-offer-card:focus-visible,
+.academy-offer-all:focus-visible,
+.academy-orientation-cta:focus-visible {
+  outline: 2px solid #4278ed;
+  outline-offset: 3px;
+}
+
+@media (max-width: 900px) {
+  .academy-career-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .academy-offer-layout { grid-template-columns: 1fr; }
+  .academy-orientation-layout { grid-template-columns: 1fr; align-items: start; }
+  .academy-orientation-cta { justify-self: start; margin-bottom: 0; }
+}
+
+@media (max-width: 600px) {
+  .academy-careers .academy-pathways-title br { display: none; }
+  .academy-career-message { align-items: flex-start; }
+  .academy-orientation-photo {
+    position: static;
+    width: 100%;
+    height: auto;
+    max-height: 280px;
+    aspect-ratio: 1.78;
+    vertical-align: middle;
+  }
+  .academy-orientation-banner::before { content: none; }
+  .academy-orientation-layout { padding-left: 0; }
+  .academy-offer-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 370px) {
+  .academy-career-grid { grid-template-columns: 1fr; }
+}
