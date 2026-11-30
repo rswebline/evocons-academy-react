@@ -41,9 +41,9 @@ export default function HomeHeader() {
             ? <a href={withUtm('/orientamento/')} onClick={closeNavigation}>Orientamento</a>
             : <UnavailableItem>Orientamento</UnavailableItem>}
           <UnavailableItem disclosure>Competenze</UnavailableItem>
-          <UnavailableItem disclosure>Risorse</UnavailableItem>
-          <UnavailableItem>Sviluppo professionale</UnavailableItem>
-          <UnavailableItem disclosure>Aziende</UnavailableItem>
+          <a href="#risorse" onClick={closeNavigation}>Risorse</a>
+          <a href="#sviluppo-professionale" onClick={closeNavigation}>Sviluppo professionale</a>
+          <a href="#aziende" onClick={closeNavigation}>Aziende</a>
         </nav>
         <OrientationLink className="home-button home-button-primary home-header-cta" />
       </div>

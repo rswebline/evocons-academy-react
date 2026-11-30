@@ -10,6 +10,9 @@ import TrainingOffer from '../components/home/TrainingOffer';
 import WhyAcademy from '../components/home/WhyAcademy';
 import AcademyMethod from '../components/home/AcademyMethod';
 import AiLiteracyAssessment from '../components/home/AiLiteracyAssessment';
+import CareerDevelopment from '../components/home/CareerDevelopment';
+import EditorialResources from '../components/home/EditorialResources';
+import AcademyBusiness from '../components/home/AcademyBusiness';
 
 function Home() {
   const [selectedLevel, setSelectedLevel] = React.useState('all');
@@ -33,6 +36,9 @@ function Home() {
       <WhyAcademy />
       <AcademyMethod />
       <AiLiteracyAssessment />
+      <CareerDevelopment />
+      <EditorialResources />
+      <AcademyBusiness />
       <Courses
         selectedLevel={selectedLevel}
         setSelectedLevel={setSelectedLevel}
