@@ -33,12 +33,6 @@ function Home() {
       <CareerProfiles />
       <OrientationBanner />
       <TrainingOffer onSelectDiscipline={openCatalog} />
-      <WhyAcademy />
-      <AcademyMethod />
-      <AiLiteracyAssessment />
-      <CareerDevelopment />
-      <EditorialResources />
-      <AcademyBusiness />
       <Courses
         selectedLevel={selectedLevel}
         setSelectedLevel={setSelectedLevel}
@@ -46,6 +40,12 @@ function Home() {
         setSelectedArea={setSelectedArea}
         catalogRef={catalogRef}
       />
+      <WhyAcademy />
+      <AcademyMethod />
+      <AiLiteracyAssessment />
+      <CareerDevelopment />
+      <EditorialResources />
+      <AcademyBusiness />
       <Audience/>
       <FinalCta/>
     </main>
