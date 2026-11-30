@@ -3,3 +3,10 @@
 @media(max-width:1000px){.why-grid{gap:30px}.audience-grid{padding:40px;gap:28px}.course-grid{gap:13px}.course-body{padding:18px}.course-body h3{font-size:19px}}
 @media(max-width:720px){.section{padding:60px 0}.why-grid,.audience-grid{grid-template-columns:1fr}.benefits-grid,.audience-cards{gap:12px}.benefit-card{padding:20px}.section-heading{align-items:start;flex-direction:column}.course-grid,.method-grid{grid-template-columns:1fr}.course-art{height:180px}.audience-section{padding:0 0 60px}.audience-grid{padding:35px 24px}.method-section{padding-top:0}.final-cta-section{padding-bottom:45px}.final-cta{padding:35px 26px;flex-direction:column;align-items:flex-start}.final-cta-button{width:100%}}
 
+
+@media (max-width: 360px) {
+  #destinatari .audience-grid,
+  #destinatari .audience-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

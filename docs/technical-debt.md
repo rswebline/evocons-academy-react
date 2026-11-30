@@ -35,5 +35,5 @@ Proposta di pulizia. Verificare riferimenti nel codice, nelle procedure e nei pa
 
 | Voce | Evidenza e criterio di completamento |
 | --- | --- |
-| Sforamento orizzontale a 320 px in «Perché Academy» | Riprodotto in Chrome anche sulla baseline precedente a H.01. Correggere il layout del blocco e verificare che la homepage non abbia scorrimento orizzontale a 320 px, mantenendo la resa alle larghezze maggiori. |
+| Sforamento orizzontale a 320 px in «Perché Academy» | **Risolto in H.03.** La nuova griglia del blocco e il layout di «A chi ci rivolgiamo» a colonna singola fino a 360 px eliminano lo sforamento della homepage. Verificato in Chrome a 320, 375, 768, 1024 e 1440 px. |
 | Attivazione delle CTA «Trova il tuo percorso» | Header e Hero mantengono le CTA disabilitate nelle build pubbliche. Attivarle dopo l'approvazione del flusso pubblico di orientamento, con una destinazione disponibile e verifiche su accessibilità, navigazione e parametri UTM. Preservare le versioni del quiz e l'accesso riservato alle API draft. |

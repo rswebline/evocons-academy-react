@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, GraduationCap, MonitorPlay, Users, Lightbulb, BriefcaseBusiness, Clock3, Code2, Workflow, Target, Laptop, MapPin, CheckCircle2, CalendarDays } from 'lucide-react';
+import { ArrowRight, GraduationCap, MonitorPlay, Lightbulb, BriefcaseBusiness, Clock3, Code2, Workflow, Laptop, CalendarDays } from 'lucide-react';
 import { API_BASE_URL, contactUrl, COURSE_CATEGORY_LABELS, withUtm } from '../config/app';
 import { formatEditionDate, fetchEditions } from '../services/editions';
 import HomeHero from '../components/home/HomeHero';
@@ -7,6 +7,9 @@ import MarketScenario from '../components/home/MarketScenario';
 import CareerProfiles from '../components/home/CareerProfiles';
 import OrientationBanner from '../components/home/OrientationBanner';
 import TrainingOffer from '../components/home/TrainingOffer';
+import WhyAcademy from '../components/home/WhyAcademy';
+import AcademyMethod from '../components/home/AcademyMethod';
+import AiLiteracyAssessment from '../components/home/AiLiteracyAssessment';
 
 function Home() {
   const [selectedLevel, setSelectedLevel] = React.useState('all');
@@ -27,7 +30,9 @@ function Home() {
       <CareerProfiles />
       <OrientationBanner />
       <TrainingOffer onSelectDiscipline={openCatalog} />
-      <WhyAcademy/>
+      <WhyAcademy />
+      <AcademyMethod />
+      <AiLiteracyAssessment />
       <Courses
         selectedLevel={selectedLevel}
         setSelectedLevel={setSelectedLevel}
@@ -36,7 +41,6 @@ function Home() {
         catalogRef={catalogRef}
       />
       <Audience/>
-      <Method/>
       <FinalCta/>
     </main>
   );
@@ -49,18 +53,6 @@ const courses = [
   {slug:'ai-automation-specialist',kind:'SPECIALIZZAZIONE',title:'AI Automation Specialist',description:'Dagli strumenti AI ai workflow: scopri come progettare automazioni utili per attività e processi reali.',duration:'Durata da definire',format:'Live online · In presenza',icon:Workflow,theme:'automation',label:'Percorso specialistico',image:'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=960&q=85',imageAlt:'Dashboard di analisi dati e processi digitali'},
   {slug:'ai-engineering',kind:'MASTER',title:'AI Engineering',description:'Progetta applicazioni intelligenti con LLM, RAG e agenti AI, partendo dalle competenze di sviluppo software.',duration:'5–6 mesi · ipotesi',format:'Con partner formativo',icon:Code2,theme:'engineering',label:'Master in definizione',image:'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=960&q=85',imageAlt:'Schermo con codice software durante lo sviluppo di applicazioni'}
 ];
-
-function WhyAcademy(){
-  return <section id="perche-academy" className="section why-section" aria-labelledby="why-title"><div className="container why-grid">
-    <div className="section-intro"><p className="eyebrow">PERCHÉ EVOCONS ACADEMY</p><h2 id="why-title">Più di un corso.<br/>Un percorso verso <span>nuove opportunità.</span></h2><p>Imparare una tecnologia è utile. Saperla applicare fa la differenza. Per questo uniamo esperienza professionale, didattica e attività pratiche.</p></div>
-    <div className="benefits-grid">
-      <article className="benefit-card"><GraduationCap/><h3>Competenze spendibili</h3><p>Contenuti collegati a situazioni concrete.</p></article>
-      <article className="benefit-card"><Users/><h3>Docenti professionisti</h3><p>Formazione guidata da chi lavora sul campo.</p></article>
-      <article className="benefit-card"><MonitorPlay/><h3>Flessibilità</h3><p>Lezioni online in diretta con il docente.</p></article>
-      <article className="benefit-card"><Target/><h3>Apprendimento pratico</h3><p>Esercitazioni, casi d'uso e progetti applicativi.</p></article>
-    </div>
-  </div></section>
-}
 
 // Le date MySQL sono restituite come ISO UTC: formattarle in UTC evita slittamenti di giorno.
 
@@ -210,14 +202,6 @@ const formatLabel =
 function Audience(){
   return <section id="destinatari" className="section audience-section" aria-labelledby="audience-title"><div className="container audience-grid"><div><p className="eyebrow">A CHI CI RIVOLGIAMO</p><h2 id="audience-title">La formazione parte da te.<br/><span>Non dal tuo titolo.</span></h2><p>Che tu voglia migliorare nel lavoro, cambiare direzione o esplorare nuove competenze, puoi individuare un percorso coerente con il tuo punto di partenza.</p><a href={withUtm("#corsi")} className="button audience-button">Esplora i percorsi <ArrowRight size={17}/></a></div><div className="audience-cards">
     <div><BriefcaseBusiness/><h3>Professionisti</h3><p>Aggiorna competenze e strumenti.</p></div><div><GraduationCap/><h3>Studenti</h3><p>Avvicinati alle tecnologie emergenti.</p></div><div><Laptop/><h3>Freelance</h3><p>Amplia i servizi che puoi offrire.</p></div><div><Lightbulb/><h3>Appassionati</h3><p>Trasforma la curiosità in pratica.</p></div>
-  </div></div></section>
-}
-
-function Method(){
-  return <section id="metodo" className="section method-section" aria-labelledby="method-title"><div className="container"><p className="eyebrow">COME SI IMPARA</p><h2 id="method-title">Dalla teoria alla pratica, insieme.</h2><p className="method-lead">Non solo contenuti da ascoltare: lezioni dal vivo, esercitazioni e confronto diretto con il docente.</p><div className="method-grid">
-    <article><div className="method-icon"><MonitorPlay/></div><h3>Lezioni in diretta</h3><p>Segui il docente, poni domande e confrontati con gli altri partecipanti.</p></article>
-    <article><div className="method-icon"><CheckCircle2/></div><h3>Impari facendo</h3><p>Applica quanto appreso attraverso esercizi, esempi e progetti.</p></article>
-    <article><div className="method-icon"><MapPin/></div><h3>Il formato adatto al percorso</h3><p>Formazione online sincrona: dialogo, esercitazioni e feedback.</p></article>
   </div></div></section>
 }
 
