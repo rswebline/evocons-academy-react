@@ -3,12 +3,6 @@ import { ChevronDown, Menu, X } from 'lucide-react';
 import { withUtm } from '../../config/app';
 import OrientationLink from './OrientationLink';
 
-const existingLinks = [
-  ['Perché Academy', '#perche-academy'],
-  ['A chi si rivolge', '#destinatari'],
-  ['Come funziona', '#metodo'],
-];
-
 function UnavailableItem({ children, disclosure = false }) {
   return (
     <span className="home-nav-unavailable" aria-disabled="true" title="In preparazione">
@@ -20,20 +14,14 @@ function UnavailableItem({ children, disclosure = false }) {
 export default function HomeHeader() {
   const [open, setOpen] = useState(false);
   const menuToggle = useRef(null);
-  const developmentMenu = useRef(null);
 
   function closeNavigation() {
     setOpen(false);
-    if (developmentMenu.current) developmentMenu.current.open = false;
   }
 
   function handleEscape(event) {
-    if (event.key !== 'Escape') return;
-    if (developmentMenu.current?.open) {
-      developmentMenu.current.open = false;
-      developmentMenu.current.querySelector('summary')?.focus();
-    } else if (open) {
-      setOpen(false);
+    if (event.key === 'Escape' && open) {
+      closeNavigation();
       menuToggle.current?.focus();
     }
   }
@@ -54,14 +42,7 @@ export default function HomeHeader() {
             : <UnavailableItem>Orientamento</UnavailableItem>}
           <UnavailableItem disclosure>Competenze</UnavailableItem>
           <UnavailableItem disclosure>Risorse</UnavailableItem>
-          <details className="home-nav-group" ref={developmentMenu}>
-            <summary>Sviluppo professionale <ChevronDown size={13} aria-hidden="true" /></summary>
-            <ul>
-              {existingLinks.map(([label, target]) => (
-                <li key={target}><a href={target} onClick={closeNavigation}>{label}</a></li>
-              ))}
-            </ul>
-          </details>
+          <UnavailableItem>Sviluppo professionale</UnavailableItem>
           <UnavailableItem disclosure>Aziende</UnavailableItem>
         </nav>
         <OrientationLink className="home-button home-button-primary home-header-cta" />

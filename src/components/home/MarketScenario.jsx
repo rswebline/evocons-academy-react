@@ -4,19 +4,19 @@ const wefSource = 'https://www.weforum.org/publications/the-future-of-jobs-repor
 const statistics = [
   {
     value: '61,2%',
-    description: 'Delle entrate programmate in Italia richiede competenze Internet e multimediali.',
+    description: 'Quota delle entrate programmate in Italia per cui sono richieste competenze digitali legate a Internet e alla comunicazione multimediale.',
     source: 'Unioncamere · Excelsior 2025',
     url: 'https://excelsior.unioncamere.net/pubblicazioni/2025/le-competenze-digitali',
   },
   {
     value: '57,5%',
-    description: 'Delle imprese dell’UE che hanno cercato specialisti ICT ha incontrato difficoltà nel reperirli.',
+    description: 'Quota delle imprese dell’UE che hanno avuto difficoltà a reperire specialisti ICT tra quelle che li hanno cercati.',
     source: 'Eurostat · Dati 2023',
     url: 'https://ec.europa.eu/eurostat/statistics-explained/index.php?title=ICT_specialists_-_statistics_on_hard-to-fill_vacancies_in_enterprises',
   },
   {
     value: '39%',
-    description: 'Delle competenze attuali dei lavoratori cambierà o diventerà obsoleto entro il 2030.',
+    description: 'Quota delle competenze attuali dei lavoratori destinate a cambiare o a diventare obsolete entro il 2030.',
     source: 'WEF · Future of Jobs Report 2025',
     url: wefSource,
   },
