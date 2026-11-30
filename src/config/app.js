@@ -65,6 +65,36 @@ export const interestUrl = courseSlug
   ? withUtm(`/manifestazione-interesse?corso=${encodeURIComponent(courseSlug)}`)
   : '/#corsi';
 export const contactUrl = 'https://www.evocons.it/contatti';
+export const evoconsUrl = 'https://www.evocons.it/';
+
+const evoconsUtmValues = {
+  utm_source: new Set(['academy', 'evocons', 'google', 'bing', 'linkedin', 'facebook', 'instagram', 'youtube', 'newsletter']),
+  utm_medium: new Set(['organic', 'social', 'paid_social', 'cpc', 'email', 'referral', 'display', 'direct']),
+};
+
+export function withEvoconsUtm(url) {
+  if (url !== evoconsUrl && url !== contactUrl) return url;
+
+  const target = new URL(url);
+  const attribution = getUtmParameters();
+  for (const [field, allowed] of Object.entries(evoconsUtmValues)) {
+    const value = attribution[field]?.toLowerCase();
+    if (allowed.has(value)) target.searchParams.set(field, value);
+  }
+  return target.href;
+}
+
+const catalogDisciplines = new Set(['ai', 'data-analytics', 'cybersecurity']);
+
+export function catalogUrl(discipline) {
+  return withUtm(catalogDisciplines.has(discipline) ? `/?ambito=${discipline}#corsi` : '/#corsi');
+}
+
+export function initialCatalogDiscipline() {
+  const discipline = new URLSearchParams(window.location.search).get('ambito');
+  return catalogDisciplines.has(discipline) ? discipline : 'all';
+}
+
 
 export const ENROLLMENT_ENABLED = import.meta.env.VITE_ACADEMY_ENROLLMENT_ENABLED === 'true';
 export const API_BASE_URL = (import.meta.env.VITE_ACADEMY_API_BASE_URL || '').replace(/\/$/, '');

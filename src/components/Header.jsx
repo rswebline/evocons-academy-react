@@ -14,7 +14,6 @@ function InnerHeader() {
         <nav id="main-navigation" className={`main-nav ${open ? 'is-open' : ''}`} aria-label="Navigazione principale">
           <a href={isInnerPage ? withUtm("/#corsi") : "#corsi"} onClick={() => setOpen(false)}>Corsi</a>
           <a href={isInnerPage ? withUtm("/#perche-academy") : "#perche-academy"} onClick={() => setOpen(false)}>Perché Academy</a>
-          <a href={isInnerPage ? withUtm("/#destinatari") : "#destinatari"} onClick={() => setOpen(false)}>A chi si rivolge</a>
           <a href={isInnerPage ? withUtm("/#metodo") : "#metodo"} onClick={() => setOpen(false)}>Come funziona</a>
         </nav>
         <a className="button button-primary header-cta" href={isInnerPage ? withUtm("/#corsi") : "#corsi"}>Scopri i percorsi <ArrowRight size={17}/></a>

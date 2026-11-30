@@ -37,3 +37,15 @@ Proposta di pulizia. Verificare riferimenti nel codice, nelle procedure e nei pa
 | --- | --- |
 | Sforamento orizzontale a 320 px in «Perché Academy» | **Risolto in H.03.** La nuova griglia del blocco e il layout di «A chi ci rivolgiamo» a colonna singola fino a 360 px eliminano lo sforamento della homepage. Verificato in Chrome a 320, 375, 768, 1024 e 1440 px. |
 | Attivazione delle CTA «Trova il tuo percorso» | Header e Hero mantengono le CTA disabilitate nelle build pubbliche. Attivarle dopo l'approvazione del flusso pubblico di orientamento, con una destinazione disponibile e verifiche su accessibilità, navigazione e parametri UTM. Preservare le versioni del quiz e l'accesso riservato alle API draft. |
+
+## Stato di rilascio H.05
+
+| Stato | Priorità | Voce |
+| --- | --- | --- |
+| Risolto | — | Sezione legacy «A chi ci rivolgiamo» e relativi anchor rimossi. CTA finale e Footer aggiornati. I link disciplinari del Footer usano il filtro del catalogo esistente anche da pagine interne. |
+| Residuo | Media | I fallback editoriali dei corsi possono richiedere immagini esterne. Verificare disponibilità e possibilità di usare risorse locali o del catalogo. |
+| Residuo | Bassa | Consolidare i test browser in CI e definire una baseline Lighthouse riproducibile. |
+| In preparazione | Media | Orientamento pubblico, Assessment, pagine Metodo, Sviluppo professionale, Risorse e Academy for Business. La homepage offre gli anchor alle sezioni disponibili e uno stato esplicito per le destinazioni non ancora pronte. |
+| Verifica prima del rilascio | Alta | Confermare sul gateway autenticato il catalogo reale, la matrice di accesso API in sola lettura e l'header di non indicizzazione anche sulle risposte autenticate. Completare il smoke test Safari e confermare con il Product Owner i riferimenti fiscali, le eventuali pagine legali aggiuntive e i profili social da mostrare. |
+
+Il Footer mantiene il link all'informativa Privacy e il riferimento alla ragione sociale verificabile nell'informativa. I collegamenti interni conservano gli UTM già supportati. Verso Evocons si inoltrano solo valori riconosciuti di `utm_source` e `utm_medium`, senza parametri liberi o referer. Le quattro evoluzioni concordate sono registrate nella [roadmap](roadmap.md).

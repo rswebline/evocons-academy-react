@@ -8,6 +8,18 @@ import PrivacyPage from './pages/PrivacyPage';
 import OrientationPage from './pages/OrientationPage';
 import { isPrivacyPage, isInterestPage, isCoursePage, pathname } from './config/app';
 
-function App() { return <><Header/>{pathname === '/orientamento' && import.meta.env.DEV ? <OrientationPage/> : isPrivacyPage ? <PrivacyPage/> : isInterestPage ? <InterestPage/> : isCoursePage ? <CoursePage/> : <Home/>}<Footer/></>; }
+function App() {
+  const page = pathname === '/orientamento' && import.meta.env.DEV
+    ? <OrientationPage />
+    : isPrivacyPage
+      ? <PrivacyPage />
+      : isInterestPage
+        ? <InterestPage />
+        : isCoursePage
+          ? <CoursePage />
+          : null;
+
+  return <><Header />{page ? <>{page}<Footer /></> : <Home />}</>;
+}
 
 export default App;

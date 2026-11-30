@@ -32,7 +32,7 @@ export default function AcademyMethod() {
             <UnavailableHomeAction>Scopri il metodo</UnavailableHomeAction>
           </div>
         </div>
-        <ul className="academy-method-dimensions" aria-label="Criteri di selezione dei formatori">
+        <ul id="formatori" className="academy-method-dimensions" aria-label="Criteri di selezione dei formatori" tabIndex={-1}>
           {dimensions.map(({ title, Icon }) => <li key={title}><Icon aria-hidden="true" /><span>{title}</span></li>)}
         </ul>
       </div>

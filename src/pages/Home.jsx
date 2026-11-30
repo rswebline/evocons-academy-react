@@ -1,6 +1,6 @@
 import React from 'react';
-import { ArrowRight, GraduationCap, MonitorPlay, Lightbulb, BriefcaseBusiness, Clock3, Code2, Workflow, Laptop, CalendarDays } from 'lucide-react';
-import { API_BASE_URL, contactUrl, COURSE_CATEGORY_LABELS, withUtm } from '../config/app';
+import { ArrowRight, MonitorPlay, Lightbulb, Clock3, Code2, Workflow, CalendarDays } from 'lucide-react';
+import { API_BASE_URL, contactUrl, COURSE_CATEGORY_LABELS, initialCatalogDiscipline, withUtm } from '../config/app';
 import { formatEditionDate, fetchEditions } from '../services/editions';
 import HomeHero from '../components/home/HomeHero';
 import MarketScenario from '../components/home/MarketScenario';
@@ -13,11 +13,21 @@ import AiLiteracyAssessment from '../components/home/AiLiteracyAssessment';
 import CareerDevelopment from '../components/home/CareerDevelopment';
 import EditorialResources from '../components/home/EditorialResources';
 import AcademyBusiness from '../components/home/AcademyBusiness';
+import HomepageClosing from '../components/home/HomepageClosing';
+import Footer from '../components/Footer';
 
 function Home() {
   const [selectedLevel, setSelectedLevel] = React.useState('all');
-  const [selectedArea, setSelectedArea] = React.useState('all');
+  const [selectedArea, setSelectedArea] = React.useState(initialCatalogDiscipline);
   const catalogRef = React.useRef(null);
+
+  React.useEffect(() => {
+    const target = document.getElementById(window.location.hash.slice(1));
+    if (!target) return;
+
+    target.focus({ preventScroll: true });
+    target.scrollIntoView({ behavior: 'instant' });
+  }, []);
 
   function openCatalog(area) {
     setSelectedArea(area);
@@ -27,28 +37,30 @@ function Home() {
   }
 
   return (
-    <main id="home">
-      <HomeHero />
-      <MarketScenario />
-      <CareerProfiles />
-      <OrientationBanner />
-      <TrainingOffer onSelectDiscipline={openCatalog} />
-      <Courses
-        selectedLevel={selectedLevel}
-        setSelectedLevel={setSelectedLevel}
-        selectedArea={selectedArea}
-        setSelectedArea={setSelectedArea}
-        catalogRef={catalogRef}
-      />
-      <WhyAcademy />
-      <AcademyMethod />
-      <AiLiteracyAssessment />
-      <CareerDevelopment />
-      <EditorialResources />
-      <AcademyBusiness />
-      <Audience/>
-      <FinalCta/>
-    </main>
+    <>
+      <main id="home">
+        <HomeHero />
+        <MarketScenario />
+        <CareerProfiles />
+        <OrientationBanner />
+        <TrainingOffer onSelectDiscipline={openCatalog} />
+        <Courses
+          selectedLevel={selectedLevel}
+          setSelectedLevel={setSelectedLevel}
+          selectedArea={selectedArea}
+          setSelectedArea={setSelectedArea}
+          catalogRef={catalogRef}
+        />
+        <WhyAcademy />
+        <AcademyMethod />
+        <AiLiteracyAssessment />
+        <CareerDevelopment />
+        <EditorialResources />
+        <AcademyBusiness />
+        <HomepageClosing />
+      </main>
+      <Footer onSelectDiscipline={openCatalog} />
+    </>
   );
 }
 
@@ -204,13 +216,5 @@ const formatLabel =
     <p className="course-disclaimer">Consulta la pagina di ciascun corso per conoscere programma, durata, prossime edizioni e modalità di partecipazione.</p>
   </div></section>;
 }
-
-function Audience(){
-  return <section id="destinatari" className="section audience-section" aria-labelledby="audience-title"><div className="container audience-grid"><div><p className="eyebrow">A CHI CI RIVOLGIAMO</p><h2 id="audience-title">La formazione parte da te.<br/><span>Non dal tuo titolo.</span></h2><p>Che tu voglia migliorare nel lavoro, cambiare direzione o esplorare nuove competenze, puoi individuare un percorso coerente con il tuo punto di partenza.</p><a href={withUtm("#corsi")} className="button audience-button">Esplora i percorsi <ArrowRight size={17}/></a></div><div className="audience-cards">
-    <div><BriefcaseBusiness/><h3>Professionisti</h3><p>Aggiorna competenze e strumenti.</p></div><div><GraduationCap/><h3>Studenti</h3><p>Avvicinati alle tecnologie emergenti.</p></div><div><Laptop/><h3>Freelance</h3><p>Amplia i servizi che puoi offrire.</p></div><div><Lightbulb/><h3>Appassionati</h3><p>Trasforma la curiosità in pratica.</p></div>
-  </div></div></section>
-}
-
-function FinalCta(){return <section className="final-cta-section"><div className="container final-cta"><div><p className="eyebrow">DA DOVE COMINCIARE?</p><h2>Ogni percorso inizia<br/>da una scelta concreta.</h2><p>Confronta le proposte e individua quella più vicina ai tuoi obiettivi.</p></div><a href="#corsi" className="button final-cta-button">Confronta i corsi <ArrowRight size={18}/></a></div></section>}
 
 export default Home;

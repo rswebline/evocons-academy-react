@@ -59,7 +59,7 @@ const outcomes = [
 
 export default function AiLiteracyAssessment() {
   return (
-    <section className="academy-assessment" aria-labelledby="academy-assessment-title">
+    <section id="assessment" className="academy-assessment" aria-labelledby="academy-assessment-title" tabIndex={-1}>
       <div className="academy-home-container academy-assessment-layout">
         <div>
           <p className="academy-home-eyebrow">AI Literacy Assessment</p>

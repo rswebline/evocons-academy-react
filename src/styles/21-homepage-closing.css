@@ -1,0 +1,37 @@
+.academy-home-closing {
+  padding-block: clamp(24px, 2.65vw, 42px);
+  background: linear-gradient(114deg, #15418b, #183aa6 40%, #6648c1 73%, #16458e);
+  color: #fff;
+  text-align: center;
+}
+
+.academy-home-closing p {
+  max-width: 62ch;
+  margin: 0 auto;
+  font-size: clamp(14px, 1.4vw, 20px);
+  line-height: 1.35;
+}
+
+.academy-home-closing-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px clamp(12px, 2.6vw, 35px);
+  margin-top: clamp(14px, 1.5vw, 25px);
+}
+
+.academy-home-closing-orientation:not(:disabled) {
+  background: #e2effd;
+  color: #112547;
+}
+
+.academy-home-closing-contact { border-color: #fff; color: #fff; }
+.academy-home-closing-contact:hover { background: #ffffff20; }
+
+.academy-home-closing-actions a:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+#assessment,
+#formatori { scroll-margin-top: 16px; }
