@@ -343,6 +343,16 @@
   text-decoration: underline;
 }
 
+@media (width > 1000px) {
+  .home-nav { font-size: clamp(12px, 1.17vw, 16px); }
+  .academy-hero { min-height: clamp(370px, 35.6vw, 561px); }
+}
+
+@media (1000px < width <= 1100px) {
+  .home-header-inner { gap: 12px; }
+  .home-nav { gap: 10px; }
+}
+
 @media (max-width: 1000px) {
   .home-menu-toggle { display: grid; }
   .home-header-cta { display: none; }
