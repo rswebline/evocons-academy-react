@@ -9,11 +9,13 @@ import OrientationBanner from '../components/home/OrientationBanner';
 import TrainingOffer from '../components/home/TrainingOffer';
 
 function Home() {
+  const [selectedLevel, setSelectedLevel] = React.useState('all');
   const [selectedArea, setSelectedArea] = React.useState('all');
   const catalogRef = React.useRef(null);
 
   function openCatalog(area) {
     setSelectedArea(area);
+    if (area === 'all') setSelectedLevel('all');
     catalogRef.current?.focus({ preventScroll: true });
     catalogRef.current?.scrollIntoView();
   }
@@ -26,7 +28,13 @@ function Home() {
       <OrientationBanner />
       <TrainingOffer onSelectDiscipline={openCatalog} />
       <WhyAcademy/>
-      <Courses selectedArea={selectedArea} setSelectedArea={setSelectedArea} catalogRef={catalogRef} />
+      <Courses
+        selectedLevel={selectedLevel}
+        setSelectedLevel={setSelectedLevel}
+        selectedArea={selectedArea}
+        setSelectedArea={setSelectedArea}
+        catalogRef={catalogRef}
+      />
       <Audience/>
       <Method/>
       <FinalCta/>
@@ -92,11 +100,10 @@ function normalizedCategory(category) {
   return category;
 }
 
-function Courses({ selectedArea, setSelectedArea, catalogRef }) {
+function Courses({ selectedLevel, setSelectedLevel, selectedArea, setSelectedArea, catalogRef }) {
   const [publishedCourses, setPublishedCourses] = React.useState([]);
   const [catalogStatus, setCatalogStatus] = React.useState('loading');
   const [editionsBySlug, setEditionsBySlug] = React.useState({});
-  const [selectedLevel, setSelectedLevel] = React.useState('all');
   const [courseAreas, setCourseAreas] = React.useState([]);
   const availableAreas = courseAreas.filter(area => publishedCourses.some(course => normalizeCourseTags(course).includes(area.value)));
   const filteredCourses = publishedCourses.filter(course => (selectedLevel === 'all' || normalizedCategory(course.category) === selectedLevel) && (selectedArea === 'all' || normalizeCourseTags(course).includes(selectedArea)));
