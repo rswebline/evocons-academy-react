@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowUpRight, ChevronDown } from 'lucide-react';
+import { ChevronDown, ChevronRight } from 'lucide-react';
 import { COURSE_CATEGORY_LABELS, withUtm } from '../../config/app';
 import { useJobRoles } from '../../services/jobRoles';
 import { courseDurationLabel } from '../../services/courseDisplay';
@@ -11,13 +11,16 @@ function CourseLinks({ title, courses }) {
   return (
     <>
       <h5>{title}</h5>
-      <ul className="catalog-role-courses">
+      <ul className="catalog-role-courses" role="list">
         {courses.map(course => (
           <li key={course.id}>
             <a href={withUtm(`/corsi/${encodeURIComponent(course.slug)}/`)}>
-              {course.title} <ArrowUpRight size={15} aria-hidden="true" />
+              <span>
+                {course.title}
+                <small>{COURSE_CATEGORY_LABELS[course.category] || 'CORSO'} · {courseDurationLabel(course.duration_hours)}</small>
+              </span>
+              <ChevronRight size={16} aria-hidden="true" />
             </a>
-            <small>{COURSE_CATEGORY_LABELS[course.category] || 'CORSO'} · {courseDurationLabel(course.duration_hours)}</small>
           </li>
         ))}
       </ul>

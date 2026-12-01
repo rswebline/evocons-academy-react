@@ -102,13 +102,32 @@
 .catalog-course-link:focus-visible { outline: 3px solid #2458f5; outline-offset: -3px; z-index: 1; }
 .academy-catalog-page .course-art { height: auto; min-height: 110px; }
 .academy-catalog-page .course-art::after { display: none; }
-.academy-catalog-page .course-body { position: relative; padding: 10px 24px 10px 10px; }
+.academy-catalog-page .course-body { padding: 10px; }
 .academy-catalog-page .course-kind { position: static; display: inline-block; padding: 3px 7px; margin-bottom: .4rem; font-size: .66rem; }
 .academy-catalog-page .course-body h3 { margin: 0 0 .45rem; font-size: clamp(.98rem, 1.15vw, 1.18rem); }
-.academy-catalog-page .course-body > p { -webkit-line-clamp: 2; font-size: .83rem; margin: 0 0 .5rem; }
-.academy-catalog-page .course-meta { gap: .3rem .6rem; font-size: .75rem; }
-.academy-catalog-page .course-meta span { white-space: normal; }
-.catalog-card-arrow { position: absolute; right: 7px; top: 50%; color: #1747cb; }
+/* Keep the clamped box in normal flow so flex sizing cannot clip a line. */
+.catalog-card-description {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  color: #53647e;
+  font-size: .83rem;
+  line-height: 1.5;
+  margin: 0 0 .5rem;
+}
+.academy-catalog-page .course-meta {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: .45rem;
+  padding-top: .55rem;
+  font-size: .75rem;
+}
+.catalog-card-meta-details { display: flex; flex-wrap: wrap; align-items: start; gap: .3rem .6rem; }
+.academy-catalog-page .course-meta span { white-space: normal; align-items: start; }
+.academy-catalog-page .course-meta svg { flex: none; }
+.catalog-card-arrow { grid-column: 2; grid-row: 1; }
 .catalog-course-link:hover h3 { color: #1747cb; }
 .catalog-show-all { display: flex; margin: 1rem auto; }
 .catalog-results .course-disclaimer { margin-top: 1rem !important; }
@@ -149,11 +168,23 @@
 .catalog-role-content dt { font-weight: 750; }
 .catalog-role-content dd { margin: 0 0 .55rem; }
 .catalog-role-content h5 { margin: .75rem 0 .35rem; font-size: .88rem; }
-.catalog-role-courses { margin: 0; padding-inline-start: 1rem; }
-.catalog-role-courses li + li { margin-top: .35rem; }
-.catalog-role-courses a { color: #1649da; text-decoration: underline; }
-.catalog-role-courses svg { vertical-align: middle; }
-.catalog-role-courses small { display: block; }
+.catalog-role-courses { display: grid; gap: .35rem; margin: 0; padding: 0; list-style: none; }
+.catalog-role-courses a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .65rem;
+  min-height: 44px;
+  padding: .5rem .65rem;
+  border: 1px solid #dce7f5;
+  border-radius: 8px;
+  background: #f7faff;
+  color: #1649da;
+  font-weight: 700;
+}
+.catalog-role-courses a:hover { background: #e4efff; }
+.catalog-role-courses a:focus-visible { outline: 2px solid #1747cb; outline-offset: 2px; }
+.catalog-role-courses small { display: block; color: #425572; font-weight: 500; }
 
 .catalog-first-steps {
   display: grid;
@@ -177,6 +208,29 @@
   .academy-catalog-page .course-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .catalog-course-link { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
   .academy-catalog-page .course-art { height: clamp(110px, 10vw, 150px); }
+  .catalog-card-description { -webkit-line-clamp: 3; }
+  .catalog-first-steps { background: linear-gradient(90deg, #101f3c, #10274a 60%, #0d305d); }
+  .catalog-first-steps img, .catalog-first-steps::after { grid-area: 1 / 2; }
+  .catalog-first-steps::after {
+    content: '';
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(90deg, #10274a, transparent 62%);
+  }
+}
+
+@supports (grid-template-rows: subgrid) {
+  @media (min-width: 768px) {
+    .academy-catalog-page .course-grid { row-gap: 0; }
+    .academy-catalog-page .course-card {
+      display: grid;
+      grid-row: span 4;
+      grid-template-rows: subgrid;
+      margin-bottom: .75rem;
+    }
+    .catalog-course-link { grid-row: span 4; grid-template-rows: subgrid; }
+    .academy-catalog-page .course-body { display: grid; grid-row: span 3; grid-template-rows: subgrid; }
+  }
 }
 
 @media (min-width: 1280px) {

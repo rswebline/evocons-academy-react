@@ -30,17 +30,21 @@ export default function CatalogCourseCard({ course, editions = [] }) {
           }} />
         </div>
         <div className="course-body">
-          <span className={`course-kind ${kindClass}`}>{COURSE_CATEGORY_LABELS[course.category] || 'CORSO'}</span>
-          <h3 id={`catalog-course-${slug}`}>{course.title}</h3>
-          {course.description && <p>{course.description}</p>}
+          <div className="catalog-card-intro">
+            <span className={`course-kind ${kindClass}`}>{COURSE_CATEGORY_LABELS[course.category] || 'CORSO'}</span>
+            <h3 id={`catalog-course-${slug}`}>{course.title}</h3>
+            {course.description && <p className="catalog-card-description">{course.description}</p>}
+          </div>
           <div className="course-meta">
-            <span><Clock3 size={15} aria-hidden="true" />{courseDurationLabel(course.duration_hours)}</span>
-            <span><MonitorPlay size={15} aria-hidden="true" />{deliveryLabels[course.delivery_mode] || 'Modalità da confermare'}</span>
+            <div className="catalog-card-meta-details">
+              <span><Clock3 size={15} aria-hidden="true" />{courseDurationLabel(course.duration_hours)}</span>
+              <span><MonitorPlay size={15} aria-hidden="true" />{deliveryLabels[course.delivery_mode] || 'Modalità da confermare'}</span>
+            </div>
+            <ArrowRight className="catalog-card-arrow" size={17} aria-hidden="true" />
           </div>
           {editions.length > 0 && <div className="course-edition-dates"><strong>Prossime edizioni</strong>{editions.map(edition => (
             <span key={edition.id || edition.edition_code}><CalendarDays size={15} aria-hidden="true" />{formatEditionDate(edition.start_date)}</span>
           ))}</div>}
-          <span className="catalog-card-arrow" aria-hidden="true"><ArrowRight size={17} /></span>
         </div>
       </a>
     </article>
