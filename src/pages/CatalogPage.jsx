@@ -1,16 +1,40 @@
 import React from 'react';
-import { MonitorPlay, Lightbulb, Clock3, Code2, Workflow, CalendarDays } from 'lucide-react';
-import { API_BASE_URL, contactUrl, COURSE_CATEGORY_LABELS, catalogUrl, readCatalogFilters, withUtm } from '../config/app';
-import { formatEditionDate, fetchEditions } from '../services/editions';
+import { API_BASE_URL, catalogUrl, readCatalogFilters } from '../config/app';
+import { fetchEditions } from '../services/editions';
+import { CatalogFirstSteps, CatalogHero, CatalogOrientation } from '../components/catalog/CatalogBanners';
+import CatalogCareerPaths from '../components/catalog/CatalogCareerPaths';
+import CatalogCourseCard from '../components/catalog/CatalogCourseCard';
 
-const courses = [
-  {slug:'ai-per-il-lavoro',kind:'MICRO-CORSI',title:'AI per il lavoro',description:'Micro-corsi pratici, acquistabili singolarmente o come percorso completo. Inizia dagli strumenti e dalla produttività.',duration:'10 ore · primo modulo',format:'Online in diretta',icon:Lightbulb,theme:'work',label:'Percorso introduttivo',image:'https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=960&q=85',imageAlt:'Spazio di lavoro contemporaneo per sviluppare competenze digitali'},
-  {slug:'ai-automation-specialist',kind:'SPECIALIZZAZIONE',title:'AI Automation Specialist',description:'Dagli strumenti AI ai workflow: scopri come progettare automazioni utili per attività e processi reali.',duration:'Durata da definire',format:'Live online · In presenza',icon:Workflow,theme:'automation',label:'Percorso specialistico',image:'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=960&q=85',imageAlt:'Dashboard di analisi dati e processi digitali'},
-  {slug:'ai-engineering',kind:'MASTER',title:'AI Engineering',description:'Progetta applicazioni intelligenti con LLM, RAG e agenti AI, partendo dalle competenze di sviluppo software.',duration:'5–6 mesi · ipotesi',format:'Con partner formativo',icon:Code2,theme:'engineering',label:'Master in definizione',image:'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=960&q=85',imageAlt:'Schermo con codice software durante lo sviluppo di applicazioni'}
-];
+const viewportQueries = [window.matchMedia('(min-width: 1280px)'), window.matchMedia('(min-width: 768px)')];
+const initialCount = () => viewportQueries[0].matches ? 6 : viewportQueries[1].matches ? 4 : 3;
+const subscribeToViewport = callback => {
+  for (const query of viewportQueries) query.addEventListener('change', callback);
+  return () => {
+    for (const query of viewportQueries) query.removeEventListener('change', callback);
+  };
+};
 
-// Le date MySQL sono restituite come ISO UTC: formattarle in UTC evita slittamenti di giorno.
+export default function CatalogPage() {
+  React.useEffect(() => {
+    const target = document.getElementById(window.location.hash.slice(1));
+    if (target) {
+      target.focus({ preventScroll: true });
+      target.scrollIntoView();
+    }
+  }, []);
 
+  return (
+    <main className="academy-catalog-page" aria-labelledby="catalog-hero-title">
+      <CatalogHero />
+      <CatalogOrientation />
+      <div className="academy-home-container catalog-columns">
+        <CourseCatalog />
+        <CatalogCareerPaths />
+      </div>
+      <CatalogFirstSteps />
+    </main>
+  );
+}
 
 function normalizeTaxonomy(tags) {
   if (!Array.isArray(tags)) return [];
@@ -47,23 +71,30 @@ function normalizedCategory(category) {
   return category;
 }
 
-export default function CatalogPage() {
+function CourseCatalog() {
+  const limit = React.useSyncExternalStore(subscribeToViewport, initialCount);
+  const [expanded, setExpanded] = React.useState(false);
+  const grid = React.useRef(null);
   const [{ level: selectedLevel, area: selectedArea }, setFilters] = React.useState(readCatalogFilters);
 
   React.useEffect(() => {
-    const restoreFilters = () => setFilters(readCatalogFilters());
+    const restoreFilters = () => {
+      setFilters(readCatalogFilters());
+      setExpanded(false);
+    };
     window.addEventListener('popstate', restoreFilters);
     return () => window.removeEventListener('popstate', restoreFilters);
   }, []);
 
   function updateFilters(area, level) {
     if (area === selectedArea && level === selectedLevel) return;
-    window.history.pushState(null, '', catalogUrl(area, level));
+    window.history.pushState(null, '', catalogUrl(area, level) + window.location.hash);
+    setExpanded(false);
     setFilters({ area, level });
   }
 
   function resetFilters(event) {
-    event.currentTarget.closest('main').querySelector('.catalog-filter-chip')?.focus();
+    event.currentTarget.closest('#corsi').querySelector('.catalog-filter-chip')?.focus();
     updateFilters('all', 'all');
   }
 
@@ -106,8 +137,17 @@ export default function CatalogPage() {
     return () => controller.abort();
   }, []);
 
-  return <main id="corsi" className="section courses-section academy-catalog-page" aria-labelledby="courses-title"><div className="container">
-    <div className="section-heading"><div><p className="eyebrow">I PERCORSI</p><h1 id="courses-title">Trova il percorso giusto per te.</h1><p>Dal primo utilizzo dell'AI alla specializzazione tecnica.</p></div><span className="section-hint">Corsi Base, Professional e Master</span></div>
+  const visibleCourses = expanded ? filteredCourses : filteredCourses.slice(0, limit);
+
+  function showAllCourses() {
+    setExpanded(true);
+    requestAnimationFrame(() => grid.current?.children[limit]?.querySelector('a')?.focus());
+  }
+
+  return <section id="corsi" tabIndex={-1} className="catalog-results" aria-labelledby="courses-title">
+    <p className="academy-home-eyebrow">Catalogo</p>
+    <h2 id="courses-title">Esplora i nostri corsi.</h2>
+    <p>Scegli l’ambito e la tipologia di percorso più adatti ai tuoi obiettivi professionali.</p>
     {catalogStatus === 'loading' && <p role="status">Caricamento dei corsi in corso…</p>}
     {catalogStatus === 'error' && <p role="alert">Il catalogo non è momentaneamente disponibile. Riprova più tardi.</p>}
     {catalogStatus === 'ready' && publishedCourses.length === 0 && <p>Al momento non ci sono corsi pubblicati.</p>}
@@ -126,49 +166,22 @@ export default function CatalogPage() {
           </div>
         </div>
         <div className="catalog-filter-summary">
-          <span className="catalog-result-count" role="status">{filteredCourses.length} {filteredCourses.length === 1 ? 'corso' : 'corsi'}</span>
+          <span className="catalog-result-count" role="status">Visualizzati {visibleCourses.length} di {filteredCourses.length} corsi</span>
           {(selectedLevel !== 'all' || selectedArea !== 'all') && <button type="button" className="catalog-reset" onClick={resetFilters}>Azzera filtri ×</button>}
         </div>
       </div>
       {filteredCourses.length === 0 && <p role="status">Nessun corso corrisponde ai filtri selezionati. <button type="button" className="catalog-reset" onClick={resetFilters}>Azzera filtri</button></p>}
-      <div className="course-grid">{filteredCourses.map(course => {
-      const isProfessional = ['professional', 'specialization'].includes(course.category);
-      const isMaster = course.category === 'master';
-      const presentation = courses.find(item => item.slug === course.slug);
-const categoryLabel = COURSE_CATEGORY_LABELS[course.category] || 'CORSO';
-      const theme = presentation?.theme || 'work';
-      const fallbackImage = presentation?.image || 'https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=960&q=85';
-      const image = course.image ? `${API_BASE_URL}/academy/courses/${encodeURIComponent(course.slug)}/image` : fallbackImage;
-      const imageAlt = presentation?.imageAlt || 'Ambiente di formazione digitale';
-      const detailAvailable = Boolean(course.slug);
-      const hours = Number(course.duration_hours);
-
-const durationLabel =
-  Number.isFinite(hours) && hours > 0
-    ? `${hours.toLocaleString('it-IT')} ore`
-    : 'Durata da definire';
-
-const deliveryLabels = {
-  online_live: 'Online in diretta',
-  in_person: 'In presenza',
-  hybrid: 'Modalità ibrida'
-};
-
-const formatLabel =
-  deliveryLabels[course.delivery_mode] || 'Modalità da confermare';
-
-      return <article className="course-card" key={course.id || course.slug}>
-        <div className={`course-art course-art-${theme}`}><a className="course-art-link" href={withUtm(`/corsi/${encodeURIComponent(course.slug)}/`)} aria-label={`Scopri il corso ${course.title}`}><img className="course-art-image" src={image} alt={imageAlt} loading="lazy" decoding="async" onError={event => { if (event.currentTarget.src !== fallbackImage) event.currentTarget.src = fallbackImage; }}/></a><span className={`course-kind ${isProfessional ? 'course-kind-professional' : isMaster ? 'course-kind-master' : ''}`}>
-  {categoryLabel}
-</span><span className="course-art-caption">{presentation?.label || 'Evocons Academy'}</span></div>
-        <div className="course-body"><h3><a className="course-title-link" href={withUtm(`/corsi/${encodeURIComponent(course.slug)}/`)}>{course.title}</a></h3><p>{course.description || 'Scopri il percorso formativo di Evocons Academy.'}</p><div className="course-meta">
-  <span><Clock3 size={15}/>{durationLabel}</span>
-  <span><MonitorPlay size={15}/>{formatLabel}</span>
-</div>
-{editionsBySlug[course.slug]?.length > 0 && <div className="course-edition-dates"><strong>Prossime edizioni</strong>{editionsBySlug[course.slug].map(edition => <span key={edition.id || edition.edition_code}><CalendarDays size={15} aria-hidden="true"/>{formatEditionDate(edition.start_date)}</span>)}</div>}
- <a className="course-status course-link" href={detailAvailable ? withUtm(`/corsi/${encodeURIComponent(course.slug)}/`) : contactUrl}>{detailAvailable ? 'Scopri il corso →' : 'Richiedi informazioni →'}</a></div>
-      </article>;
-    })}</div></>}
+      <div className="course-grid" id="catalog-course-grid" ref={grid}>
+        {visibleCourses.map(course => (
+          <CatalogCourseCard key={course.id ?? course.slug} course={course} editions={editionsBySlug[course.slug]} />
+        ))}
+      </div>
+      {!expanded && filteredCourses.length > limit && (
+        <button type="button" className="home-button home-button-outline catalog-show-all" aria-controls="catalog-course-grid" onClick={showAllCourses}>
+          Mostra tutti i {filteredCourses.length} corsi
+        </button>
+      )}
+    </>}
     <p className="course-disclaimer">Consulta la pagina di ciascun corso per conoscere programma, durata, prossime edizioni e modalità di partecipazione.</p>
-  </div></main>;
+  </section>;
 }

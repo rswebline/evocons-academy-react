@@ -1,0 +1,9 @@
+# C.03 — Pagina Corsi e professioni
+
+Il branch C.03 parte da H.06 (`f05991542bfcc9fc79b1f7f931bdf9452852bc9e`), che introduce la pagina autonoma `/corsi/`. Al momento dell'avvio H.06 era in preview e in un branch separato. La dipendenza va considerata in sede di approvazione del merge.
+
+La pagina contiene Hero, Orientamento, Catalogo, Capire i percorsi e Primi passi. Il catalogo riusa i dati e l'ordinamento H.06. I filtri `ambito` e `tipologia` si applicano a tutto il dataset, prima del limite iniziale di 3, 4 o 6 card. L'espansione si mantiene durante il resize e si azzera al cambio dei filtri. URL, storico e UTM seguono il routing condiviso. Ogni card offre un solo collegamento alla scheda del corso.
+
+La homepage carica `/api/academy/job-families`. Il catalogo carica `/api/academy/job-roles` e raggruppa i ruoli per famiglia nell'ordine restituito dall'API. Il collegamento dalla homepage punta a `/corsi/#capire-i-percorsi`. La sezione professioni rimane indipendente dai filtri catalogo. Il proxy Vite delle due route è limitato al listener loopback esistente e usa il tunnel Directus già previsto. L'artefatto preview usa il gateway pubblico same-origin con base `/api`.
+
+Il questionario v1.1 avvia Q1 sulla situazione professionale attuale. La motivazione di Q2 dipende dalla risposta di Q1 e usa varianti contestuali. La fascia Orientamento mostra quindi i due controlli disabilitati in attesa di una futura integrazione con il flusso reale, senza opzioni duplicate o richieste draft. Le altre CTA riusano il componente che abilita l'orientamento solo in sviluppo.

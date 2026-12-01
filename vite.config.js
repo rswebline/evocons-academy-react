@@ -20,6 +20,12 @@ export default defineConfig({
           )
       },
 
+      '^/api/academy/job-(families|roles)([?].*)?$': {
+        target: directusTarget,
+        changeOrigin: true,
+        rewrite: path => path.replace(/^\/api\/academy\//, '/academy-catalog/')
+      },
+
       '^/api/academy/orientation/(quiz|next|result)$': {
         target: directusTarget,
         changeOrigin: true,

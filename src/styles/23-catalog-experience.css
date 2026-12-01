@@ -1,0 +1,195 @@
+.academy-catalog-page {
+  padding: 0 0 clamp(32px, 5vw, 72px);
+  background: #fff;
+  color: #0a1630;
+}
+
+.academy-catalog-page h2 {
+  margin: 0 0 .4em;
+  font-size: clamp(1.55rem, 2.4vw, 2.5rem);
+  line-height: 1.1;
+  letter-spacing: -.038em;
+}
+
+.catalog-hero {
+  position: relative;
+  display: grid;
+  align-items: center;
+  min-height: 420px;
+  background: linear-gradient(110deg, #edf5fd, #dcecff);
+  isolation: isolate;
+}
+
+.catalog-hero-content { padding-block: 36px; }
+.catalog-hero-content > :not(.catalog-actions) { max-width: min(52%, 650px); }
+.academy-catalog-page .catalog-hero h1 {
+  font-size: clamp(2.15rem, 4vw, 3.65rem);
+  margin: 0 0 .35em;
+}
+.catalog-hero h1 span { display: block; color: #1747cb; }
+.catalog-hero-content > p:not(.academy-home-eyebrow) { margin: 0 0 .9rem; }
+.catalog-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
+.catalog-actions .home-button { white-space: normal; text-align: center; }
+.catalog-actions button:disabled { cursor: not-allowed; }
+
+.catalog-hero-visual {
+  position: absolute;
+  inset: 0 0 0 51%;
+  overflow: hidden;
+  border-top-left-radius: 22% 95%;
+  z-index: -1;
+}
+.catalog-hero-visual img { width: 100%; height: 100%; object-fit: cover; object-position: 57% center; }
+.catalog-hero-visual::after {
+  content: '';
+  position: absolute;
+  width: 22%;
+  height: 55%;
+  right: -3%;
+  bottom: -7%;
+  transform: skewX(-31deg);
+  border-radius: 22px;
+  background: #246de1aa;
+  box-shadow: 32px -35px 0 #92c7ff88;
+}
+
+.catalog-orientation {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  align-items: center;
+  gap: clamp(18px, 4vw, 58px);
+  margin-block: clamp(24px, 4vw, 50px);
+  padding: clamp(18px, 2.5vw, 34px);
+  border-radius: 18px;
+  background: #f0f6ff;
+}
+.catalog-orientation p { margin-bottom: 0; }
+.catalog-orientation p.academy-home-eyebrow { margin-bottom: .45rem; }
+.catalog-orientation-controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+.catalog-orientation-controls label {
+  display: grid;
+  gap: .45rem;
+  padding: .8rem;
+  background: #fff;
+  border: 1px solid #dce6f5;
+  border-radius: 12px;
+}
+.catalog-orientation-controls label span { display: flex; align-items: center; gap: .5rem; font-weight: 750; }
+.catalog-orientation-controls label svg { color: #1747cb; flex: none; }
+.catalog-orientation-controls select {
+  width: 100%;
+  min-width: 0;
+  padding: .6rem;
+  border: 1px solid #c7d7e9;
+  border-radius: 8px;
+  font: inherit;
+  color: #425572;
+  background: #f7faff;
+  opacity: 1;
+}
+.catalog-orientation-controls .catalog-actions { grid-column: 1 / -1; color: #425572; font-size: .9rem; }
+
+.catalog-columns { display: grid; gap: 30px; align-items: start; }
+.catalog-results, .catalog-career-paths { min-width: 0; scroll-margin-top: 85px; }
+.catalog-results:focus, .catalog-career-paths:focus { outline: none; }
+.catalog-results > p:not(.academy-home-eyebrow), .catalog-career-paths > p:not(.academy-home-eyebrow) { margin: 0 0 1rem; }
+.academy-catalog-page .catalog-filters { padding: .75rem; margin-bottom: .9rem; gap: .65rem; }
+.academy-catalog-page .catalog-filter-chip { padding-inline: .75rem; }
+.catalog-result-count { font-size: .85rem; }
+.academy-catalog-page .course-grid { grid-template-columns: 1fr; gap: .75rem; }
+.academy-catalog-page .course-card { box-shadow: 0 3px 8px #08234e13; border-radius: 12px; }
+.catalog-course-link { position: relative; display: grid; grid-template-columns: minmax(0, 31%) minmax(0, 1fr); height: 100%; color: inherit; }
+.catalog-course-link:focus-visible { outline: 3px solid #2458f5; outline-offset: -3px; z-index: 1; }
+.academy-catalog-page .course-art { height: auto; min-height: 110px; }
+.academy-catalog-page .course-art::after { display: none; }
+.academy-catalog-page .course-body { position: relative; padding: 10px 24px 10px 10px; }
+.academy-catalog-page .course-kind { position: static; display: inline-block; padding: 3px 7px; margin-bottom: .4rem; font-size: .66rem; }
+.academy-catalog-page .course-body h3 { margin: 0 0 .45rem; font-size: clamp(.98rem, 1.15vw, 1.18rem); }
+.academy-catalog-page .course-body > p { -webkit-line-clamp: 2; font-size: .83rem; margin: 0 0 .5rem; }
+.academy-catalog-page .course-meta { gap: .3rem .6rem; font-size: .75rem; }
+.academy-catalog-page .course-meta span { white-space: normal; }
+.catalog-card-arrow { position: absolute; right: 7px; top: 50%; color: #1747cb; }
+.catalog-course-link:hover h3 { color: #1747cb; }
+.catalog-show-all { display: flex; margin: 1rem auto; }
+.catalog-results .course-disclaimer { margin-top: 1rem !important; }
+
+.catalog-career-paths {
+  padding: clamp(14px, 2vw, 22px);
+  background: #f0f6ff;
+  border-radius: 16px;
+  overflow-wrap: anywhere;
+}
+.catalog-family-list, .catalog-role-list { display: grid; gap: .5rem; }
+.catalog-family { border: 1px solid #d8e4f4; border-radius: 10px; background: #fff; }
+.catalog-family summary, .catalog-role summary {
+  display: grid;
+  align-items: center;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: .65rem;
+  min-height: 44px;
+  padding: .6rem .7rem;
+  cursor: pointer;
+  list-style: none;
+  border-radius: 8px;
+  font-weight: 750;
+}
+.catalog-family summary::-webkit-details-marker { display: none; }
+.catalog-family summary:focus-visible { outline: 2px solid #1747cb; outline-offset: -2px; }
+.catalog-family summary > svg:first-child { color: #1649da; }
+.catalog-family--cyber summary > svg:first-child { color: #108267; }
+.catalog-family--business summary > svg:first-child { color: #7040bd; }
+.catalog-family summary small { display: block; color: #4b5c77; font-weight: 500; }
+.catalog-family[open] > summary, .catalog-role[open] > summary { background: #e4efff; }
+.catalog-family[open] > summary > svg:last-child, .catalog-role[open] > summary > svg:last-child { transform: rotate(180deg); }
+.catalog-role-list { padding: .55rem; }
+.catalog-role { border: 1px solid #dce7f5; border-radius: 8px; }
+.catalog-role summary { grid-template-columns: minmax(0, 1fr) auto; }
+.catalog-role-content { padding: .7rem; font-size: .92rem; }
+.catalog-role-content p, .catalog-role-content dl { margin: 0 0 .75rem; }
+.catalog-role-content dt { font-weight: 750; }
+.catalog-role-content dd { margin: 0 0 .55rem; }
+.catalog-role-content h5 { margin: .75rem 0 .35rem; font-size: .88rem; }
+.catalog-role-courses { margin: 0; padding-inline-start: 1rem; }
+.catalog-role-courses li + li { margin-top: .35rem; }
+.catalog-role-courses a { color: #1649da; text-decoration: underline; }
+.catalog-role-courses svg { vertical-align: middle; }
+.catalog-role-courses small { display: block; }
+
+.catalog-first-steps {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  margin-top: clamp(28px, 5vw, 62px);
+  overflow: hidden;
+  border-radius: 20px;
+  background: linear-gradient(120deg, #101f3c, #0d305d);
+  color: #fff;
+}
+.catalog-first-steps > div { padding: clamp(20px, 3.7vw, 50px); }
+.catalog-first-steps .academy-home-eyebrow { color: #b7daff; }
+.catalog-first-steps img { width: 100%; height: 100%; object-fit: cover; }
+.catalog-first-steps ul { padding: 0; list-style: none; }
+.catalog-first-steps li { display: flex; gap: .55rem; align-items: start; margin-bottom: .4rem; }
+.catalog-first-steps li svg { flex: none; color: #6fd8ff; }
+.catalog-first-steps .catalog-light-button { color: #fff; border-color: #b0c9eb; background: #fff1; }
+.career-catalog-link { margin-top: 1rem; }
+
+@media (min-width: 768px) {
+  .academy-catalog-page .course-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .catalog-course-link { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
+  .academy-catalog-page .course-art { height: clamp(110px, 10vw, 150px); }
+}
+
+@media (min-width: 1280px) {
+  .catalog-columns { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 26px; }
+  .academy-catalog-page .course-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 767px) {
+  .catalog-hero { min-height: 0; }
+  .catalog-hero-content { padding-block: 30px 22px; }
+  .catalog-hero-content > :not(.catalog-actions) { max-width: 100%; }
+  .catalog-hero-visual { position: relative; inset: auto; height: clamp(160px, 44vw, 310px); border-radius: 0; }
+  .catalog-orientation, .catalog-first-steps { grid-template-columns: minmax(0, 1fr); }
+  .catalog-orientation-controls { grid-template-columns: minmax(0, 1fr); }
+  .catalog-first-steps img { aspect-ratio: 2; }
+}
