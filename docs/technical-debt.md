@@ -53,3 +53,8 @@ Il Footer mantiene il link all'informativa Privacy e il riferimento alla ragione
 ## Corsi in evidenza in homepage
 
 - **Priorità futura.** Valutare fino a tre corsi in evidenza in homepage, selezionati sulla base di dati di interesse e conversione. La definizione delle metriche e dei criteri di selezione precede l’implementazione. H.06 mantiene l’accesso al catalogo tramite la sezione Offerta formativa.
+
+## Spazio disco per la build frontend
+
+- **Aperto, priorità media.** Durante la rifinitura C.03, `npm ci` nella directory temporanea di build è fallito con `ENOSPC` mentre estraeva `lucide-react`. La build è stata completata in ambiente isolato riutilizzando le dipendenze installate dal medesimo lockfile.
+- **Intervento proposto.** Misurare il picco di spazio richiesto da installazione, cache e build, quindi introdurre una verifica preventiva dello spazio libero e una procedura di pulizia limitata agli artefatti temporanei del runner. Chiudere la voce dopo una build con `npm ci` e lockfile invariato in un ambiente temporaneo nuovo.

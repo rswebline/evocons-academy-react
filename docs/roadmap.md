@@ -1,6 +1,17 @@
 # Roadmap Evocons Academy
 
-Le iniziative seguenti sono successive a H.05. Perimetro, priorità e date saranno definiti con Product Owner e Solution Architect.
+## Sprint conclusi
+
+| Sprint | Esito |
+| --- | --- |
+| H.06 | Catalogo dinamico separato dalla homepage e disponibile in `/corsi/`. Armonizzate le schede corso e mantenuti filtri, URL e UTM. |
+| C.03 | Completate le cinque sezioni della pagina Corsi e l'integrazione delle professioni con le API C.02. Il Product Owner ha approvato la release preview `92465570fa50-6a3ac7cc6568`. |
+
+H.06 precede C.03 nella genealogia di `main`. Consulta la [documentazione della pagina Corsi](architecture/catalog-page.md).
+
+## Iniziative future
+
+Perimetro, priorità e date saranno definiti con Product Owner e Solution Architect.
 
 | Iniziativa | Obiettivo e decisioni da preparare |
 | --- | --- |
