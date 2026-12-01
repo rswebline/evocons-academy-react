@@ -1,5 +1,9 @@
 # Roadmap Evocons Academy
 
+## Release concluse
+
+- **Academy 2.0 — Homepage e Catalogo.** Chiusa il 2 dicembre 2026 dopo il collaudo di produzione del commit `42e6e92b15c1a46633b89be46ca16e624485fc69`. [Documentazione di rilascio](releases/academy-2.0.md)
+
 ## Sprint conclusi
 
 | Sprint | Esito |
