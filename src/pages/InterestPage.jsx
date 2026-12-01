@@ -103,7 +103,7 @@ function InterestPage() {
       <div className="container">
         <a
           className="course-back"
-          href={withUtm(course ? `/corsi/${encodeURIComponent(course.slug)}/` : '/#corsi')}
+          href={withUtm(course ? `/corsi/${encodeURIComponent(course.slug)}/` : '/corsi/')}
         >
           ← Torna ai corsi
         </a>
@@ -129,7 +129,7 @@ function InterestPage() {
             <a href={withUtm(`/corsi/${encodeURIComponent(slug)}/#calendario`)}>Cambia edizione</a>
           </div>}
           <a
-            href={withUtm(course ? `/corsi/${encodeURIComponent(course.slug)}/` : '/#corsi')}
+            href={withUtm(course ? `/corsi/${encodeURIComponent(course.slug)}/` : '/corsi/')}
             className="course-text-link"
           >
             Consulta il programma <ArrowRight size={17}/>

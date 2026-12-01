@@ -1,6 +1,6 @@
 import React from 'react';
 import { ArrowRight, ArrowUpRight, BookOpen, ChartNoAxesCombined, GraduationCap, Menu, MonitorPlay, Sparkles, Users, X, Lightbulb, BriefcaseBusiness, Clock3, Code2, Workflow, Target, Laptop, MapPin, CheckCircle2, CalendarDays } from 'lucide-react';
-import { courseSlug, interestUrl, contactUrl, API_BASE_URL, COURSE_CATEGORY_LABELS, withUtm } from '../config/app';
+import { catalogUrl, courseSlug, interestUrl, contactUrl, API_BASE_URL, COURSE_CATEGORY_LABELS, withUtm } from '../config/app';
 import { formatEditionDate, formatEditionTime, fetchEditions } from '../services/editions';
 
 const modules = [
@@ -126,11 +126,11 @@ function CoursePage(){
     return <main className="course-page"><section className="section"><div className="container"><p role="status">Caricamento del corso…</p></div></section></main>;
   }
   if (detailStatus === 'error') {
-    return <main className="course-page"><section className="section"><div className="container"><h1>Corso non disponibile</h1><p>Non è possibile visualizzare questo corso. Torna al catalogo per consultare i percorsi pubblicati.</p><a href={withUtm('/#corsi')} className="button button-primary">Torna ai corsi <ArrowRight size={17}/></a></div></section></main>;
+    return <main className="course-page"><section className="section"><div className="container"><h1>Corso non disponibile</h1><p>Non è possibile visualizzare questo corso. Torna al catalogo per consultare i percorsi pubblicati.</p><a href={catalogUrl()} className="button button-primary">Torna ai corsi <ArrowRight size={17}/></a></div></section></main>;
   }
   return <main className="course-page" id="home">
     <section className="course-hero"><div className="container course-hero-grid">
-      <div><a className="course-back" href={withUtm('/#corsi')}>← Tutti i percorsi</a><p className="eyebrow">{detailCategoryLabel} · {courseDetails.title.toLocaleUpperCase("it-IT")}</p>
+      <div><a className="course-back" href={catalogUrl()}>← Tutti i percorsi</a><p className="eyebrow">{detailCategoryLabel} · {courseDetails.title.toLocaleUpperCase("it-IT")}</p>
         <h1><EditorialTitle value={courseDetails?.hero_title} fallback={courseDetails.title}/></h1>
         <p className="course-hero-lead">{courseDetails?.hero_description || courseDetails.description}</p>
         <div className="course-facts"><span><MonitorPlay size={18}/> Online live</span><span><Clock3 size={18}/> {hoursLabel}{moduleCount ? ` · ${moduleCount} moduli` : ""}</span>{isPilotCourse && <span><Users size={18}/> Nessun prerequisito tecnico</span>}</div>

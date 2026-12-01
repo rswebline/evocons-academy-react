@@ -49,3 +49,7 @@ Proposta di pulizia. Verificare riferimenti nel codice, nelle procedure e nei pa
 | Verifica prima del rilascio | Alta | Confermare sul gateway autenticato il catalogo reale, la matrice di accesso API in sola lettura e l'header di non indicizzazione anche sulle risposte autenticate. Completare il smoke test Safari e confermare con il Product Owner i riferimenti fiscali, le eventuali pagine legali aggiuntive e i profili social da mostrare. |
 
 Il Footer mantiene il link all'informativa Privacy e il riferimento alla ragione sociale verificabile nell'informativa. I collegamenti interni conservano gli UTM già supportati. Verso Evocons si inoltrano solo valori riconosciuti di `utm_source` e `utm_medium`, senza parametri liberi o referer. Le quattro evoluzioni concordate sono registrate nella [roadmap](roadmap.md).
+
+## Corsi in evidenza in homepage
+
+- **Priorità futura.** Valutare fino a tre corsi in evidenza in homepage, selezionati sulla base di dati di interesse e conversione. La definizione delle metriche e dei criteri di selezione precede l’implementazione. H.06 mantiene l’accesso al catalogo tramite la sezione Offerta formativa.

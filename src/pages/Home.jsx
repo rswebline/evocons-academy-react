@@ -1,7 +1,4 @@
 import React from 'react';
-import { ArrowRight, MonitorPlay, Lightbulb, Clock3, Code2, Workflow, CalendarDays } from 'lucide-react';
-import { API_BASE_URL, contactUrl, COURSE_CATEGORY_LABELS, initialCatalogDiscipline, withUtm } from '../config/app';
-import { formatEditionDate, fetchEditions } from '../services/editions';
 import HomeHero from '../components/home/HomeHero';
 import MarketScenario from '../components/home/MarketScenario';
 import CareerProfiles from '../components/home/CareerProfiles';
@@ -14,13 +11,8 @@ import CareerDevelopment from '../components/home/CareerDevelopment';
 import EditorialResources from '../components/home/EditorialResources';
 import AcademyBusiness from '../components/home/AcademyBusiness';
 import HomepageClosing from '../components/home/HomepageClosing';
-import Footer from '../components/Footer';
 
-function Home() {
-  const [selectedLevel, setSelectedLevel] = React.useState('all');
-  const [selectedArea, setSelectedArea] = React.useState(initialCatalogDiscipline);
-  const catalogRef = React.useRef(null);
-
+export default function Home() {
   React.useEffect(() => {
     const target = document.getElementById(window.location.hash.slice(1));
     if (!target) return;
@@ -29,192 +21,20 @@ function Home() {
     target.scrollIntoView({ behavior: 'instant' });
   }, []);
 
-  function openCatalog(area) {
-    setSelectedArea(area);
-    if (area === 'all') setSelectedLevel('all');
-    catalogRef.current?.focus({ preventScroll: true });
-    catalogRef.current?.scrollIntoView();
-  }
-
   return (
-    <>
-      <main id="home">
-        <HomeHero />
-        <MarketScenario />
-        <CareerProfiles />
-        <OrientationBanner />
-        <TrainingOffer onSelectDiscipline={openCatalog} />
-        <Courses
-          selectedLevel={selectedLevel}
-          setSelectedLevel={setSelectedLevel}
-          selectedArea={selectedArea}
-          setSelectedArea={setSelectedArea}
-          catalogRef={catalogRef}
-        />
-        <WhyAcademy />
-        <AcademyMethod />
-        <AiLiteracyAssessment />
-        <CareerDevelopment />
-        <EditorialResources />
-        <AcademyBusiness />
-        <HomepageClosing />
-      </main>
-      <Footer onSelectDiscipline={openCatalog} />
-    </>
+    <main id="home">
+      <HomeHero />
+      <MarketScenario />
+      <CareerProfiles />
+      <OrientationBanner />
+      <TrainingOffer />
+      <WhyAcademy />
+      <AcademyMethod />
+      <AiLiteracyAssessment />
+      <CareerDevelopment />
+      <EditorialResources />
+      <AcademyBusiness />
+      <HomepageClosing />
+    </main>
   );
 }
-
-
-
-const courses = [
-  {slug:'ai-per-il-lavoro',kind:'MICRO-CORSI',title:'AI per il lavoro',description:'Micro-corsi pratici, acquistabili singolarmente o come percorso completo. Inizia dagli strumenti e dalla produttività.',duration:'10 ore · primo modulo',format:'Online in diretta',icon:Lightbulb,theme:'work',label:'Percorso introduttivo',image:'https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=960&q=85',imageAlt:'Spazio di lavoro contemporaneo per sviluppare competenze digitali'},
-  {slug:'ai-automation-specialist',kind:'SPECIALIZZAZIONE',title:'AI Automation Specialist',description:'Dagli strumenti AI ai workflow: scopri come progettare automazioni utili per attività e processi reali.',duration:'Durata da definire',format:'Live online · In presenza',icon:Workflow,theme:'automation',label:'Percorso specialistico',image:'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=960&q=85',imageAlt:'Dashboard di analisi dati e processi digitali'},
-  {slug:'ai-engineering',kind:'MASTER',title:'AI Engineering',description:'Progetta applicazioni intelligenti con LLM, RAG e agenti AI, partendo dalle competenze di sviluppo software.',duration:'5–6 mesi · ipotesi',format:'Con partner formativo',icon:Code2,theme:'engineering',label:'Master in definizione',image:'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=960&q=85',imageAlt:'Schermo con codice software durante lo sviluppo di applicazioni'}
-];
-
-// Le date MySQL sono restituite come ISO UTC: formattarle in UTC evita slittamenti di giorno.
-
-
-function normalizeTaxonomy(tags) {
-  if (!Array.isArray(tags)) return [];
-  const areas = new Map();
-  for (const tag of tags) {
-    if (typeof tag?.slug !== 'string' || typeof tag.name !== 'string') continue;
-    const value = tag.slug.trim().toLowerCase();
-    const label = tag.name.trim();
-    if (!value || !label || value === 'all') continue;
-    const sort = tag.sort == null || tag.sort === '' ? Infinity : Number(tag.sort);
-    areas.set(value, { value, label, sort: Number.isFinite(sort) ? sort : Infinity });
-  }
-  return [...areas.values()].sort((a, b) => (a.sort - b.sort) || a.label.localeCompare(b.label, 'it') || a.value.localeCompare(b.value));
-}
-
-// Legge esclusivamente tag effettivamente restituiti dall'API.
-// Supporta stringhe, array e oggetti espansi da Directus.
-function normalizeCourseTags(course) {
-  const raw = course.tags ?? [];
-  const values = Array.isArray(raw) ? raw : typeof raw === 'string' ? raw.split(',') : [];
-  return [...new Set(values.flatMap(item => {
-    if (typeof item === 'string') return [item];
-    if (!item || typeof item !== 'object') return [];
-    const tag = item.course_tags_id ?? item.tag_id ?? item.tag ?? item;
-    if (typeof tag === 'string') return [tag];
-    if (tag && typeof tag === 'object') return [tag.slug ?? tag.code ?? tag.name ?? ''];
-    return [];
-  }).map(value => String(value).trim().toLowerCase()).filter(Boolean))];
-}
-
-function normalizedCategory(category) {
-  if (category === 'micro-course') return 'base';
-  if (category === 'specialization') return 'professional';
-  return category;
-}
-
-function Courses({ selectedLevel, setSelectedLevel, selectedArea, setSelectedArea, catalogRef }) {
-  const [publishedCourses, setPublishedCourses] = React.useState([]);
-  const [catalogStatus, setCatalogStatus] = React.useState('loading');
-  const [editionsBySlug, setEditionsBySlug] = React.useState({});
-  const [courseAreas, setCourseAreas] = React.useState([]);
-  const availableAreas = courseAreas.filter(area => publishedCourses.some(course => normalizeCourseTags(course).includes(area.value)));
-  const filteredCourses = publishedCourses.filter(course => (selectedLevel === 'all' || normalizedCategory(course.category) === selectedLevel) && (selectedArea === 'all' || normalizeCourseTags(course).includes(selectedArea)));
-
-  React.useEffect(() => {
-    const controller = new AbortController();
-    async function loadCatalog() {
-      try {
-        const response = await fetch(`${API_BASE_URL}/academy/courses`, { signal: controller.signal });
-        if (!response.ok) throw new Error('Catalogo non disponibile');
-        const payload = await response.json();
-        if (!Array.isArray(payload.data)) throw new Error('Formato catalogo non valido');
-        const validCourses = payload.data.filter(course => course && typeof course.slug === 'string' && typeof course.title === 'string');
-        const taxonomy = Array.isArray(payload.meta?.tags)
-          ? payload.meta.tags
-          : validCourses.flatMap(course => Array.isArray(course.tags) ? course.tags : []);
-        setCourseAreas(normalizeTaxonomy(taxonomy));
-        setPublishedCourses(validCourses);
-        setCatalogStatus('ready');
-        // Un errore sul calendario di un corso non deve rendere indisponibile il catalogo.
-        const results = await Promise.allSettled(validCourses.map(course => fetchEditions(course.slug, controller.signal)));
-        if (!controller.signal.aborted) {
-          const next = {};
-          results.forEach((result, index) => {
-            if (result.status === 'fulfilled') next[validCourses[index].slug] = result.value;
-          });
-          setEditionsBySlug(next);
-        }
-      } catch (error) {
-        if (error.name !== 'AbortError') setCatalogStatus('error');
-      }
-    }
-    loadCatalog();
-    return () => controller.abort();
-  }, []);
-
-  return <section id="corsi" ref={catalogRef} tabIndex={-1} className="section courses-section" aria-labelledby="courses-title"><div className="container">
-    <div className="section-heading"><div><p className="eyebrow">I PERCORSI</p><h2 id="courses-title">Trova il percorso giusto per te.</h2><p>Dal primo utilizzo dell'AI alla specializzazione tecnica.</p></div><span className="section-hint">Corsi Base, Professional e Master</span></div>
-    {catalogStatus === 'loading' && <p role="status">Caricamento dei corsi in corso…</p>}
-    {catalogStatus === 'error' && <p role="alert">Il catalogo non è momentaneamente disponibile. Riprova più tardi.</p>}
-    {catalogStatus === 'ready' && publishedCourses.length === 0 && <p>Al momento non ci sono corsi pubblicati.</p>}
-    {catalogStatus === 'ready' && publishedCourses.length > 0 && <>
-      <div className="catalog-filters" aria-label="Filtra i percorsi formativi">
-        <div className="catalog-filter-group" role="group" aria-label="Tipologia del percorso">
-          <span className="catalog-filter-label">Tipologia del percorso</span>
-          <div className="catalog-filter-options">
-            {[{value:'all',label:'Tutti'},{value:'base',label:'Base'},{value:'professional',label:'Professional'},{value:'master',label:'Master'}].map(item => <button key={item.value} type="button" className="catalog-filter-chip" aria-pressed={selectedLevel === item.value} onClick={() => setSelectedLevel(item.value)}>{item.label}</button>)}
-          </div>
-        </div>
-        <div className="catalog-filter-group" role="group" aria-label="Ambito formativo">
-          <span className="catalog-filter-label">Ambito formativo</span>
-          <div className="catalog-filter-options">
-            {[{value:'all',label:'Tutti'}, ...courseAreas].map(item => <button key={item.value} type="button" className="catalog-filter-chip" aria-pressed={selectedArea === item.value} disabled={item.value !== 'all' && !availableAreas.some(area => area.value === item.value)} onClick={() => setSelectedArea(item.value)}>{item.label}</button>)}
-          </div>
-        </div>
-        <div className="catalog-filter-summary">
-          <span className="catalog-result-count" role="status">{filteredCourses.length} {filteredCourses.length === 1 ? 'corso' : 'corsi'}</span>
-          {(selectedLevel !== 'all' || selectedArea !== 'all') && <button type="button" className="catalog-reset" onClick={() => {setSelectedLevel('all');setSelectedArea('all');}}>Azzera filtri ×</button>}
-        </div>
-      </div>
-      {filteredCourses.length === 0 && <p role="status">Nessun corso corrisponde ai filtri selezionati. <button type="button" className="catalog-reset" onClick={() => { setSelectedLevel('all'); setSelectedArea('all'); }}>Azzera filtri</button></p>}
-      <div className="course-grid">{filteredCourses.map(course => {
-      const isProfessional = ['professional', 'specialization'].includes(course.category);
-      const isMaster = course.category === 'master';
-      const presentation = courses.find(item => item.slug === course.slug);
-const categoryLabel = COURSE_CATEGORY_LABELS[course.category] || 'CORSO';
-      const theme = presentation?.theme || 'work';
-      const fallbackImage = presentation?.image || 'https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=960&q=85';
-      const image = course.image ? `${API_BASE_URL}/academy/courses/${encodeURIComponent(course.slug)}/image` : fallbackImage;
-      const imageAlt = presentation?.imageAlt || 'Ambiente di formazione digitale';
-      const detailAvailable = Boolean(course.slug);
-      const hours = Number(course.duration_hours);
-
-const durationLabel =
-  Number.isFinite(hours) && hours > 0
-    ? `${hours.toLocaleString('it-IT')} ore`
-    : 'Durata da definire';
-
-const deliveryLabels = {
-  online_live: 'Online in diretta',
-  in_person: 'In presenza',
-  hybrid: 'Modalità ibrida'
-};
-
-const formatLabel =
-  deliveryLabels[course.delivery_mode] || 'Modalità da confermare';
-
-      return <article className="course-card" key={course.id || course.slug}>
-        <div className={`course-art course-art-${theme}`}><a className="course-art-link" href={withUtm(`/corsi/${encodeURIComponent(course.slug)}/`)} aria-label={`Scopri il corso ${course.title}`}><img className="course-art-image" src={image} alt={imageAlt} loading="lazy" decoding="async" onError={event => { if (event.currentTarget.src !== fallbackImage) event.currentTarget.src = fallbackImage; }}/></a><span className={`course-kind ${isProfessional ? 'course-kind-professional' : isMaster ? 'course-kind-master' : ''}`}>
-  {categoryLabel}
-</span><span className="course-art-caption">{presentation?.label || 'Evocons Academy'}</span></div>
-        <div className="course-body"><h3><a className="course-title-link" href={withUtm(`/corsi/${encodeURIComponent(course.slug)}/`)}>{course.title}</a></h3><p>{course.description || 'Scopri il percorso formativo di Evocons Academy.'}</p><div className="course-meta">
-  <span><Clock3 size={15}/>{durationLabel}</span>
-  <span><MonitorPlay size={15}/>{formatLabel}</span>
-</div>
-{editionsBySlug[course.slug]?.length > 0 && <div className="course-edition-dates"><strong>Prossime edizioni</strong>{editionsBySlug[course.slug].map(edition => <span key={edition.id || edition.edition_code}><CalendarDays size={15} aria-hidden="true"/>{formatEditionDate(edition.start_date)}</span>)}</div>}
- <a className="course-status course-link" href={detailAvailable ? withUtm(`/corsi/${encodeURIComponent(course.slug)}/`) : contactUrl}>{detailAvailable ? 'Scopri il corso →' : 'Richiedi informazioni →'}</a></div>
-      </article>;
-    })}</div></>}
-    <p className="course-disclaimer">Consulta la pagina di ciascun corso per conoscere programma, durata, prossime edizioni e modalità di partecipazione.</p>
-  </div></section>;
-}
-
-export default Home;

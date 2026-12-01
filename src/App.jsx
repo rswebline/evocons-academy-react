@@ -1,14 +1,27 @@
 import React from 'react';
 import Header from './components/Header';
 import Footer from './components/Footer';
+import CatalogPage from './pages/CatalogPage';
 import Home from './pages/Home';
 import CoursePage from './pages/CoursePage';
 import InterestPage from './pages/InterestPage';
 import PrivacyPage from './pages/PrivacyPage';
 import OrientationPage from './pages/OrientationPage';
-import { isPrivacyPage, isInterestPage, isCoursePage, pathname } from './config/app';
+import { catalogUrl, isCatalogPage, isPrivacyPage, isInterestPage, isCoursePage, pathname, readCatalogFilters } from './config/app';
 
 function App() {
+  const { area, level } = readCatalogFilters();
+  const { hash, search } = window.location;
+  const legacyCatalog = pathname === '/' && (
+    hash === '#corsi' || (!hash && new URLSearchParams(search).has('ambito'))
+  );
+
+  React.useEffect(() => {
+    if (legacyCatalog) window.location.replace(catalogUrl(area, level));
+  }, [legacyCatalog, area, level]);
+
+  if (legacyCatalog) return null;
+
   const page = pathname === '/orientamento' && import.meta.env.DEV
     ? <OrientationPage />
     : isPrivacyPage
@@ -17,9 +30,11 @@ function App() {
         ? <InterestPage />
         : isCoursePage
           ? <CoursePage />
-          : null;
+          : isCatalogPage
+            ? <CatalogPage />
+            : <Home />;
 
-  return <><Header />{page ? <>{page}<Footer /></> : <Home />}</>;
+  return <><Header />{page}<Footer /></>;
 }
 
 export default App;

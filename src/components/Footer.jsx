@@ -41,17 +41,8 @@ const footerGroups = [
   },
 ];
 
-function FooterLink({ label, discipline, anchor, devPath, external, onSelectDiscipline }) {
-  if (discipline) {
-    return (
-      <a href={catalogUrl(discipline)} onClick={event => {
-        if (onSelectDiscipline && event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
-          event.preventDefault();
-          onSelectDiscipline(discipline);
-        }
-      }}>{label}</a>
-    );
-  }
+function FooterLink({ label, discipline, anchor, devPath, external }) {
+  if (discipline) return <a href={catalogUrl(discipline)}>{label}</a>;
   if (anchor) return <a href={isInnerPage ? withUtm(`/#${anchor}`) : `#${anchor}`}>{label}</a>;
   if (devPath && import.meta.env.DEV) return <a href={withUtm(devPath)}>{label}</a>;
   if (external) return <a href={withEvoconsUtm(external)} referrerPolicy="no-referrer">{label}</a>;
@@ -59,7 +50,7 @@ function FooterLink({ label, discipline, anchor, devPath, external, onSelectDisc
   return <span className="footer-link-unavailable" aria-disabled="true">{label} <small>In preparazione</small></span>;
 }
 
-export default function Footer({ onSelectDiscipline }) {
+export default function Footer() {
   return (
     <footer className="academy-footer" aria-label="Informazioni Evocons Academy">
       <div className="academy-home-container footer-top">
@@ -82,7 +73,7 @@ export default function Footer({ onSelectDiscipline }) {
             <div className="footer-links" key={title}>
               <h2>{title}</h2>
               <ul>
-                {links.map(link => <li key={link.label}><FooterLink {...link} onSelectDiscipline={onSelectDiscipline} /></li>)}
+                {links.map(link => <li key={link.label}><FooterLink {...link} /></li>)}
               </ul>
             </div>
           ))}

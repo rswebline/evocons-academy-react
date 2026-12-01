@@ -54,16 +54,17 @@ export function withUtm(url) {
 
 export const pathname = window.location.pathname.replace(/\/$/, '') || '/';
 export const courseSlug = pathname.match(/^\/corsi\/([a-z0-9-]+)$/)?.[1] ?? null;
+export const isCatalogPage = pathname === '/corsi';
 export const isCoursePage = courseSlug !== null;
 export const isInterestPage = pathname === '/manifestazione-interesse';
 export const isPrivacyPage = pathname === '/privacy';
 export const isOrientationPage = pathname === '/orientamento';
 
 export const isInnerPage =
-  isCoursePage || isInterestPage || isPrivacyPage || isOrientationPage;
+  isCatalogPage || isCoursePage || isInterestPage || isPrivacyPage || isOrientationPage;
 export const interestUrl = courseSlug
   ? withUtm(`/manifestazione-interesse?corso=${encodeURIComponent(courseSlug)}`)
-  : '/#corsi';
+  : withUtm('/corsi/');
 export const contactUrl = 'https://www.evocons.it/contatti';
 export const evoconsUrl = 'https://www.evocons.it/';
 
@@ -84,17 +85,24 @@ export function withEvoconsUtm(url) {
   return target.href;
 }
 
-const catalogDisciplines = new Set(['ai', 'data-analytics', 'cybersecurity']);
+const catalogLevels = new Set(['base', 'professional', 'master']);
 
-export function catalogUrl(discipline) {
-  return withUtm(catalogDisciplines.has(discipline) ? `/?ambito=${discipline}#corsi` : '/#corsi');
+export function catalogUrl(area = 'all', level = 'all') {
+  const params = new URLSearchParams();
+  if (area !== 'all') params.set('ambito', area);
+  if (level !== 'all') params.set('tipologia', level);
+  return withUtm(params.size ? `/corsi/?${params}` : '/corsi/');
 }
 
-export function initialCatalogDiscipline() {
-  const discipline = new URLSearchParams(window.location.search).get('ambito');
-  return catalogDisciplines.has(discipline) ? discipline : 'all';
+export function readCatalogFilters() {
+  const params = new URLSearchParams(window.location.search);
+  const area = params.get('ambito')?.trim().toLowerCase();
+  const level = params.get('tipologia')?.trim().toLowerCase();
+  return {
+    area: area || 'all',
+    level: catalogLevels.has(level) ? level : 'all',
+  };
 }
-
 
 export const ENROLLMENT_ENABLED = import.meta.env.VITE_ACADEMY_ENROLLMENT_ENABLED === 'true';
 export const API_BASE_URL = (import.meta.env.VITE_ACADEMY_API_BASE_URL || '').replace(/\/$/, '');
