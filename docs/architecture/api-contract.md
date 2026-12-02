@@ -24,7 +24,7 @@ Le domande del quiz includono ID, testo, tipo di selezione, cardinalità e rispo
 
 ## Orientamento pubblico predisposto nel backend
 
-Academy TEST ha verificato le route Directus `GET /academy-orientation/public/quiz`, `POST /academy-orientation/public/next` e `POST /academy-orientation/public/result`. Mantengono la struttura JSON del draft, con `mode: published` su quiz e risultato. Il flag pubblico è disattivato e le route draft del frontend restano riservate al proxy di sviluppo. L’integrazione pubblica attende una mappatura gateway dedicata. [Contratto backend](https://github.com/rswebline/evocons-academy-api/blob/main/docs/architecture/api-contract.md)
+Academy TEST ha verificato le route Directus `GET /academy-orientation/public/quiz`, `POST /academy-orientation/public/next` e `POST /academy-orientation/public/result`. Mantengono la struttura JSON del draft, con `mode: published` su quiz e risultato. Il flag pubblico è disattivato e le route draft del frontend restano riservate al proxy di sviluppo. Il [gateway Nginx TEST](../infrastructure/orientation-test-gateway.md) usa i percorsi React esistenti. Il collaudo end-to-end con Directus TEST ha verificato il routing, i rifiuti prima dell’inoltro oltre 8 KiB, le quote separate e i 404 dopo lo spegnimento del flag. L’attivazione sui virtual host operativi richiede una decisione separata. [Contratto backend](https://github.com/rswebline/evocons-academy-api/blob/main/docs/architecture/api-contract.md)
 
 ## Instradamento e stato delle evidenze
 

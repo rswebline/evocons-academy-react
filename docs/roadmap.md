@@ -8,6 +8,7 @@
 
 | Sprint | Esito |
 | --- | --- |
+| 3.5a.05 | Gateway Nginx isolato collaudato con Directus TEST. Limite di 8 KiB prima del proxy, 30 richieste/minuto per client e 120 globali verificate. Flag spento, fixture a draft, credenziale temporanea rimossa e listener arrestato. |
 | 3.5a.04 | Hardening orientamento approvato. In Academy TEST sono passati 24 percorsi e 14 scenari di matching. Separazione draft/pubblico verificata, fixture sintetiche conservate e flag pubblico spento. |
 | 3.5a.03 | Academy TEST operativo e isolato, con confronto MySQL a zero differenze funzionali. |
 | H.06 | Catalogo dinamico separato dalla homepage e disponibile in `/corsi/`. Armonizzate le schede corso e mantenuti filtri, URL e UTM. |
@@ -17,7 +18,7 @@ H.06 precede C.03 nella genealogia di `main`. Consulta la [documentazione della 
 
 ## Iniziative future
 
-La 3.5a.05 resta da avviare. Comprende la protezione del payload di 8 KiB prima del parsing e la verifica delle quote sul gateway.
+La 3.5a.06 resta da avviare.
 
 Perimetro, priorità e date delle iniziative seguenti saranno definiti con Product Owner e Solution Architect.
 

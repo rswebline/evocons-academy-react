@@ -5,7 +5,7 @@ Le priorità sono proposte. L'attuazione segue il perimetro dello Sprint approva
 | Priorità | Riscontro versionato o locale | Dipendenza e intervento proposto |
 | --- | --- | --- |
 | Chiuso in 3.5a.04 | Academy TEST conserva le fixture sintetiche. Collaudo autenticato completato con 24 percorsi e 14 scenari di matching. | Riutilizzare le fixture nel prossimo collaudo con il flag pubblico disattivato fuori dalle prove autorizzate. |
-| Alta | Le route pubbliche dell’orientamento sono collaudate in TEST. Il flag è spento e il gateway pubblico resta da predisporre. | In 3.5a.05, limitare il corpo a 8 KiB prima del parsing, verificare quote dietro proxy, accessi e rollback. |
+| Alta | Gateway Nginx collaudato in TEST con limite di 8 KiB prima del parsing e quote separate. Flag pubblico spento. | Prima di un rilascio, approvare la topologia operativa, il perimetro di fiducia e la rotazione della credenziale. Verificare framing sulle versioni HTTP effettive e capacità con proxy o più istanze. |
 | Alta | React richiede le edizioni. Nginx versionato omette la route, presente nel backend. | Confermare configurazione operativa e revisione Directus. Allineare il mapping previa approvazione e verificare scheda corso e modulo. |
 | Media | Copie Directus nel frontend divergenti dall'API autorevole. | Identificare eventuali consumatori delle copie e concordarne il ciclo di vita. |
 | Media | Mancano suite automatizzate frontend e workflow CI versionati. | Concordare fixture e ambiente. Coprire routing, catalogo, edizioni, modulo e quiz draft. |
