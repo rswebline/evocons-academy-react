@@ -4,7 +4,7 @@ Le priorità sono proposte. L'attuazione segue il perimetro dello Sprint approva
 
 | Priorità | Riscontro versionato o locale | Dipendenza e intervento proposto |
 | --- | --- | --- |
-| Alta | Non è ancora disponibile un ambiente dati di collaudo isolato. Lo sviluppo locale usa Directus sul VPS via tunnel SSH. | Predisporre un'istanza con database e accessi separati, schema riproducibile e dati fittizi. Usarla per i flussi con scritture e le regressioni. |
+| Alta | Academy TEST è operativo. Lo schema MySQL ha superato il confronto strutturale e il catalogo è vuoto. | Predisporre fixture sintetiche e collaudare orientamento v1.1 e matching con accesso TEST. Misurare risorse sotto carico. |
 | Media | Le modalità di pubblicazione dell'orientamento sono ancora da definire. | Prima di qualsiasi esposizione, approvare un piano per accesso con privilegi minimi, trattamento dei dati, limitazione delle richieste, verifiche in collaudo isolato e rollback. Preservare il draft e le versioni esistenti. |
 | Alta | React richiede le edizioni. Nginx versionato omette la route, presente nel backend. | Confermare configurazione operativa e revisione Directus. Allineare il mapping previa approvazione e verificare scheda corso e modulo. |
 | Media | Copie Directus nel frontend divergenti dall'API autorevole. | Identificare eventuali consumatori delle copie e concordarne il ciclo di vita. |
@@ -13,7 +13,7 @@ Le priorità sono proposte. L'attuazione segue il perimetro dello Sprint approva
 
 **Scelta architetturale.** L'assenza del quiz draft dalle route pubbliche è prevista.
 
-**Da verificare operativamente.** Instradamento edizioni, disponibilità del backend di collaudo e compatibilità dell'informativa con la revisione enrollment attiva. Nessuna verifica runtime raccolta per questa pagina.
+**Da verificare operativamente.** Instradamento edizioni, collaudo funzionale con dati sintetici e compatibilità dell'informativa con la revisione enrollment attiva. Nessuna verifica runtime raccolta per questa pagina.
 
 ## Consolidamento T.01d
 
@@ -28,6 +28,8 @@ Inventario dei file di progetto, escluse dipendenze, output della build frontend
 | Versionati | `src/Archivio.zip`, `src/main.jsx.bck.jsx`, `src/main.jsx.sprint0.backup`, `src/styles.css.bck.css`, `src/styles.pre-modularization.css.bak` |
 | Locali non tracciati | `src/pages/Home.jsx.filters.bak`, `src/pages/Home.jsx.sprint1.bak`, `src/pages/Home.jsx.taxonomy.bak.2026-11-24T14-25-03-508Z`, `src/styles.css.sprint1.bak`, `src/styles/15-catalog-filters.css.filters.bak`, `infrastructure/directus/academy-catalog/index.bck.js` |
 | Copie Directus versionate | `infrastructure/directus/academy-catalog/` e `infrastructure/directus/academy-enrollment/`, inclusi i manifest. La fonte autorevole è il repository API. |
+
+**Consolidamento 3.5a.03.** I backup storici tracciati elencati sopra restano nel repository. La loro rimozione è rinviata a un intervento dedicato.
 
 Proposta di pulizia. Verificare riferimenti nel codice, nelle procedure e nei pacchetti di rilascio. Dopo approvazione, archiviare fuori dal repository gli eventuali file ancora utili e rimuovere i backup, lo ZIP e le copie Directus prive di consumatori. Concordare con il proprietario il trattamento dei backup locali.
 

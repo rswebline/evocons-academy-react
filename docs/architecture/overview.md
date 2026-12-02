@@ -14,7 +14,7 @@ Evocons Academy usa React 19, Vite 6 e Lucide React. `src/main.jsx` monta `App`;
 
 **Versionato.** Il quiz v1.1 è attivo con `import.meta.env.DEV`. Le estensioni in `infrastructure/directus/` sono copie di riferimento. Il repository API definisce il comportamento autorevole. Per l'instradamento consulta il [contratto API](api-contract.md).
 
-**Operativo dichiarato.** Lo sviluppo locale accede a Directus sul VPS tramite tunnel SSH. Non è ancora disponibile un ambiente dati di collaudo isolato.
+**Operativo verificato in 3.5a.03.** Academy TEST è operativo sul VPS con Directus su `127.0.0.1:8056` via tunnel SSH e un MySQL dedicato. Usare TEST con dati sintetici per le prove autorizzate che prevedono scritture.
 
 **Operativo verificato.** Nessuna verifica runtime in questo sprint.
 

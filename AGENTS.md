@@ -13,7 +13,7 @@ Consulta [architettura](docs/architecture/overview.md), [contratto API](docs/arc
 
 ## Accesso ai dati di sviluppo
 
-Lo sviluppo locale accede a Directus sul VPS tramite tunnel SSH. Non è ancora disponibile un ambiente dati di collaudo isolato. Prima di qualsiasi prova che possa scrivere, verifica la destinazione e ottieni approvazione se il database è operativo.
+Academy TEST è operativo sul VPS con Directus su `127.0.0.1:8056` via tunnel SSH e un MySQL dedicato. Usare TEST con dati sintetici per le prove autorizzate che prevedono scritture. Prima di qualsiasi prova che possa scrivere, verifica la destinazione e ottieni approvazione se il database è operativo.
 
 ## Sviluppo e verifiche frontend
 

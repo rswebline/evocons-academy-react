@@ -8,6 +8,7 @@
 
 | Sprint | Esito |
 | --- | --- |
+| 3.5a.03 | Academy TEST operativo e isolato. Confronto MySQL con zero differenze funzionali. Popolamento sintetico, collaudo autenticato di orientamento v1.1 e matching e misure sotto carico restano pianificati. |
 | H.06 | Catalogo dinamico separato dalla homepage e disponibile in `/corsi/`. Armonizzate le schede corso e mantenuti filtri, URL e UTM. |
 | C.03 | Completate le cinque sezioni della pagina Corsi e l'integrazione delle professioni con le API C.02. Il Product Owner ha approvato la release preview `92465570fa50-6a3ac7cc6568`. |
 

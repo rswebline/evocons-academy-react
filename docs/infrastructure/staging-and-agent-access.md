@@ -2,18 +2,18 @@
 
 **Sprint T.01e.2 · Preview operativa**
 
-La preview frontend di Evocons Academy è ospitata su `preview.academy.evocons.it` sul VPS Hetzner esistente. Codex può distribuire e ripristinare autonomamente il solo frontend di preview tramite l’identità SSH dedicata. Il Product Owner conserva il controllo esclusivo del frontend di produzione e del rilascio delle estensioni Directus sul VPS. Codex sviluppa e testa le estensioni in locale. Directus e database di collaudo sul VPS sono rinviati a una futura milestone.
+La preview frontend di Evocons Academy è ospitata su `preview.academy.evocons.it` sul VPS Hetzner esistente. Codex può distribuire e ripristinare autonomamente il solo frontend di preview tramite l’identità SSH dedicata. Il Product Owner conserva il controllo esclusivo del frontend di produzione e del rilascio delle estensioni Directus sul VPS. Codex sviluppa e testa le estensioni in locale. Academy TEST è operativo sul VPS da 3.5a.03, raggiungibile tramite tunnel SSH su `127.0.0.1:8056` e con database dedicato. La preview continua a usare le API pubbliche di sola lettura.
 
 ## Evidenze e confini
 
 - **Versionato.** Il frontend usa Vite su loopback. Il virtual host Nginx versionato descrive la produzione. Il modello locale della preview è distinto. Lo script di produzione sincronizza la build con rsync. Il repository API rimane la fonte autorevole delle estensioni Directus.
 - **Locale, non versionato.** Esiste uno script di preview che usa SSH, rsync con cancellazione e una verifica HTTP. Va preservato. La sua destinazione e le autorizzazioni correnti sul VPS non sono state verificate. Il flusso adottato usa release affiancate e attivazione atomica.
-- **Operativo dichiarato.** Lo sviluppo locale ha accesso a Directus sul VPS tramite tunnel SSH. La chiave di deploy non eredita quell'accesso. Per test locali che richiedono scritture usare una fixture o un'istanza locale con dati sintetici.
+- **Operativo dichiarato.** Lo sviluppo locale ha accesso a Directus sul VPS tramite tunnel SSH. La chiave di deploy non eredita quell'accesso. Per scritture autorizzate, usare Academy TEST con fixture sintetiche o un’istanza locale isolata.
 - **Operativo confermato dal Product Owner.** Preview raggiungibile in HTTPS con autenticazione e consultazione del catalogo. Sul VPS sono attive e collaudate le direttive upstream `proxy_ssl_verify on;` e `proxy_ssl_verify_depth 3;`.
 - **Operativo verificato tramite SSH dedicato.** Bubblewrap consente la scrittura in preview, esclude i percorsi host protetti e limita la rete al loopback. PTY, SFTP e forwarding locale e remoto sono stati rifiutati. Il collaudo release ha attivato `09a68827a83d-39a8b341d89e`, poi `7d1f3d1025a8-156712a207ed`, e ha ripristinato la prima. Entrambe erano disponibili al termine della prova.
 - **Copertura delle verifiche.** Il catalogo è confermato via HTTPS in preview. Il controllo delle edizioni con GET e HEAD è stato eseguito sul gateway pubblico. Il risultato del rollback è stato verificato tramite il gestore SSH.
 
-La preview serve il frontend statico e consulta le API pubbliche di sola lettura tramite il proprio virtual host. La build usa `/api` come base same-origin e mantiene disabilitato l'invio della manifestazione d'interesse. Per i flussi che richiedono scritture o API draft, usare fixture o mock locali. L'orientamento v1.1 resta draft e le versioni del quiz si preservano.
+La preview serve il frontend statico e consulta le API pubbliche di sola lettura tramite il proprio virtual host. La build usa `/api` come base same-origin e mantiene disabilitato l'invio della manifestazione d'interesse. Per i flussi che richiedono scritture o API draft, usare Academy TEST oppure mock locali. L'orientamento v1.1 resta draft e le versioni del quiz si preservano.
 
 Il Product Owner gestisce TLS, configurazione Nginx e protezione dell'intera preview. Il modello usa autenticazione HTTP Basic dedicata alla preview, header di non indicizzazione e una policy browser con connessioni same-origin. I file TLS e di autenticazione sono gestiti sul server dal Product Owner.
 
