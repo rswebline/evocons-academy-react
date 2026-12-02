@@ -208,6 +208,21 @@ def synthetic_suite(client, upstream):
     print("Fixture Nginx: routing, metodi, URI grezzo, header, 8 KiB, framing, redirect, errori, timeout e quota per peer verificati.")
 
 
+def recovery_suite(client, upstream):
+    address = "127.0.0.90"
+    for _ in range(5):
+        expect(client.call("GET", PUBLIC + "quiz", source=address), 200)
+    count = len(upstream.requests)
+    headers, _ = expect(client.call("GET", PUBLIC + "quiz", source=address), 429)
+    retry = int(headers["Retry-After"])
+    assert retry == 2 and len(upstream.requests) == count
+    expect(client.call("GET", PUBLIC + "quiz", source="127.0.0.91"), 200)
+    time.sleep(retry + .15)
+    expect(client.call("GET", PUBLIC + "quiz", source=address), 200)
+    assert len(upstream.requests) == count + 2
+    print("Recupero quota Nginx: HTTP 429 con Retry-After 2, secondo peer indipendente, primo peer riammesso dopo l’attesa.")
+
+
 def published_suite(client):
     accepted = 0
 
@@ -270,6 +285,7 @@ def main():
     parser.add_argument("--nginx", default="nginx")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--live-test", action="store_true", help="aggiunge il collaudo con flag spento su Academy TEST")
+    mode.add_argument("--recovery-test", action="store_true", help="esegue solo la prova del recupero quota con fixture")
     mode.add_argument("--published-test", action="store_true", help="verifica la fixture già pubblicata in Academy TEST")
     args = parser.parse_args()
     if not __debug__:
@@ -293,7 +309,12 @@ def main():
         stubbed = stubbed.replace("listen 127.0.0.1:18056;", f"listen 127.0.0.1:{port};")
         try:
             with nginx_instance(args.nginx, stubbed, port):
-                synthetic_suite(Client(port), upstream)
+                if args.recovery_test:
+                    recovery_suite(Client(port), upstream)
+                else:
+                    synthetic_suite(Client(port), upstream)
+            if args.recovery_test:
+                return
             key = secrets.token_hex(32)
             with nginx_instance(args.nginx, stubbed, port, gateway_key=key):
                 client = Client(port)

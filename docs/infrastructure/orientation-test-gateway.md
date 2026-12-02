@@ -70,3 +70,55 @@ Il collaudo della correzione è terminato con exit code 0. Le tre route hanno co
 Il report ha confermato il ripristino a draft e il riavvio a flag spento. Il controllo indipendente via SSH ha verificato i tre 404, l’assenza del listener temporaneo, dell’override contenente la chiave e del prefisso Nginx temporaneo. PID, worker e file operativi sono risultati invariati nel confronto prima/dopo.
 
 Per futuri collaudi, generare la chiave per la singola esecuzione. Rimuovere override e include privato dopo aver ricreato Directus con il flag spento. Per un eventuale rilascio, conservare la chiave in configurazione privata a permessi minimi e usare file 0600 per l’include. Ruotare la chiave con il ramo pubblico chiuso e aggiornare entrambi i lati prima della riattivazione. Evitare `nginx -T`, dump Compose e logging degli header durante l’impiego della credenziale.
+
+## 3.5a.06 — Checklist tecnica conclusiva
+
+Revisioni esaminate: backend `3e06738f8bc3a33d0e28ad3277882fbbfcaa2c89`, frontend `47f385e1cf594330964e691dd4aa07c4f4c13f1f`. L’hash SHA-256 dell’entry point orientamento in Academy TEST corrisponde al file della revisione backend. Il file Nginx usato dalla prova mirata corrisponde alla revisione frontend. Le verifiche aggiunte interessano solo gli strumenti di test.
+
+### Evidenze e lacune verificate
+
+- **E1 · Academy TEST, 3.5a.04.** `summary.log` in `academy-test-3.5a.04-result.Dg43XF` sul VPS. Esito 0, 24/24 percorsi, 14/14 scenari di matching, draft negato a un utente autenticato senza ruolo amministrativo, verifica delle collezioni riservate, concorrenza osservata. Backup gzip verificato nuovamente senza ripristino.
+- **E2 · Academy TEST, 3.5a.05.** `summary.log` in `academy-gateway-3.5a.05-result.SHpKbF` sul VPS. Esito 0, flusso positivo e limiti HTTP/1.x verificati, fixture a draft, 120 successi da peer distinti prima del 429 globale con `Retry-After: 58`. I file `nginx-before.txt` e `nginx-after.txt` coincidono.
+- **E3 · Backend locale, 3.5a.06.** Due test mirati con orologio controllato e richieste sospese. Le quote peer e globale restituiscono 429 fino al confine della finestra, con `Retry-After` da 60 a 1. Le richieste riprendono al confine. Quattro richieste ancora in elaborazione occupano tutti gli slot anche dopo il cambio finestra e il rilascio di uno slot ne ammette una sola.
+- **E4 · Nginx senza privilegi, 3.5a.06.** Su Nginx 1.24 con upstream sintetico, il sesto accesso dello stesso peer riceve 429 con `Retry-After: 2` e non raggiunge l’upstream. Un secondo peer procede. Il primo è riammesso dopo l’attesa. L’istanza temporanea è stata arrestata e il processo di sistema è rimasto invariato.
+- **E5 · Stato corrente in sola lettura, 3.5a.06.** Tre 404 sulle route pubbliche, listener Directus TEST solo su `127.0.0.1:8056`, timeout esterno sulla stessa porta, nessun listener su 18056. Assenti l’override temporaneo e il prefisso Nginx privato. Nginx di sistema e Directus PROD attivi. Ripristino applicativo e isolamento verificati senza carico su PROD.
+
+Comandi delle sole verifiche aggiunte, dalle root dei rispettivi repository:
+
+```bash
+node --test --test-name-pattern '3.5a.06' tools/test-orientation-hardening.mjs
+python3 tools/test-orientation-gateway.py --nginx /usr/sbin/nginx --recovery-test
+```
+
+### Matrice di accettazione
+
+| Requisito | Esito | Evidenza e perimetro |
+| --- | --- | --- |
+| Contratto `quiz`, `next`, `result`, scoring e matching con fixture | PASS | E1 e E2. Percorsi React, involucro JSON e regressioni dei risultati. |
+| Separazione draft/published e collezioni riservate | PASS | E1 e E2. Accesso controllato e v1.1 rimasta draft. |
+| Limite di 8 KiB prima dell’inoltro, chunked, framing mancante e gzip | PASS | E2 su HTTP/1.x. Accettazione a 8.192 byte e rifiuto a 8.193. |
+| Modello di fiducia e quote separate | PASS | E2. Client distinti superano il vecchio limite comune di 30 e rispettano il limite globale di 120. Test di header falsificati e peer non fidato nel backend. |
+| Saturazione, concorrenza e recupero dopo il 429 | PASS | E1 ed E2 per la saturazione osservata. E3 per i confini Directus e il rilascio degli slot. E4 per il recupero Nginx. |
+| Flag spento, revoca della credenziale temporanea e isolamento | PASS | E2 ed E5. Il servizio è tornato alla configurazione base senza override di prova e i file che custodivano la credenziale sono assenti. |
+| Rollback operativo del flag, della fixture e del listener | PASS | E2 ed E5. Ripristino a draft, tre 404, processo temporaneo assente e configurazioni Nginx operative invariate nel confronto. |
+| Recupero end-to-end con attesa reale del reset globale su Directus | NOT VERIFIED | Il confine è coperto in E3. Rinviabile alla preview con fixture e topologia approvate. |
+| Framing sulle versioni HTTP effettive della preview, proxy fidati e capacità aggregata | NOT VERIFIED | Dipende dalla futura topologia. E2 ed E4 coprono il gateway isolato su HTTP/1.x e un’unica istanza Directus. |
+| Ripristino effettivo del backup su istanza isolata e rollback della mappatura preview | NOT VERIFIED | Backup integro e procedura documentata. Eseguire prima di fare affidamento sul ripristino in preview. |
+
+**Chiusura approvata.** Il Solution Architect ha approvato la chiusura tecnica della 3.5a.06 e dello Sprint 3.5a. La matrice conserva l’esito originale del collaudo, con 7 PASS, 0 FAIL e 3 NOT VERIFIED. Le tre verifiche residue passano alla checklist 3.5b e sono obbligatorie prima del rilascio in produzione.
+
+### Condizioni di ingresso della 3.5b
+
+1. Approvare perimetro, destinazione preview, revisioni, fixture sintetiche e criteri di accettazione. Mantenere come baseline le revisioni e il modello di fiducia verificati in 3.5a.
+2. Concordare TLS e versioni HTTP terminate dal gateway, peer IPv4 fidato, accessi e gestione privata della credenziale. Definire verifica e rotazione con ramo pubblico chiuso e mantenere il flag disattivato fuori dalle prove autorizzate.
+3. Definire quote e capacità per la topologia effettiva, inclusi NAT, proxy e repliche. Includere il recupero reale dopo `Retry-After` nel collaudo preview.
+4. Approvare il perimetro del rilascio, il backup e il rollback della sola mappatura preview. Pianificare una prova di ripristino isolata con criteri di arresto e responsabilità definite.
+
+
+### Checklist 3.5b — Verifiche obbligatorie prima del rilascio in produzione
+
+- [ ] **Recupero end-to-end delle quote Directus.** Con fixture sintetiche nella preview approvata, raggiungere la quota globale senza carico su PROD. Registrare il 429, rispettare `Retry-After` e verificare che una richiesta valida torni a essere accettata dopo il reset reale.
+- [ ] **Framing, fiducia e capacità della topologia effettiva.** Sulle versioni HTTP terminate dal gateway verificare soglia di 8 KiB, rifiuto prima dell’inoltro e gestione delle richieste compresse. Verificare i peer fidati, l’isolamento delle quote con client distinti e la capacità aggregata con NAT, proxy e repliche previsti.
+- [ ] **Ripristino e rollback.** Ripristinare il backup su un’istanza isolata e verificarne l’esito. Provare il rollback della sola mappatura preview, confermando stato del flag e continuità dei servizi preesistenti.
+
+Registrare ambiente, revisione, esito ed evidenza per tutti e tre i controlli. Il rilascio in produzione richiede tre PASS e un’autorizzazione separata. La 3.5b resta da avviare.

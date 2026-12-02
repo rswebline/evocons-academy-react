@@ -8,6 +8,7 @@
 
 | Sprint | Esito |
 | --- | --- |
+| 3.5a.06 | Collaudo tecnico conclusivo approvato. Sprint 3.5a chiuso con 7 PASS, 0 FAIL e 3 verifiche obbligatorie trasferite alla 3.5b. [Matrice e checklist](infrastructure/orientation-test-gateway.md#35a06--checklist-tecnica-conclusiva) |
 | 3.5a.05 | Gateway Nginx isolato collaudato con Directus TEST. Limite di 8 KiB prima del proxy, 30 richieste/minuto per client e 120 globali verificate. Flag spento, fixture a draft, credenziale temporanea rimossa e listener arrestato. |
 | 3.5a.04 | Hardening orientamento approvato. In Academy TEST sono passati 24 percorsi e 14 scenari di matching. Separazione draft/pubblico verificata, fixture sintetiche conservate e flag pubblico spento. |
 | 3.5a.03 | Academy TEST operativo e isolato, con confronto MySQL a zero differenze funzionali. |
@@ -18,7 +19,7 @@ H.06 precede C.03 nella genealogia di `main`. Consulta la [documentazione della 
 
 ## Iniziative future
 
-La 3.5a.06 resta da avviare.
+La 3.5b resta da avviare. Le tre [verifiche di rilascio](infrastructure/orientation-test-gateway.md#checklist-35b--verifiche-obbligatorie-prima-del-rilascio-in-produzione) devono essere superate prima del rilascio in produzione.
 
 Perimetro, priorità e date delle iniziative seguenti saranno definiti con Product Owner e Solution Architect.
 
