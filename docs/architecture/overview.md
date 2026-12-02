@@ -16,6 +16,8 @@ Evocons Academy usa React 19, Vite 6 e Lucide React. `src/main.jsx` monta `App`;
 
 **Operativo verificato in 3.5a.03.** Academy TEST è operativo sul VPS con Directus su `127.0.0.1:8056` via tunnel SSH e un MySQL dedicato. Usare TEST con dati sintetici per le prove autorizzate che prevedono scritture.
 
+**Operativo verificato in 3.5a.04.** Academy TEST conserva le fixture sintetiche. Superati 24 percorsi e 14 scenari di matching. La v1.1 resta draft e il flag pubblico è disattivato. Le route pubbliche Directus sono state verificate in TEST. Il frontend continua a usare il contratto draft in sviluppo. La pubblicazione richiede la mappatura gateway dedicata.
+
 **Operativo verificato.** Nessuna verifica runtime in questo sprint.
 
 **Da verificare.** Configurazione effettiva dei proxy, destinazioni di collaudo e mappatura fra revisioni e release.

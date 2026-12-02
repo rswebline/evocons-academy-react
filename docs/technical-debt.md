@@ -4,8 +4,8 @@ Le priorità sono proposte. L'attuazione segue il perimetro dello Sprint approva
 
 | Priorità | Riscontro versionato o locale | Dipendenza e intervento proposto |
 | --- | --- | --- |
-| Alta | Academy TEST è operativo. Lo schema MySQL ha superato il confronto strutturale e il catalogo è vuoto. | Predisporre fixture sintetiche e collaudare orientamento v1.1 e matching con accesso TEST. Misurare risorse sotto carico. |
-| Media | Le modalità di pubblicazione dell'orientamento sono ancora da definire. | Prima di qualsiasi esposizione, approvare un piano per accesso con privilegi minimi, trattamento dei dati, limitazione delle richieste, verifiche in collaudo isolato e rollback. Preservare il draft e le versioni esistenti. |
+| Chiuso in 3.5a.04 | Academy TEST conserva le fixture sintetiche. Collaudo autenticato completato con 24 percorsi e 14 scenari di matching. | Riutilizzare le fixture nel prossimo collaudo con il flag pubblico disattivato fuori dalle prove autorizzate. |
+| Alta | Le route pubbliche dell’orientamento sono collaudate in TEST. Il flag è spento e il gateway pubblico resta da predisporre. | In 3.5a.05, limitare il corpo a 8 KiB prima del parsing, verificare quote dietro proxy, accessi e rollback. |
 | Alta | React richiede le edizioni. Nginx versionato omette la route, presente nel backend. | Confermare configurazione operativa e revisione Directus. Allineare il mapping previa approvazione e verificare scheda corso e modulo. |
 | Media | Copie Directus nel frontend divergenti dall'API autorevole. | Identificare eventuali consumatori delle copie e concordarne il ciclo di vita. |
 | Media | Mancano suite automatizzate frontend e workflow CI versionati. | Concordare fixture e ambiente. Coprire routing, catalogo, edizioni, modulo e quiz draft. |

@@ -22,6 +22,10 @@ Per il catalogo gestisci 404 e risposte non JSON oltre agli errori interni. L'en
 
 Le domande del quiz includono ID, testo, tipo di selezione, cardinalità e risposte con ID, etichetta e indicatore di esclusività. Gli ID delle risposte inviati nello storico sono interi. Il server valida versione, percorso e selezioni, con 400 per input invalido e 403 per accesso privo di autorizzazione amministrativa. Le raccomandazioni includono componenti del punteggio, condizioni e avvertenze. `orientation_enabled` è informativo durante lo sviluppo.
 
+## Orientamento pubblico predisposto nel backend
+
+Academy TEST ha verificato le route Directus `GET /academy-orientation/public/quiz`, `POST /academy-orientation/public/next` e `POST /academy-orientation/public/result`. Mantengono la struttura JSON del draft, con `mode: published` su quiz e risultato. Il flag pubblico è disattivato e le route draft del frontend restano riservate al proxy di sviluppo. L’integrazione pubblica attende una mappatura gateway dedicata. [Contratto backend](https://github.com/rswebline/evocons-academy-api/blob/main/docs/architecture/api-contract.md)
+
 ## Instradamento e stato delle evidenze
 
 - **Versionato.** Vite inoltra catalogo e orientamento a Directus locale. Il comando `npm run dev` usa il binding `127.0.0.1` dichiarato in `vite.config.js`. Il proxy del quiz gestisce l'autenticazione lato server. La modalità `DEV` abilita pagina e CTA. Il proxy Vite copre anche il percorso delle edizioni tramite la regola del catalogo. Le immagini richiedono URL coerenti con l'ambiente.

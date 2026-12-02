@@ -8,7 +8,8 @@
 
 | Sprint | Esito |
 | --- | --- |
-| 3.5a.03 | Academy TEST operativo e isolato. Confronto MySQL con zero differenze funzionali. Popolamento sintetico, collaudo autenticato di orientamento v1.1 e matching e misure sotto carico restano pianificati. |
+| 3.5a.04 | Hardening orientamento approvato. In Academy TEST sono passati 24 percorsi e 14 scenari di matching. Separazione draft/pubblico verificata, fixture sintetiche conservate e flag pubblico spento. |
+| 3.5a.03 | Academy TEST operativo e isolato, con confronto MySQL a zero differenze funzionali. |
 | H.06 | Catalogo dinamico separato dalla homepage e disponibile in `/corsi/`. Armonizzate le schede corso e mantenuti filtri, URL e UTM. |
 | C.03 | Completate le cinque sezioni della pagina Corsi e l'integrazione delle professioni con le API C.02. Il Product Owner ha approvato la release preview `92465570fa50-6a3ac7cc6568`. |
 
@@ -16,7 +17,9 @@ H.06 precede C.03 nella genealogia di `main`. Consulta la [documentazione della 
 
 ## Iniziative future
 
-Perimetro, priorità e date saranno definiti con Product Owner e Solution Architect.
+La 3.5a.05 resta da avviare. Comprende la protezione del payload di 8 KiB prima del parsing e la verifica delle quote sul gateway.
+
+Perimetro, priorità e date delle iniziative seguenti saranno definiti con Product Owner e Solution Architect.
 
 | Iniziativa | Obiettivo e decisioni da preparare |
 | --- | --- |
