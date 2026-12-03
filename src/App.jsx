@@ -7,7 +7,7 @@ import CoursePage from './pages/CoursePage';
 import InterestPage from './pages/InterestPage';
 import PrivacyPage from './pages/PrivacyPage';
 import OrientationPage from './pages/OrientationPage';
-import { catalogUrl, isCatalogPage, isPrivacyPage, isInterestPage, isCoursePage, pathname, readCatalogFilters } from './config/app';
+import { catalogUrl, isCatalogPage, isPrivacyPage, isInterestPage, isCoursePage, isOrientationPage, pathname, readCatalogFilters } from './config/app';
 
 function App() {
   const { area, level } = readCatalogFilters();
@@ -22,7 +22,7 @@ function App() {
 
   if (legacyCatalog) return null;
 
-  const page = pathname === '/orientamento' && import.meta.env.DEV
+  const page = isOrientationPage
     ? <OrientationPage />
     : isPrivacyPage
       ? <PrivacyPage />

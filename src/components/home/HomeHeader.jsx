@@ -1,6 +1,6 @@
 import React, { useRef, useState } from 'react';
 import { ChevronDown, Menu, X } from 'lucide-react';
-import { catalogUrl, isCatalogPage, isInnerPage, withUtm } from '../../config/app';
+import { catalogUrl, isCatalogPage, isInnerPage, isOrientationPage, orientationUrl, ORIENTATION_ENABLED, withUtm } from '../../config/app';
 import OrientationLink from './OrientationLink';
 
 function UnavailableItem({ children, disclosure = false }) {
@@ -39,8 +39,8 @@ export default function HomeHeader() {
         </button>
         <nav id="home-navigation" className={open ? 'home-nav is-open' : 'home-nav'} aria-label="Navigazione principale">
           <a href={catalogUrl()} aria-current={isCatalogPage ? 'page' : undefined} onClick={closeNavigation}>Corsi</a>
-          {import.meta.env.DEV
-            ? <a href={withUtm('/orientamento/')} onClick={closeNavigation}>Orientamento</a>
+          {ORIENTATION_ENABLED
+            ? <a href={orientationUrl} aria-current={isOrientationPage ? 'page' : undefined} onClick={closeNavigation}>Orientamento</a>
             : <UnavailableItem>Orientamento</UnavailableItem>}
           <UnavailableItem disclosure>Competenze</UnavailableItem>
           <a href={homeAnchor('risorse')} onClick={closeNavigation}>Risorse</a>

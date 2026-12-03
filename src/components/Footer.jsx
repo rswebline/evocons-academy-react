@@ -1,6 +1,6 @@
 import React from 'react';
 import { ArrowUpRight, Linkedin } from 'lucide-react';
-import { catalogUrl, contactUrl, evoconsUrl, isInnerPage, withEvoconsUtm, withUtm } from '../config/app';
+import { catalogUrl, contactUrl, evoconsUrl, isInnerPage, orientationUrl, ORIENTATION_ENABLED, withEvoconsUtm, withUtm } from '../config/app';
 
 const footerGroups = [
   {
@@ -15,7 +15,7 @@ const footerGroups = [
   {
     title: 'Percorsi',
     links: [
-      { label: 'Orientamento', devPath: '/orientamento/' },
+      { label: 'Orientamento', orientation: true },
       { label: 'AI Literacy Assessment', anchor: 'assessment' },
       { label: 'Sviluppo professionale', anchor: 'sviluppo-professionale' },
       { label: 'Per le aziende', anchor: 'aziende' },
@@ -41,10 +41,10 @@ const footerGroups = [
   },
 ];
 
-function FooterLink({ label, discipline, anchor, devPath, external }) {
+function FooterLink({ label, discipline, anchor, orientation, external }) {
   if (discipline) return <a href={catalogUrl(discipline)}>{label}</a>;
   if (anchor) return <a href={isInnerPage ? withUtm(`/#${anchor}`) : `#${anchor}`}>{label}</a>;
-  if (devPath && import.meta.env.DEV) return <a href={withUtm(devPath)}>{label}</a>;
+  if (orientation && ORIENTATION_ENABLED) return <a href={orientationUrl}>{label}</a>;
   if (external) return <a href={withEvoconsUtm(external)} referrerPolicy="no-referrer">{label}</a>;
 
   return <span className="footer-link-unavailable" aria-disabled="true">{label} <small>In preparazione</small></span>;

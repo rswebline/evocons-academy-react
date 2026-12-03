@@ -2,6 +2,7 @@ import { defineConfig } from 'vite';
 
 const prefix = '/api/academy/orientation';
 const version = 101;
+const flag = process.env.VITE_ACADEMY_ORIENTATION_ENABLED;
 const questions = [
   {
     id: 1, code: 'Q1', text: 'Quale obiettivo vuoi approfondire?',
@@ -43,14 +44,14 @@ function validHistory(history) {
     });
 }
 
-async function fixture(request, response, next) {
+async function fixture(request, response, next, mode) {
   const path = request.url ?? '';
   if (!path.startsWith('/api/')) return next();
   if (path === '/api/academy/courses' && request.method === 'GET') {
     return send(response, 200, { data: [], meta: { tags: [] } });
   }
   if (path === prefix + '/quiz' && request.method === 'GET') {
-    return send(response, 200, { data: { mode: 'draft', title: 'Orientamento (fixture locale)', version_id: version, question: questions[0] } });
+    return send(response, 200, { data: { mode, title: 'Orientamento (fixture locale)', version_id: version, question: questions[0] } });
   }
   if (![prefix + '/next', prefix + '/result'].includes(path) || request.method !== 'POST') {
     return send(response, 404, { error: 'Route fixture non disponibile' });
@@ -72,7 +73,7 @@ async function fixture(request, response, next) {
     if (!complete) return send(response, 400, { error: 'Questionario incompleto' });
     const empty = payload.history[0].answer_ids[0] === 12;
     return send(response, 200, { data: {
-      mode: 'draft', profiles: empty ? [] : [profile], primary_profiles: empty ? [] : [profile],
+      mode, profiles: empty ? [] : [profile], primary_profiles: empty ? [] : [profile],
       recommendations: empty ? [] : [recommendation], unmet_preferences: [],
     } });
   } catch {
@@ -86,14 +87,22 @@ for (const name of Object.keys(process.env)) {
 }
 process.env.VITE_ACADEMY_API_BASE_URL = '/api';
 process.env.VITE_ACADEMY_ENROLLMENT_ENABLED = 'false';
+if (flag !== undefined) process.env.VITE_ACADEMY_ORIENTATION_ENABLED = flag;
+
+function mount(server, options, mode) {
+  if (options.host !== '127.0.0.1' || options.proxy) {
+    throw new Error('La fixture richiede loopback e nessun proxy');
+  }
+  server.middlewares.use((request, response, next) => fixture(request, response, next, mode));
+}
 
 export default defineConfig({
   envDir: false,
   server: { host: '127.0.0.1', port: 5180, strictPort: true, cors: false },
-  plugins: [{ name: 'orientation-local-fixture', apply: 'serve', configureServer(server) {
-    if (server.config.server.host !== '127.0.0.1' || server.config.server.proxy) {
-      throw new Error('La fixture richiede loopback e nessun proxy');
-    }
-    server.middlewares.use(fixture);
-  } }],
+  preview: { host: '127.0.0.1', port: 5180, strictPort: true, cors: false },
+  plugins: [{
+    name: 'orientation-local-fixture',
+    configureServer: server => { mount(server, server.config.server, 'draft'); },
+    configurePreviewServer: server => { mount(server, server.config.preview, 'published'); },
+  }],
 });

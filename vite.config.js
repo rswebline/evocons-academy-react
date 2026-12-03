@@ -2,7 +2,35 @@ import { defineConfig } from 'vite';
 
 const directusTarget = 'http://127.0.0.1:8055';
 
-export default defineConfig({
+const orientationDraftProxy = {
+  '^/api/academy/orientation/(quiz|next|result)$': {
+    target: directusTarget,
+    changeOrigin: true,
+
+    rewrite: path =>
+      path.replace(
+        /^\/api\/academy\/orientation/,
+        '/academy-orientation'
+      ),
+
+    configure: proxy => {
+      proxy.on('proxyReq', proxyReq => {
+        const token = process.env.DIRECTUS_TOKEN;
+
+        proxyReq.removeHeader('Authorization');
+
+        if (token) {
+          proxyReq.setHeader(
+            'Authorization',
+            `Bearer ${token}`
+          );
+        }
+      });
+    }
+  }
+};
+
+export default defineConfig(({ isPreview }) => ({
   server: {
     host: '127.0.0.1',
     port: 5173,
@@ -26,31 +54,7 @@ export default defineConfig({
         rewrite: path => path.replace(/^\/api\/academy\//, '/academy-catalog/')
       },
 
-      '^/api/academy/orientation/(quiz|next|result)$': {
-        target: directusTarget,
-        changeOrigin: true,
-
-        rewrite: path =>
-          path.replace(
-            /^\/api\/academy\/orientation/,
-            '/academy-orientation'
-          ),
-
-        configure: proxy => {
-          proxy.on('proxyReq', proxyReq => {
-            const token = process.env.DIRECTUS_TOKEN;
-
-            proxyReq.removeHeader('Authorization');
-
-            if (token) {
-              proxyReq.setHeader(
-                'Authorization',
-                `Bearer ${token}`
-              );
-            }
-          });
-        }
-      }
+      ...(isPreview ? {} : orientationDraftProxy)
     }
   }
-});
+}));

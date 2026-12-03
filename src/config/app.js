@@ -49,8 +49,10 @@ export function withUtm(url) {
   return target.pathname + target.search + target.hash;
 }
 
-
-
+export const ORIENTATION_PATH = '/orientamento/';
+export const ORIENTATION_API_URL = '/api/academy/orientation';
+export const ORIENTATION_ENABLED = import.meta.env.DEV
+  || import.meta.env.VITE_ACADEMY_ORIENTATION_ENABLED === 'true';
 
 export const pathname = window.location.pathname.replace(/\/$/, '') || '/';
 export const courseSlug = pathname.match(/^\/corsi\/([a-z0-9-]+)$/)?.[1] ?? null;
@@ -58,7 +60,8 @@ export const isCatalogPage = pathname === '/corsi';
 export const isCoursePage = courseSlug !== null;
 export const isInterestPage = pathname === '/manifestazione-interesse';
 export const isPrivacyPage = pathname === '/privacy';
-export const isOrientationPage = pathname === '/orientamento';
+export const isOrientationPage = ORIENTATION_ENABLED && pathname === ORIENTATION_PATH.slice(0, -1);
+export const orientationUrl = withUtm(ORIENTATION_PATH);
 
 export const isInnerPage =
   isCatalogPage || isCoursePage || isInterestPage || isPrivacyPage || isOrientationPage;

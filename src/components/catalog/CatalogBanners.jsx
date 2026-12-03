@@ -1,6 +1,6 @@
 import React from 'react';
 import { ArrowRight, CheckCircle2, LockKeyhole, MessageCircle, Target, UserRound } from 'lucide-react';
-import { contactUrl, withEvoconsUtm } from '../../config/app';
+import { contactUrl, ORIENTATION_ENABLED, withEvoconsUtm } from '../../config/app';
 import OrientationLink from '../home/OrientationLink';
 import heroPhoto from '../../assets/images/academy-catalog-hero.webp';
 import advisorPhoto from '../../assets/images/academy-catalog-advisor.webp';
@@ -33,14 +33,20 @@ export function CatalogOrientation() {
         <h2 id="catalog-orientation-title">Non sai ancora quale corso scegliere?</h2>
         <p>Raccontaci la tua situazione attuale e il tuo obiettivo professionale: ti aiuteremo a individuare i percorsi formativi più adatti a te.</p>
       </div>
-      <div className="catalog-orientation-controls">
+      {ORIENTATION_ENABLED ? (
+        <div className="catalog-orientation-controls">
+          <div className="catalog-actions">
+            <OrientationLink className="home-button home-button-outline" />
+          </div>
+        </div>
+      ) : <div className="catalog-orientation-controls">
         <label><span><UserRound size={20} aria-hidden="true" /> Da dove parti?</span><select disabled><option>Situazione attuale</option></select></label>
         <label><span><Target size={20} aria-hidden="true" /> Dove vuoi arrivare?</span><select disabled><option>Obiettivo professionale</option></select></label>
         <div className="catalog-actions">
           <button type="button" className="home-button home-button-outline" disabled><LockKeyhole size={17} aria-hidden="true" /> Continua il tuo orientamento</button>
           <span>In preparazione</span>
         </div>
-      </div>
+      </div>}
     </section>
   );
 }
