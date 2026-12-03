@@ -20,6 +20,6 @@ Evocons Academy usa React 19, Vite 6 e Lucide React. `src/main.jsx` monta `App`;
 
 **Operativo verificato in 3.5a.05.** Il limite di 8 KiB è applicato da Nginx prima dell’inoltro. Il gateway quota il client TCP e Directus conserva le protezioni globali e di concorrenza. I percorsi React restano invariati. In TEST sono stati osservati 120 successi complessivi da client distinti prima del 429 globale. Backend e gateway sono tornati allo stato chiuso al termine della prova. [Runbook del gateway](../infrastructure/orientation-test-gateway.md)
 
-**Operativo verificato.** Nessuna verifica runtime in questo sprint.
+**Operativo verificato in 3.5b.04.** La preview protetta serve le letture del catalogo tramite il gateway pubblico e inoltra le sole tre API di orientamento ad Academy TEST. Il candidato sintetico 1.3 è pubblicato in TEST e la v1.1 resta draft amministrativa. Il gateway sostituisce le credenziali del client con una credenziale interna server-side e Directus la verifica insieme al peer fidato. [Runbook preview](../infrastructure/orientation-preview-plan.md)
 
-**Da verificare.** Configurazione effettiva dei proxy, destinazioni di collaudo e mappatura fra revisioni e release.
+**Da verificare.** Controlli obbligatori prima del rilascio in produzione. [Matrice](../infrastructure/orientation-preview-plan.md#evidenze-operative-e-controlli-di-rilascio)

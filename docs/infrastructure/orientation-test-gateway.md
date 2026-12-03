@@ -121,4 +121,4 @@ python3 tools/test-orientation-gateway.py --nginx /usr/sbin/nginx --recovery-tes
 - [ ] **Framing, fiducia e capacità della topologia effettiva.** Sulle versioni HTTP terminate dal gateway verificare soglia di 8 KiB, rifiuto prima dell’inoltro e gestione delle richieste compresse. Verificare i peer fidati, l’isolamento delle quote con client distinti e la capacità aggregata con NAT, proxy e repliche previsti.
 - [ ] **Ripristino e rollback.** Ripristinare il backup su un’istanza isolata e verificarne l’esito. Provare il rollback della sola mappatura preview, confermando stato del flag e continuità dei servizi preesistenti.
 
-Registrare ambiente, revisione, esito ed evidenza per tutti e tre i controlli. Il rilascio in produzione richiede tre PASS e un’autorizzazione separata. La 3.5b resta da avviare.
+Registrare ambiente, revisione, esito ed evidenza per tutti e tre i controlli. Il rilascio in produzione richiede tre PASS e un’autorizzazione separata. La 3.5b.04 ha verificato parte dei controlli in preview. Consulta gli [esiti e i controlli aperti](orientation-preview-plan.md#evidenze-operative-e-controlli-di-rilascio).
