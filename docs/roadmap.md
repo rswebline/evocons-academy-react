@@ -8,6 +8,7 @@
 
 | Sprint | Esito |
 | --- | --- |
+| 3.5b.05 e Sprint 3.5b | Chiusura tecnica approvata dal Solution Architect con 7 PASS su 7. Release preview attiva `9932ed3bd770-1154efe68c1f`. Accettazione del Product Owner pendente. [Matrice](infrastructure/orientation-preview-plan.md#chiusura-tecnica-35b-e-collaudo-browser-35b05) |
 | 3.5b.04 | Gateway preview approvato. Le tre API di orientamento raggiungono Academy TEST e richiedono Basic Auth. [Evidenze e controlli aperti](infrastructure/orientation-preview-plan.md#evidenze-operative-e-controlli-di-rilascio) |
 | 3.5b.03 | Dati TEST e loader amministrativo approvati. Candidata 1.3 draft equivalente alla v1.1, fixture PMI allineata al catalogo e ramo pubblico spento. |
 | 3.5b.02 | Integrazione frontend approvata. Flag spento di default, sviluppo draft preservato e collaudo locale con fixture superato. [Contratto](architecture/api-contract.md#integrazione-frontend-35b01-e-35b02) |
@@ -24,11 +25,7 @@ H.06 precede C.03 nella genealogia di `main`. Consulta la [documentazione della 
 
 La 3.5b.01 ha definito le destinazioni della preview. [Decisioni e contratto](architecture/api-contract.md#integrazione-frontend-35b01-e-35b02)
 
-La 3.5b.05 collauda il frontend con il flag di orientamento attivo nella preview protetta.
-
-**Accettazione 3.5c.** Validazione editoriale obbligatoria di livelli di ingresso e tecnici, affinità e prerequisiti, con evidenze corso per corso e regressione del matching. Il seed versionato è la baseline tecnica provvisoria.
-
-Le tre [verifiche di rilascio](infrastructure/orientation-test-gateway.md#checklist-35b--verifiche-obbligatorie-prima-del-rilascio-in-produzione) devono essere superate prima del rilascio in produzione.
+**Sprint 3.5c da avviare.** Il nuovo modello operativo multi-agent richiede l’approvazione del Solution Architect e del Product Owner. La [checklist 3.5c](infrastructure/orientation-preview-plan.md#controlli-trasferiti-alla-35c) raccoglie i controlli editoriali, funzionali, algoritmici e di sicurezza obbligatori prima del rilascio.
 
 Perimetro, priorità e date delle iniziative seguenti saranno definiti con Product Owner e Solution Architect.
 

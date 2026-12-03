@@ -79,6 +79,33 @@ Con esito 0 restano operativi la mappatura backend nella preview protetta, la 1.
 | Basic Auth, continuità del master, virtual host preesistenti e catalogo PROD | PASS | Ricontrollo SSH e HTTPS dopo l’attivazione. |
 | Quiz 1.3 TEST, esclusione v1.1 e collezioni riservate, scoring e matching sintetici | PASS | Collaudo operativo accettato dal Solution Architect. |
 | Framing HTTP/1.1, corpo compresso, quote per peer e recupero dopo il burst | PASS | Collaudo operativo accettato dal Solution Architect. |
-| Recupero end-to-end dopo esaurimento della quota globale | NOT VERIFIED | Controllo obbligatorio della checklist 3.5b. |
-| Framing su tutte le versioni HTTP e capacità della topologia di rilascio | NOT VERIFIED | La prova preview copre HTTP/1.1 e client distinti. Restano le verifiche di topologia della checklist 3.5b. |
+| Recupero end-to-end dopo esaurimento della quota globale | NOT VERIFIED | Controllo obbligatorio trasferito alla 3.5c. |
+| Framing su tutte le versioni HTTP e capacità della topologia di rilascio | NOT VERIFIED | La prova preview copre HTTP/1.1 e client distinti. Le verifiche residue passano alla 3.5c. |
 | Ripristino effettivo del backup su istanza isolata | NOT VERIFIED | Il rollback della mappatura è stato verificato durante il primo tentativo. Il ripristino isolato resta obbligatorio. |
+
+## Chiusura tecnica 3.5b e collaudo browser 3.5b.05
+
+**Versionato.** Build dalla revisione frontend `9932ed3bd770e86163eca82b8389f66e751fba3e`, con `VITE_ACADEMY_ORIENTATION_ENABLED=true`, base API same-origin `/api` e invio delle manifestazioni di interesse disabilitato.
+
+**Operativo verificato.** Release attiva nella preview protetta `9932ed3bd770-1154efe68c1f`. Collaudo autenticato in Chrome desktop e con viewport mobile 390 × 844. Il Solution Architect ha approvato la matrice con 7 PASS su 7. **Accettazione del Product Owner pendente.** [Preview orientamento](https://preview.academy.evocons.it/orientamento/)
+
+| Controllo | Esito | Evidenza |
+| --- | --- | --- |
+| CTA e accesso diretto | PASS | Le CTA provate in homepage e catalogo aprono il quiz. Il percorso diretto mostra la prima domanda. |
+| Percorso via Academy TEST | PASS | Completate 9 domande, inclusa una a scelta multipla, fino al risultato. |
+| Profilo e raccomandazione | PASS | Profilo Digital & AI Literacy e corso AI per il lavoro con compatibilità 100/100. Il titolo visualizzato conserva il prefisso della fixture TEST. |
+| Collegamento al corso | PASS | Aperta la scheda AI per il lavoro con moduli ed edizioni. |
+| Desktop e mobile | PASS | Percorso completo su desktop. Su mobile verificati accesso diretto, avanzamento, ritorno con risposta conservata e menu verso il catalogo. |
+| Homepage e catalogo | PASS | Navigazione e CTA operative, corsi reali visibili dal catalogo in sola lettura. |
+| Console | PASS | Zero errori nei log osservati durante i flussi provati. |
+
+## Controlli trasferiti alla 3.5c
+
+**Da verificare.** L’avvio della 3.5c segue il nuovo modello operativo multi-agent e richiede l’approvazione del Solution Architect e del Product Owner. I controlli residui sono obbligatori prima del rilascio in produzione.
+
+| Area | Controllo ed evidenza attesa |
+| --- | --- |
+| Editoriale | Validare corso per corso titoli, slug, livelli di ingresso e tecnici, affinità e prerequisiti rispetto al catalogo. Usare il seed versionato come baseline provvisoria e verificare che titoli di fixture siano esclusi dai contenuti di rilascio. |
+| Funzionale | Completare lo smoke in Safari, incluso iOS. Verificare CTA, accesso diretto, avanzamento, ritorno, risultati, link raccomandati e continuità del catalogo. Registrare separatamente l’accettazione del Product Owner. |
+| Algoritmica | Ripetere la regressione del matching dopo la validazione dei dati e le eventuali correzioni editoriali. Confrontare profili, punteggi, raccomandazioni e prerequisiti con le evidenze approvate su fixture sintetiche. |
+| Sicurezza | Verificare il recupero end-to-end dopo la quota globale con 429, Retry-After e successiva richiesta valida. Completare framing, limite 8 KiB, compressione, fiducia del peer e capacità sulla topologia di rilascio. Verificare il ripristino effettivo del backup su un’istanza isolata e conservare l’evidenza del rollback preview già superato. Confermare la matrice di accesso del catalogo in sola lettura e l’header di non indicizzazione anche sulle risposte autenticate pertinenti. |
