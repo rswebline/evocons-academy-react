@@ -8,6 +8,7 @@
 
 | Sprint | Esito |
 | --- | --- |
+| 3.5b.03 | Dati TEST e loader amministrativo approvati. Candidata 1.3 draft equivalente alla v1.1, fixture PMI allineata al catalogo e ramo pubblico spento. |
 | 3.5b.02 | Integrazione frontend approvata. Flag spento di default, sviluppo draft preservato e collaudo locale con fixture superato. [Contratto](architecture/api-contract.md#integrazione-frontend-35b01-e-35b02) |
 | 3.5a.06 | Collaudo tecnico conclusivo approvato. Sprint 3.5a chiuso con 7 PASS, 0 FAIL e 3 verifiche obbligatorie trasferite alla 3.5b. [Matrice e checklist](infrastructure/orientation-test-gateway.md#35a06--checklist-tecnica-conclusiva) |
 | 3.5a.05 | Gateway Nginx isolato collaudato con Directus TEST. Limite di 8 KiB prima del proxy, 30 richieste/minuto per client e 120 globali verificate. Flag spento, fixture a draft, credenziale temporanea rimossa e listener arrestato. |
@@ -21,6 +22,10 @@ H.06 precede C.03 nella genealogia di `main`. Consulta la [documentazione della 
 ## Iniziative future
 
 La 3.5b.01 ha definito le destinazioni della preview. La verifica operativa della preview resta in sospeso. [Decisioni e contratto](architecture/api-contract.md#integrazione-frontend-35b01-e-35b02)
+
+La 3.5b.04 prepara il gateway della preview verso Academy TEST. Il rilascio della mappatura e la pubblicazione sintetica sono soggetti ad approvazione.
+
+**Accettazione 3.5c.** Validazione editoriale obbligatoria di livelli di ingresso e tecnici, affinità e prerequisiti, con evidenze corso per corso e regressione del matching. Il seed versionato è la baseline tecnica provvisoria.
 
 Le tre [verifiche di rilascio](infrastructure/orientation-test-gateway.md#checklist-35b--verifiche-obbligatorie-prima-del-rilascio-in-produzione) devono essere superate prima del rilascio in produzione.
 
