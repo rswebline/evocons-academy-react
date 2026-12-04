@@ -1,6 +1,6 @@
 import React from 'react';
 import { ArrowUpRight, Linkedin } from 'lucide-react';
-import { catalogUrl, contactUrl, evoconsUrl, isInnerPage, isMethodPage, methodUrl, orientationUrl, ORIENTATION_ENABLED, withEvoconsUtm, withUtm } from '../config/app';
+import { careerUrl, catalogUrl, contactUrl, evoconsUrl, isCareerPage, isInnerPage, isMethodPage, methodUrl, orientationUrl, ORIENTATION_ENABLED, withEvoconsUtm, withUtm } from '../config/app';
 
 const footerGroups = [
   {
@@ -17,7 +17,7 @@ const footerGroups = [
     links: [
       { label: 'Orientamento', orientation: true },
       { label: 'AI Literacy Assessment', anchor: 'assessment' },
-      { label: 'Sviluppo professionale', anchor: 'sviluppo-professionale' },
+      { label: 'Sviluppo professionale', pageUrl: careerUrl, current: isCareerPage },
       { label: 'Per le aziende', anchor: 'aziende' },
     ],
   },
@@ -34,16 +34,16 @@ const footerGroups = [
     title: 'Evocons Academy',
     links: [
       { label: 'Chi siamo', anchor: 'perche-academy' },
-      { label: 'Il metodo', method: true },
+      { label: 'Il metodo', pageUrl: methodUrl, current: isMethodPage },
       { label: 'I formatori', anchor: 'formatori' },
       { label: 'Contatti', external: contactUrl },
     ],
   },
 ];
 
-function FooterLink({ label, discipline, anchor, method, orientation, external }) {
+function FooterLink({ label, discipline, anchor, pageUrl, current, orientation, external }) {
   if (discipline) return <a href={catalogUrl(discipline)}>{label}</a>;
-  if (method) return <a href={methodUrl} aria-current={isMethodPage ? 'page' : undefined}>{label}</a>;
+  if (pageUrl) return <a href={pageUrl} aria-current={current ? 'page' : undefined}>{label}</a>;
   if (anchor) return <a href={isInnerPage ? withUtm(`/#${anchor}`) : `#${anchor}`}>{label}</a>;
   if (orientation && ORIENTATION_ENABLED) return <a href={orientationUrl}>{label}</a>;
   if (external) return <a href={withEvoconsUtm(external)} referrerPolicy="no-referrer">{label}</a>;

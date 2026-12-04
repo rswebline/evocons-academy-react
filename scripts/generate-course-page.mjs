@@ -71,3 +71,10 @@ await generate({
   description: 'Scopri il metodo formativo di EvoCons Academy: apprendimento esperienziale, esercitazioni e confronto per costruire competenze professionali.',
   pageType: 'WebPage',
 });
+
+await generate({
+  route: '/sviluppo-professionale/',
+  title: 'Sviluppo professionale | EvoCons Academy',
+  description: 'Scopri come costruire il tuo percorso professionale con EvoCons Academy, dalla consapevolezza digitale alla competenza applicativa e alla specializzazione.',
+  pageType: 'WebPage',
+});

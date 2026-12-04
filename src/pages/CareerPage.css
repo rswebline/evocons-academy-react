@@ -1,0 +1,61 @@
+.academy-career-page .method-hero-copy > p + p:not(.method-hero-principles) {
+  margin-top: 12px;
+}
+
+.academy-career-page .career-dimensions {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.career-dimensions li {
+  border-top: 3px solid var(--method-blue);
+}
+
+.career-dimension-visual {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--method-blue);
+  font-weight: 800;
+}
+
+.career-dimensions .career-dimension-format {
+  margin-bottom: 10px;
+  color: var(--method-blue);
+  font-weight: 750;
+}
+
+.career-growth-options {
+  padding-left: 1.3em;
+  color: var(--method-text);
+}
+
+.career-growth-options li + li {
+  margin-top: 6px;
+}
+
+.career-growth-options li::marker {
+  color: var(--method-blue);
+}
+
+.career-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 22px;
+}
+
+.career-method-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  font-weight: 750;
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
+
+@media (max-width: 760px) {
+  .academy-career-page .career-dimensions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

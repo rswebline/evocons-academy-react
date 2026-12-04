@@ -1,6 +1,7 @@
 import React from 'react';
-import { ArrowRight, BookOpen, ChevronRight, FlaskConical, MessagesSquare, Target } from 'lucide-react';
-import { catalogUrl, withUtm } from '../config/app';
+import { ArrowRight, BookOpen, FlaskConical, MessagesSquare, Target } from 'lucide-react';
+import { catalogUrl } from '../config/app';
+import EditorialPageHero from '../components/EditorialPageHero';
 import methodPhoto from '../assets/images/academy-method.webp';
 import careerPhoto from '../assets/images/academy-career.webp';
 import './MethodPage.css';
@@ -90,23 +91,16 @@ function LearningModel() {
 
 export default function MethodPage() {
   return (
-    <main className="academy-method-page" aria-labelledby="method-page-title">
-      <section className="method-page-hero" aria-labelledby="method-page-title">
-        <div className="academy-home-container method-hero-content">
-          <div className="method-hero-copy">
-            <nav aria-label="Percorso di navigazione" className="method-breadcrumb">
-              <ol>
-                <li><a href={withUtm('/')}>Home</a></li>
-                <li><ChevronRight size={15} aria-hidden="true" /><span aria-current="page">Il metodo</span></li>
-              </ol>
-            </nav>
-            <h1 id="method-page-title">La conoscenza si acquisisce.<br /><span>La competenza si costruisce.</span></h1>
-            <p>Un modello di apprendimento che integra conoscenza, esperienza e applicazione pratica per trasformare la formazione in capacità professionale.</p>
-            <p className="method-hero-principles">Comprendere. Sperimentare. Applicare.</p>
-          </div>
-          <img src={methodPhoto} alt="" className="method-hero-image" fetchPriority="high" />
-        </div>
-      </section>
+    <main className="academy-method-page academy-editorial-page" aria-labelledby="method-page-title">
+      <EditorialPageHero
+        titleId="method-page-title"
+        title={<>La conoscenza si acquisisce.<br /><span>La competenza si costruisce.</span></>}
+        breadcrumb="Il metodo"
+        image={methodPhoto}
+        principles="Comprendere. Sperimentare. Applicare."
+      >
+        <p>Un modello di apprendimento che integra conoscenza, esperienza e applicazione pratica per trasformare la formazione in capacità professionale.</p>
+      </EditorialPageHero>
 
       <section className="method-page-section" aria-labelledby="method-competence-title">
         <div className="academy-home-container method-page-section-grid">

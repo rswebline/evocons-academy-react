@@ -1,7 +1,7 @@
 import React from 'react';
-import { CircleCheck, TrendingUp } from 'lucide-react';
+import { ArrowUpRight, CircleCheck, TrendingUp } from 'lucide-react';
 import careerPhoto from '../../assets/images/academy-career.webp';
-import UnavailableHomeAction from './UnavailableHomeAction';
+import { careerUrl } from '../../config/app';
 
 const dimensions = [
   ['Identità professionale', 'Consapevolezza delle competenze e definizione degli obiettivi.'],
@@ -29,7 +29,9 @@ export default function CareerDevelopment() {
         </div>
         <div className="academy-career-development-action">
           <TrendingUp className="academy-career-development-chart" aria-hidden="true" />
-          <UnavailableHomeAction>Scopri il percorso</UnavailableHomeAction>
+          <a className="home-button home-button-primary" href={careerUrl}>
+            Scopri il percorso <ArrowUpRight size={17} aria-hidden="true" />
+          </a>
         </div>
       </div>
     </section>

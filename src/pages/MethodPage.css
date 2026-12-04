@@ -1,4 +1,4 @@
-.academy-method-page {
+.academy-editorial-page {
   --method-ink: #081b3d;
   --method-blue: #1645e4;
   --method-text: #304663;
@@ -102,7 +102,7 @@
   gap: clamp(20px, 6vw, 90px);
 }
 
-.academy-method-page .academy-pathways-title {
+.academy-editorial-page .academy-pathways-title {
   color: inherit;
   font-size: clamp(1.9rem, 3.4vw, 3.35rem);
   line-height: 1.09;
@@ -341,7 +341,7 @@
   background: #eaf3ff;
 }
 
-.academy-method-page a:focus-visible {
+.academy-editorial-page a:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 4px;
 }

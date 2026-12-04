@@ -6,9 +6,10 @@ import Home from './pages/Home';
 import CoursePage from './pages/CoursePage';
 import InterestPage from './pages/InterestPage';
 import PrivacyPage from './pages/PrivacyPage';
+import CareerPage from './pages/CareerPage';
 import MethodPage from './pages/MethodPage';
 import OrientationPage from './pages/OrientationPage';
-import { catalogUrl, isCatalogPage, isPrivacyPage, isInterestPage, isCoursePage, isMethodPage, isOrientationPage, pathname, readCatalogFilters } from './config/app';
+import { catalogUrl, isCatalogPage, isPrivacyPage, isInterestPage, isCoursePage, isCareerPage, isMethodPage, isOrientationPage, pathname, readCatalogFilters } from './config/app';
 
 function App() {
   const { area, level } = readCatalogFilters();
@@ -23,19 +24,21 @@ function App() {
 
   if (legacyCatalog) return null;
 
-  const page = isMethodPage
-    ? <MethodPage />
-    : isOrientationPage
-      ? <OrientationPage />
-      : isPrivacyPage
-        ? <PrivacyPage />
-        : isInterestPage
-          ? <InterestPage />
-          : isCoursePage
-            ? <CoursePage />
-            : isCatalogPage
-              ? <CatalogPage />
-              : <Home />;
+  const page = isCareerPage
+    ? <CareerPage />
+    : isMethodPage
+      ? <MethodPage />
+      : isOrientationPage
+        ? <OrientationPage />
+        : isPrivacyPage
+          ? <PrivacyPage />
+          : isInterestPage
+            ? <InterestPage />
+            : isCoursePage
+              ? <CoursePage />
+              : isCatalogPage
+                ? <CatalogPage />
+                : <Home />;
 
   return <><Header />{page}<Footer /></>;
 }
