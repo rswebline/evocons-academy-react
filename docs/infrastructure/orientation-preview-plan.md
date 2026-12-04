@@ -87,7 +87,7 @@ Con esito 0 restano operativi la mappatura backend nella preview protetta, la 1.
 
 **Versionato.** Build dalla revisione frontend `9932ed3bd770e86163eca82b8389f66e751fba3e`, con `VITE_ACADEMY_ORIENTATION_ENABLED=true`, base API same-origin `/api` e invio delle manifestazioni di interesse disabilitato.
 
-**Operativo verificato.** Release attiva nella preview protetta `9932ed3bd770-1154efe68c1f`. Collaudo autenticato in Chrome desktop e con viewport mobile 390 × 844. Il Solution Architect ha approvato la matrice con 7 PASS su 7. **Accettazione del Product Owner pendente.** [Preview orientamento](https://preview.academy.evocons.it/orientamento/)
+**Operativo verificato.** Release attiva nella preview protetta `9932ed3bd770-1154efe68c1f`. Collaudo autenticato in Chrome desktop e con viewport mobile 390 × 844. Il Solution Architect ha approvato la matrice con 7 PASS su 7. **Accettazione del Product Owner, 4 dicembre 2026.** Il Product Owner conferma di aver valutato il questionario nella preview e ne conferma la validità funzionale. L’accettazione chiude formalmente la 3.5b. [Preview orientamento](https://preview.academy.evocons.it/orientamento/)
 
 | Controllo | Esito | Evidenza |
 | --- | --- | --- |
@@ -106,6 +106,6 @@ Con esito 0 restano operativi la mappatura backend nella preview protetta, la 1.
 | Area | Controllo ed evidenza attesa |
 | --- | --- |
 | Editoriale | Validare corso per corso titoli, slug, livelli di ingresso e tecnici, affinità e prerequisiti rispetto al catalogo. Usare il seed versionato come baseline provvisoria e verificare che titoli di fixture siano esclusi dai contenuti di rilascio. |
-| Funzionale | Completare lo smoke in Safari, incluso iOS. Verificare CTA, accesso diretto, avanzamento, ritorno, risultati, link raccomandati e continuità del catalogo. Registrare separatamente l’accettazione del Product Owner. |
+| Funzionale | Completare lo smoke in Safari, incluso iOS. Verificare CTA, accesso diretto, avanzamento, ritorno, risultati, link raccomandati e continuità del catalogo. Conservare il riferimento all’accettazione 3.5b e registrare gli esiti delle prove 3.5c. |
 | Algoritmica | Ripetere la regressione del matching dopo la validazione dei dati e le eventuali correzioni editoriali. Confrontare profili, punteggi, raccomandazioni e prerequisiti con le evidenze approvate su fixture sintetiche. |
 | Sicurezza | Verificare il recupero end-to-end dopo la quota globale con 429, Retry-After e successiva richiesta valida. Completare framing, limite 8 KiB, compressione, fiducia del peer e capacità sulla topologia di rilascio. Verificare il ripristino effettivo del backup su un’istanza isolata e conservare l’evidenza del rollback preview già superato. Confermare la matrice di accesso del catalogo in sola lettura e l’header di non indicizzazione anche sulle risposte autenticate pertinenti. |
