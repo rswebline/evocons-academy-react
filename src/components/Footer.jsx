@@ -1,6 +1,6 @@
 import React from 'react';
 import { ArrowUpRight, Linkedin } from 'lucide-react';
-import { catalogUrl, contactUrl, evoconsUrl, isInnerPage, orientationUrl, ORIENTATION_ENABLED, withEvoconsUtm, withUtm } from '../config/app';
+import { catalogUrl, contactUrl, evoconsUrl, isInnerPage, isMethodPage, methodUrl, orientationUrl, ORIENTATION_ENABLED, withEvoconsUtm, withUtm } from '../config/app';
 
 const footerGroups = [
   {
@@ -34,15 +34,16 @@ const footerGroups = [
     title: 'Evocons Academy',
     links: [
       { label: 'Chi siamo', anchor: 'perche-academy' },
-      { label: 'Il metodo', anchor: 'metodo' },
+      { label: 'Il metodo', method: true },
       { label: 'I formatori', anchor: 'formatori' },
       { label: 'Contatti', external: contactUrl },
     ],
   },
 ];
 
-function FooterLink({ label, discipline, anchor, orientation, external }) {
+function FooterLink({ label, discipline, anchor, method, orientation, external }) {
   if (discipline) return <a href={catalogUrl(discipline)}>{label}</a>;
+  if (method) return <a href={methodUrl} aria-current={isMethodPage ? 'page' : undefined}>{label}</a>;
   if (anchor) return <a href={isInnerPage ? withUtm(`/#${anchor}`) : `#${anchor}`}>{label}</a>;
   if (orientation && ORIENTATION_ENABLED) return <a href={orientationUrl}>{label}</a>;
   if (external) return <a href={withEvoconsUtm(external)} referrerPolicy="no-referrer">{label}</a>;

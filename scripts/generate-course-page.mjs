@@ -4,7 +4,7 @@ import { join } from 'node:path';
 const base = 'https://academy.evocons.it';
 const home = await readFile(join('dist', 'index.html'), 'utf8');
 
-async function generate({ route, title, description, course }) {
+async function generate({ route, title, description, course, pageType = course ? 'WebPage' : 'CollectionPage' }) {
   const url = base + route;
   let html = home;
 
@@ -37,7 +37,7 @@ async function generate({ route, title, description, course }) {
     '@graph': [
       { '@type': 'Organization', '@id': 'https://www.evocons.it/#organization', name: 'Evocons', url: 'https://www.evocons.it/' },
       { '@type': 'WebSite', '@id': `${base}/#website`, name: 'Evocons Academy', url: `${base}/`, publisher: { '@id': 'https://www.evocons.it/#organization' } },
-      { '@type': course ? 'WebPage' : 'CollectionPage', '@id': `${url}#webpage`, url, name: title, description, inLanguage: 'it-IT', isPartOf: { '@id': `${base}/#website` }, ...(course && { mainEntity: { '@id': `${url}#course` } }) },
+      { '@type': pageType, '@id': `${url}#webpage`, url, name: title, description, inLanguage: 'it-IT', isPartOf: { '@id': `${base}/#website` }, ...(course && { mainEntity: { '@id': `${url}#course` } }) },
       ...(course ? [{ '@type': 'Course', '@id': `${url}#course`, description, url, inLanguage: 'it-IT', provider: { '@id': 'https://www.evocons.it/#organization' }, ...course }] : [])
     ]
   };
@@ -63,4 +63,11 @@ await generate({
   title: 'AI per il lavoro: strumenti e produttività | Evocons Academy',
   description: 'Micro-corso online in diretta di 10 ore: impara a utilizzare l’AI generativa nel lavoro, con esercitazioni pratiche e confronto con il docente.',
   course: { name: 'AI per il lavoro', timeRequired: 'PT10H', educationalLevel: 'Beginner' },
+});
+
+await generate({
+  route: '/metodo/',
+  title: 'Il metodo formativo | EvoCons Academy',
+  description: 'Scopri il metodo formativo di EvoCons Academy: apprendimento esperienziale, esercitazioni e confronto per costruire competenze professionali.',
+  pageType: 'WebPage',
 });

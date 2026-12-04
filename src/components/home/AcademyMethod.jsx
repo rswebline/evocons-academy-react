@@ -1,7 +1,7 @@
 import React from 'react';
-import { Building2, CircleCheck, Code2, Target, Users } from 'lucide-react';
+import { ArrowUpRight, Building2, CircleCheck, Code2, Target, Users } from 'lucide-react';
 import methodPhoto from '../../assets/images/academy-method.webp';
-import UnavailableHomeAction from './UnavailableHomeAction';
+import { methodUrl } from '../../config/app';
 
 const practices = [
   'Casi d’uso e scenari reali.',
@@ -29,7 +29,9 @@ export default function AcademyMethod() {
             {practices.map(practice => <li key={practice}><CircleCheck aria-hidden="true" />{practice}</li>)}
           </ul>
           <div className="academy-learning-action">
-            <UnavailableHomeAction>Scopri il metodo</UnavailableHomeAction>
+            <a className="home-button home-button-primary" href={methodUrl}>
+              Scopri il metodo <ArrowUpRight size={17} aria-hidden="true" />
+            </a>
           </div>
         </div>
         <ul id="formatori" className="academy-method-dimensions" aria-label="Criteri di selezione dei formatori" tabIndex={-1}>

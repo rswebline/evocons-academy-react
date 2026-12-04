@@ -49,6 +49,7 @@ export function withUtm(url) {
   return target.pathname + target.search + target.hash;
 }
 
+export const METHOD_PATH = '/metodo/';
 export const ORIENTATION_PATH = '/orientamento/';
 export const ORIENTATION_API_URL = '/api/academy/orientation';
 export const ORIENTATION_ENABLED = import.meta.env.DEV
@@ -60,11 +61,13 @@ export const isCatalogPage = pathname === '/corsi';
 export const isCoursePage = courseSlug !== null;
 export const isInterestPage = pathname === '/manifestazione-interesse';
 export const isPrivacyPage = pathname === '/privacy';
+export const isMethodPage = pathname === METHOD_PATH.slice(0, -1);
 export const isOrientationPage = ORIENTATION_ENABLED && pathname === ORIENTATION_PATH.slice(0, -1);
+export const methodUrl = withUtm(METHOD_PATH);
 export const orientationUrl = withUtm(ORIENTATION_PATH);
 
 export const isInnerPage =
-  isCatalogPage || isCoursePage || isInterestPage || isPrivacyPage || isOrientationPage;
+  isCatalogPage || isCoursePage || isInterestPage || isPrivacyPage || isMethodPage || isOrientationPage;
 export const interestUrl = courseSlug
   ? withUtm(`/manifestazione-interesse?corso=${encodeURIComponent(courseSlug)}`)
   : withUtm('/corsi/');
