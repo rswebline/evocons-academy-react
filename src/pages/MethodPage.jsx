@@ -108,8 +108,8 @@ export default function MethodPage() {
         </div>
       </section>
 
-      <section className="method-section" aria-labelledby="method-competence-title">
-        <div className="academy-home-container method-section-grid">
+      <section className="method-page-section" aria-labelledby="method-competence-title">
+        <div className="academy-home-container method-page-section-grid">
           <h2 id="method-competence-title" className="academy-pathways-title">Dalla conoscenza alla competenza</h2>
           <div className="method-prose">
             <p>Conoscere una tecnologia non significa necessariamente saperla utilizzare. La vera competenza emerge quando siamo in grado di applicare ciò che abbiamo appreso, adattandolo a situazioni, esigenze e contesti differenti.</p>
@@ -119,7 +119,7 @@ export default function MethodPage() {
         </div>
       </section>
 
-      <section className="method-section method-section-tinted" aria-labelledby="method-model-title">
+      <section className="method-page-section method-page-section-tinted" aria-labelledby="method-model-title">
         <div className="academy-home-container">
           <h2 id="method-model-title" className="academy-pathways-title">Il nostro modello di apprendimento</h2>
           <div className="method-models">
@@ -129,7 +129,7 @@ export default function MethodPage() {
         </div>
       </section>
 
-      <section className="method-section" aria-labelledby="method-courses-title">
+      <section className="method-page-section" aria-labelledby="method-courses-title">
         <div className="academy-home-container">
           <h2 id="method-courses-title" className="academy-pathways-title">Come si svolgono i nostri corsi</h2>
           <div className="method-course-intro method-prose">
@@ -149,8 +149,8 @@ export default function MethodPage() {
         </div>
       </section>
 
-      <section className="method-section method-section-tinted" aria-labelledby="method-teacher-title">
-        <div className="academy-home-container method-section-grid">
+      <section className="method-page-section method-page-section-tinted" aria-labelledby="method-teacher-title">
+        <div className="academy-home-container method-page-section-grid">
           <h2 id="method-teacher-title" className="academy-pathways-title">Il docente come facilitatore</h2>
           <div className="method-prose">
             <h3>Non soltanto trasmettere conoscenze. Facilitare l’apprendimento.</h3>
@@ -160,8 +160,8 @@ export default function MethodPage() {
         </div>
       </section>
 
-      <section className="method-section" aria-labelledby="method-work-title">
-        <div className="academy-home-container method-section-grid method-work-grid">
+      <section className="method-page-section" aria-labelledby="method-work-title">
+        <div className="academy-home-container method-page-section-grid method-work-grid">
           <img src={careerPhoto} alt="" className="method-work-image" loading="lazy" decoding="async" />
           <div className="method-prose">
             <h2 id="method-work-title" className="academy-pathways-title">Dall’aula al mondo del lavoro</h2>
@@ -172,7 +172,7 @@ export default function MethodPage() {
         </div>
       </section>
 
-      <section className="method-section method-page-cta" aria-labelledby="method-cta-title">
+      <section className="method-page-section method-page-cta" aria-labelledby="method-cta-title">
         <div className="academy-home-container method-cta-grid">
           <div className="method-prose">
             <h2 id="method-cta-title" className="academy-pathways-title">Trasforma la conoscenza in competenza.</h2>
