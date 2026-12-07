@@ -6,8 +6,8 @@ export const MATERIALS_ENABLED = import.meta.env.VITE_ACADEMY_MATERIALS_ENABLED 
 const safePreview = /^\/api\/academy\/materials\/previews\/[a-z0-9-]+\/webp$/;
 const metricEvents = new Set(['brochure_cta_click', 'brochure_popup_open']);
 
-export async function fetchBrochure(slug, signal) {
-  const response = await fetch(`${MATERIALS_API}/by-course/${encodeURIComponent(slug)}`, { signal });
+export async function fetchBrochure(slug, { signal, cache } = {}) {
+  const response = await fetch(`${MATERIALS_API}/by-course/${encodeURIComponent(slug)}`, { signal, cache });
   if (!response.ok) return null;
   const brochure = await response.json();
   if (brochure.kind !== 'brochure' || brochure.course_slug !== slug ||

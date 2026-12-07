@@ -14,7 +14,7 @@ export default function BrochureRequest({ slug }) {
 
   useEffect(() => {
     const controller = new AbortController();
-    fetchBrochure(slug, controller.signal).then(result => {
+    fetchBrochure(slug, { signal: controller.signal }).then(result => {
       if (!controller.signal.aborted) setBrochure(result);
     }).catch(() => {});
     return () => controller.abort();
@@ -35,7 +35,8 @@ export default function BrochureRequest({ slug }) {
   async function submit(event) {
     event.preventDefault();
     if (pending.current) return;
-    const values = new FormData(event.currentTarget);
+    const form = event.currentTarget;
+    const values = new FormData(form);
     const payload = JSON.stringify({
       material_key: brochure.material_key,
       displayed_version: brochure.version,
@@ -62,7 +63,8 @@ export default function BrochureRequest({ slug }) {
         intent.current = null;
         setStatus('accepted');
       } else if (result.status === 409) {
-        const updated = await fetchBrochure(slug);
+        const updated = await fetchBrochure(slug, { cache: 'no-store' });
+        form.reset();
         if (!updated) {
           dialog.current?.close();
           setBrochure(null);
