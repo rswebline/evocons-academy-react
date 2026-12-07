@@ -1,4 +1,5 @@
 import { defineConfig } from 'vite';
+import { fileURLToPath } from 'node:url';
 
 const directusTarget = 'http://127.0.0.1:8055';
 
@@ -31,6 +32,14 @@ const orientationDraftProxy = {
 };
 
 export default defineConfig(({ isPreview }) => ({
+  build: {
+    rollupOptions: {
+      input: {
+        academy: fileURLToPath(new URL('./index.html', import.meta.url)),
+        materialConfirmation: fileURLToPath(new URL('./materiali/conferma/index.html', import.meta.url)),
+      },
+    },
+  },
   server: {
     host: '127.0.0.1',
     port: 5173,

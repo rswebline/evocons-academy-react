@@ -1,0 +1,60 @@
+# Candidate only. Include inside the Academy TLS server after readiness approval.
+location = /materiali/conferma {
+    access_log off;
+    return 308 /materiali/conferma/;
+}
+
+location = /materiali/conferma/index.html {
+    access_log off;
+    return 308 /materiali/conferma/;
+}
+
+location = /materiali/conferma/ {
+    access_log off;
+    add_header Cache-Control "no-store" always;
+    add_header Referrer-Policy "no-referrer" always;
+    add_header X-Robots-Tag "noindex, nofollow" always;
+    add_header Content-Security-Policy "default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'" always;
+    try_files /materiali/conferma/index.html =404;
+}
+
+location ~ ^/api/academy/materials/(by-course/[a-z0-9-]+|previews/[a-z0-9-]+/(?:webp|email-jpeg)|session)$ {
+    limit_except GET { deny all; }
+    access_log off;
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Academy-Client-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $remote_addr;
+    proxy_set_header X-Forwarded-Proto $scheme;
+    proxy_pass http://127.0.0.1:8055/academy-materials/$1;
+}
+
+location ~ ^/api/academy/materials/(requests|verify|download)$ {
+    limit_except POST { deny all; }
+    access_log off;
+    client_max_body_size 4k;
+    limit_req zone=academy_materials burst=3 nodelay;
+    limit_req zone=academy_materials_global burst=15 nodelay;
+    limit_req_status 429;
+    proxy_buffering off;
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Academy-Client-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $remote_addr;
+    proxy_set_header X-Forwarded-Proto $scheme;
+    proxy_pass http://127.0.0.1:8055/academy-materials/$1;
+}
+
+location = /api/academy/materials/funnel {
+    limit_except POST { deny all; }
+    access_log off;
+    client_max_body_size 4k;
+    limit_req zone=academy_materials_metrics burst=8 nodelay;
+    limit_req_status 429;
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Academy-Client-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $remote_addr;
+    proxy_set_header X-Forwarded-Proto $scheme;
+    proxy_pass http://127.0.0.1:8055/academy-materials/funnel;
+}

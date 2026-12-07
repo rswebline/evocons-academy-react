@@ -1,0 +1,103 @@
+.brochure-banner {
+  align-items: center;
+  background: #edf4ff;
+  border: 1px solid #d6e4f8;
+  border-radius: 20px;
+  color: #0e2443;
+  display: flex;
+  gap: 20px;
+  justify-content: space-between;
+  padding: clamp(20px, 4vw, 36px);
+}
+.brochure-banner h2,
+.brochure-content h2 { margin: 0 0 8px; }
+.brochure-banner p { margin: 0; }
+.brochure-dialog {
+  background: #fff;
+  border: 0;
+  border-radius: 20px;
+  color: #0e2443;
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  padding: 0;
+  width: min(540px, calc(100% - 32px));
+}
+.brochure-dialog::backdrop { background: rgb(5 20 43 / 70%); }
+.brochure-close {
+  align-items: center;
+  background: #fff;
+  border: 1px solid #d6e4f8;
+  border-radius: 50%;
+  color: #0e2443;
+  cursor: pointer;
+  display: flex;
+  height: 36px;
+  justify-content: center;
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  width: 36px;
+}
+.brochure-preview { display: block; height: auto; width: 100%; }
+.brochure-content { padding: clamp(18px, 4vw, 30px); }
+.brochure-fields {
+  border: 0;
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  min-inline-size: 0;
+  padding: 0;
+}
+.brochure-fields input[type="email"] {
+  border: 1px solid #aebed4;
+  border-radius: 8px;
+  color: inherit;
+  font: inherit;
+  min-height: 44px;
+  padding: 8px 12px;
+  width: 100%;
+}
+.brochure-check { align-items: start; display: flex; gap: 8px; }
+.brochure-check input { flex: 0 0 auto; margin: 4px 0 0; }
+.brochure-fields a { color: #174ab5; text-decoration: underline; }
+.brochure-fields button { justify-self: start; }
+.brochure-dialog :focus-visible,
+.material-landing :focus-visible { outline: 3px solid #2669d6; outline-offset: 3px; }
+.material-landing {
+  align-items: center;
+  background: #eef4fe;
+  display: grid;
+  justify-items: center;
+  min-height: 100dvh;
+  padding: 24px;
+}
+.material-landing article {
+  background: #fff;
+  border: 1px solid #d6e4f8;
+  border-radius: 20px;
+  color: #0e2443;
+  max-width: 580px;
+  padding: clamp(24px, 5vw, 56px);
+  width: 100%;
+}
+.material-brand { color: #0e2443; font-size: 1.4rem; font-weight: 800; }
+.material-brand span { color: #2456ce; }
+.material-landing h1 { font-size: clamp(2rem, 6vw, 3rem); line-height: 1.08; margin: 24px 0 12px; }
+.material-landing p { margin: 0 0 20px; }
+.material-landing [role="status"], .material-landing [role="alert"] { margin-top: 16px; }
+@media (max-width: 620px) {
+  .brochure-banner { align-items: start; flex-direction: column; }
+}
+.brochure-banner button,
+.brochure-fields button,
+.material-landing button {
+  border: 0;
+  cursor: pointer;
+  max-width: 100%;
+  white-space: normal;
+}
+.brochure-fields button:disabled,
+.material-landing button:disabled {
+  cursor: wait;
+  opacity: .7;
+}

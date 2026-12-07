@@ -1,6 +1,8 @@
 import React from 'react';
 import { ArrowRight, ArrowUpRight, BookOpen, ChartNoAxesCombined, GraduationCap, Menu, MonitorPlay, Sparkles, Users, X, Lightbulb, BriefcaseBusiness, Clock3, Code2, Workflow, Target, Laptop, MapPin, CheckCircle2, CalendarDays } from 'lucide-react';
 import { catalogUrl, courseSlug, interestUrl, contactUrl, API_BASE_URL, COURSE_CATEGORY_LABELS, withUtm } from '../config/app';
+import BrochureRequest from '../components/BrochureRequest';
+import { MATERIALS_ENABLED } from '../services/materials';
 import { formatEditionDate, formatEditionTime, fetchEditions } from '../services/editions';
 
 const modules = [
@@ -145,6 +147,7 @@ function CoursePage(){
 } alt="Professionisti che collaborano e apprendono insieme"/><div className="course-image-label"
       ><Sparkles size={20}/> Impara facendo, in diretta.</div></div>
     </div></section>
+    {MATERIALS_ENABLED && <BrochureRequest key={courseDetails.slug} slug={courseDetails.slug} />}
     <section className="course-metrics" aria-label="Il corso in sintesi"><div className="container course-metrics-grid"><div><Clock3/><strong>{Number.isFinite(totalHours) && totalHours > 0 ? totalHours.toLocaleString("it-IT") : "—"} <small>ore</small></strong><span>Formazione online in diretta</span></div><div><MonitorPlay/><strong>{moduleCount || "—"} <small>moduli</small></strong><span>Programma del corso</span></div><div><Users/><strong>Live <small>con il docente</small></strong><span>Domande, confronto ed esercitazioni</span></div></div></section>
     <section className="section course-overview"><div className="container course-overview-grid"><div className="course-overview-copy"><p className="eyebrow">IL PUNTO DI PARTENZA</p><h2><EditorialTitle value={courseDetails?.overview_title} fallback={courseDetails.title}/></h2><p>{courseDetails?.overview_text || courseDetails.description}</p>{isPilotCourse && <div className="course-benefits"><div><CheckCircle2/><span>Nessun prerequisito tecnico</span></div><div><CheckCircle2/><span>Esercitazioni guidate su attività reali</span></div><div><CheckCircle2/><span>Confronto diretto con il docente</span></div></div>}</div><div className="course-overview-visual"><img src={
   courseDetails?.overview_image
