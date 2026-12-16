@@ -1,4 +1,5 @@
 import { getUtmParameters } from '../config/app';
+import { ACADEMY_PRIVACY_NOTICE_VERSION } from '../config/privacyNotice';
 
 export const MATERIALS_API = '/api/academy/materials';
 export const MATERIALS_ENABLED = import.meta.env.VITE_ACADEMY_MATERIALS_ENABLED === 'true';
@@ -12,7 +13,7 @@ export async function fetchBrochure(slug, { signal, cache } = {}) {
   const brochure = await response.json();
   if (brochure.kind !== 'brochure' || brochure.course_slug !== slug ||
       !safePreview.test(brochure.preview_url) || !brochure.material_key ||
-      !brochure.title || !brochure.version || !brochure.privacy_notice_version ||
+      !brochure.title || !brochure.version || brochure.privacy_notice_version !== ACADEMY_PRIVACY_NOTICE_VERSION ||
       !brochure.marketing_notice_version || !/^\/privacy\/?$/.test(brochure.privacy_notice_url)) {
     return null;
   }

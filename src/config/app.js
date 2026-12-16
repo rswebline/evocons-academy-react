@@ -1,3 +1,5 @@
+import { ACADEMY_PRIVACY_NOTICE_VERSION } from './privacyNotice';
+
 export const UTM_FIELDS = [
   'utm_source',
   'utm_medium',
@@ -116,7 +118,9 @@ export function readCatalogFilters() {
 export const ENROLLMENT_ENABLED = import.meta.env.VITE_ACADEMY_ENROLLMENT_ENABLED === 'true';
 export const API_BASE_URL = (import.meta.env.VITE_ACADEMY_API_BASE_URL || '').replace(/\/$/, '');
 export const PRIVACY_URL = import.meta.env.VITE_ACADEMY_PRIVACY_URL || '';
-export const PRIVACY_VERSION = import.meta.env.VITE_ACADEMY_PRIVACY_VERSION || '';
+export const PRIVACY_VERSION = import.meta.env.VITE_ACADEMY_PRIVACY_VERSION === ACADEMY_PRIVACY_NOTICE_VERSION
+  ? ACADEMY_PRIVACY_NOTICE_VERSION
+  : '';
 
 export const COURSE_CATEGORY_LABELS = {
   base: 'CORSO BASE',

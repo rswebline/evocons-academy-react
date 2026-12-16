@@ -8,6 +8,7 @@
 
 | Sprint | Esito |
 | --- | --- |
+| 4.01 — Scopri il metodo | Accettato il 4 dicembre 2026 da Stefano (PO) e Charlie (SA). Pagina `/metodo/` completata. Reva **PASS** sul commit `87c0b65ff623eeba4a5599a900b6a7e38f882c20`. Tempo di esecuzione **5 minuti e 7 secondi**. Il commit accettato è la baseline incrementale per lo Sprint 4.02. [Registro di esecuzione](sprint-4.01-registro-esecuzione.md) |
 | 3.5b.05 e Sprint 3.5b | Chiusura formale il 4 dicembre 2026. Matrice tecnica approvata dal Solution Architect con 7 PASS su 7 e valutazione funzionale del questionario in preview accettata dal Product Owner. Release di riferimento `9932ed3bd770-1154efe68c1f`. [Matrice](infrastructure/orientation-preview-plan.md#chiusura-tecnica-35b-e-collaudo-browser-35b05) |
 | 3.5b.04 | Gateway preview approvato. Le tre API di orientamento raggiungono Academy TEST e richiedono Basic Auth. [Evidenze e controlli aperti](infrastructure/orientation-preview-plan.md#evidenze-operative-e-controlli-di-rilascio) |
 | 3.5b.03 | Dati TEST e loader amministrativo approvati. Candidata 1.3 draft equivalente alla v1.1, fixture PMI allineata al catalogo e ramo pubblico spento. |
@@ -20,6 +21,17 @@
 | C.03 | Completate le cinque sezioni della pagina Corsi e l'integrazione delle professioni con le API C.02. Il Product Owner ha approvato la release preview `92465570fa50-6a3ac7cc6568`. |
 
 H.06 precede C.03 nella genealogia di `main`. Consulta la [documentazione della pagina Corsi](architecture/catalog-page.md).
+
+## Roadmap approvata · 16 dicembre 2026
+
+1. **Release Consolidation.** Identificare i sorgenti del Commercial Launch e riconciliarli con gli artefatti PROD.
+2. **Commercial Lead Management.** Notifiche interne, conferma Enrollment al prospect e dashboard Directus.
+3. **Metodo, formatori e Academy for Business.** Usare la pagina Metodo già disponibile e completare i contenuti approvati.
+4. **Orientation e AI Literacy Assessment.** Riprendere il gate pubblico di Orientation e definire l’assessment come percorso distinto.
+5. **Career Development.** Evolvere la pagina Sviluppo professionale e il collegamento al catalogo.
+6. **Knowledge Hub.** Consolidare risorse, tassonomia e responsabilità editoriali.
+
+La roadmap registra l’ordine approvato. Le singole iniziative seguono il mandato di avvio applicabile.
 
 ## Iniziative future
 

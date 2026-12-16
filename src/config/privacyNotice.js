@@ -1,0 +1,1 @@
+export const ACADEMY_PRIVACY_NOTICE_VERSION = '1.3';

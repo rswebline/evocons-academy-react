@@ -97,8 +97,8 @@ function MaterialConfirmation({ link }) {
     <article aria-labelledby="material-title">
       <a className="material-brand" href="/">evocons <span>academy</span></a>
       {!MATERIALS_ENABLED || state === 'invalid' ? <>
-        <h1 id="material-title">Link non disponibile</h1>
-        <p>Apri il link ricevuto per email oppure richiedi di nuovo il programma dalla scheda del corso.</p>
+        <h1 id="material-title">Richiedi un nuovo link</h1>
+        <p>Questo link potrebbe essere già stato utilizzato o non essere più valido. Puoi richiedere nuovamente il programma dalla scheda del corso.</p>
         <a className="button button-outline" href="/corsi/">Torna ai corsi</a>
       </> : state === 'downloaded' ? <>
         <h1 id="material-title">Download avviato</h1>

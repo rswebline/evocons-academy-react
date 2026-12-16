@@ -1,6 +1,7 @@
 import React from 'react';
 import { ArrowRight, ArrowUpRight, BookOpen, ChartNoAxesCombined, GraduationCap, Menu, MonitorPlay, Sparkles, Users, X, Lightbulb, BriefcaseBusiness, Clock3, Code2, Workflow, Target, Laptop, MapPin, CheckCircle2, CalendarDays } from 'lucide-react';
 import { withUtm } from '../config/app';
+import { ACADEMY_PRIVACY_NOTICE_VERSION } from '../config/privacyNotice';
 
 function PrivacyPage() {
   React.useEffect(() => {
@@ -15,8 +16,8 @@ function PrivacyPage() {
     </div></section>
     <section className="interest-section"><div className="container">
       <article className="interest-panel" style={{maxWidth: 920, margin: '0 auto', lineHeight: 1.8}}>
-        <p><strong>Versione 1.2 — 2 novembre 2026.</strong></p>
-        <p>Questa informativa descrive il trattamento dei dati personali effettuato durante la navigazione sul sito Evocons Academy e attraverso il modulo di manifestazione d’interesse per i percorsi formativi.</p>
+        <p><strong>Versione {ACADEMY_PRIVACY_NOTICE_VERSION} — 16 dicembre 2026.</strong></p>
+        <p>Questa informativa descrive il trattamento dei dati personali effettuato durante la navigazione sul sito Evocons Academy, attraverso il modulo di manifestazione d’interesse per i percorsi formativi e quando richiedi una brochure.</p>
         <h2>1. Titolare del trattamento</h2>
         <p>EvoCons S.r.l.s.<br/>Via Nicola Coviello, 32 — 00165 Roma (RM)<br/>Email: <a href="mailto:privacy@evocons.it">privacy@evocons.it</a></p>
         <h2>2. Dati trattati</h2>
@@ -42,13 +43,15 @@ function PrivacyPage() {
           Non vengono memorizzati tramite sessionStorage o localStorage
           per questa finalità.
         </p>
+        <p>Se richiedi una brochure, raccogliamo l’indirizzo email, il materiale richiesto, le scelte privacy e marketing e le informazioni tecniche necessarie a registrare la verifica dell’indirizzo e il download. I parametri di campagna ammessi, se presenti, possono essere associati anche alla richiesta della brochure.</p>
         <h2>3. Finalità e basi giuridiche</h2>
         <p><strong>Richieste sui corsi.</strong> Utilizziamo i dati per rispondere alle manifestazioni d’interesse e fornire informazioni sui programmi, sulle modalità di partecipazione e sulle prossime date. La base giuridica è l’articolo 6, paragrafo 1, lettera b), GDPR (misure precontrattuali richieste dall’interessato).</p>
+        <p><strong>Richiesta e download della brochure.</strong> Usiamo l’indirizzo email per inviarti un link valido per 24 ore dalla richiesta. La conferma esplicita dell’indirizzo apre una sessione di accesso temporaneo al materiale, per un massimo di 15 minuti. Il trattamento serve a dare seguito alla richiesta e si fonda sull’articolo 6, paragrafo 1, lettera b), GDPR, per le misure precontrattuali richieste dall’interessato.</p>
         <p><strong>Newsletter e comunicazioni promozionali.</strong> Solo con consenso facoltativo potremo inviare aggiornamenti sui corsi, workshop, eventi e iniziative EvoCons. La base giuridica è l’articolo 6, paragrafo 1, lettera a), GDPR. Il consenso può essere revocato in qualsiasi momento scrivendo a <a href="mailto:privacy@evocons.it">privacy@evocons.it</a>, senza pregiudicare la liceità del trattamento precedente alla revoca.</p>
         <p>
   <strong>Analisi dell'efficacia delle iniziative di comunicazione.</strong>
   {' '}Le informazioni relative alla provenienza delle
-  manifestazioni d'interesse sono utilizzate per valutare
+  manifestazioni d'interesse e delle richieste di brochure sono utilizzate per valutare
   l'efficacia delle campagne informative e promozionali,
   comprendere quali iniziative generano richieste sui
   percorsi formativi e migliorare la comunicazione di EvoCons.
@@ -58,11 +61,15 @@ function PrivacyPage() {
   e proporzionalità rispetto alle finalità perseguite.
 </p>
         <h2>4. Conferimento dei dati</h2>
-        <p>Nome, cognome e indirizzo email sono necessari per gestire la richiesta. Il telefono e il consenso marketing sono facoltativi. La mancata prestazione del consenso marketing non impedisce l’invio della richiesta.</p>
+        <p>Nome, cognome e indirizzo email sono necessari per gestire le manifestazioni d’interesse. Il telefono e il consenso marketing sono facoltativi. La mancata prestazione del consenso marketing non impedisce l’invio della richiesta.</p>
+        <p>Per ricevere la brochure serve l’indirizzo email. La scelta relativa alle comunicazioni promozionali è facoltativa e puoi scaricare il materiale anche lasciandola vuota.</p>
         <h2>5. Modalità e destinatari</h2>
         <p>I dati sono trattati mediante strumenti informatici, con misure tecniche e organizzative appropriate. Le informazioni raccolte dal modulo sono archiviate su infrastruttura Hetzner presso il datacenter di Falkenstein, Germania. I dati delle manifestazioni d’interesse sono gestiti esclusivamente da EvoCons e non sono comunicati ad Accademia Informatica o ad altri partner formativi per loro autonome finalità commerciali. Possono accedervi persone autorizzate da EvoCons e fornitori tecnici che trattano dati per suo conto, nei limiti delle rispettive funzioni e degli accordi applicabili.</p>
+        <p>Per inviare le email di verifica e consegna della brochure utilizziamo il servizio SMTP di Aruba, che riceve l’indirizzo di destinazione e i dati necessari all’invio del messaggio.</p>
         <h2>6. Conservazione</h2>
-        <p>Le manifestazioni d’interesse sono conservate per un massimo di 24 mesi dall’ultima interazione significativa, salvo l’instaurazione di un rapporto contrattuale o ulteriori obblighi applicabili. EvoCons effettua controlli periodici sulle scadenze di conservazione. Alla scadenza del periodo applicabile, i dati sono sottoposti a cancellazione, salvo che sussista un diverso obbligo di conservazione. Per finalità promozionali, il periodo previsto è di massimo 24 mesi dalla raccolta del consenso, salvo revoca anticipata. Le evidenze delle scelte privacy sono conservate per il periodo strettamente necessario a documentare il rispetto degli obblighi e tutelare i diritti coinvolti.</p>
+        <p>Le manifestazioni d’interesse sono conservate per un massimo di 24 mesi dall’ultima interazione significativa, salvo l’instaurazione di un rapporto contrattuale o ulteriori obblighi applicabili. EvoCons effettua controlli periodici sulle scadenze di conservazione. Alla scadenza del periodo applicabile, i dati sono sottoposti a cancellazione, salvo che sussista un diverso obbligo di conservazione. Per finalità promozionali, il periodo previsto è di massimo 24 mesi dalla raccolta del consenso, salvo revoca anticipata.</p>
+        <p>Conserviamo le richieste di brochure con indirizzo non verificato per 30 giorni dalla richiesta della brochure. Conserviamo i dati dei prospect verificati che non hanno espresso il consenso marketing per 12 mesi dalla verifica dell’indirizzo email. I dati trattati per finalità marketing sono conservati per un massimo di 24 mesi dalla raccolta del consenso, con cessazione anticipata in caso di revoca. Se i dati servono anche a una finalità distinta, si applica il periodo previsto per quella finalità.</p>
+        <p>Conserviamo le evidenze del consenso per cinque anni dalla cessazione del trattamento cui il consenso si riferisce, previa verifica della necessità e proporzionalità della conservazione. Manteniamo le altre evidenze delle scelte privacy per il periodo strettamente necessario a documentare il rispetto degli obblighi e tutelare i diritti coinvolti.</p>
         <h2>7. Diritti degli interessati</h2>
         <p>Nei casi previsti dal GDPR, puoi richiedere accesso, rettifica, cancellazione, limitazione, portabilità e opposizione al trattamento. Puoi inoltre revocare il consenso promozionale. Per esercitare i tuoi diritti scrivi a <a href="mailto:privacy@evocons.it">privacy@evocons.it</a>. Puoi proporre reclamo al <a href="https://www.garanteprivacy.it/" target="_blank" rel="noopener noreferrer">Garante per la protezione dei dati personali</a>.</p>
         <h2>8. Decisioni automatizzate</h2>

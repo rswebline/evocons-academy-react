@@ -1,0 +1,7 @@
+# Include at http scope. Populate the referenced file with the verified private PDF UUIDs.
+# One rule per PDF, using its literal UUID and the effective public asset route:
+# ~*^/(?:api/)?assets/UUID(?:/|$) 1;
+map $uri $academy_private_pdf_request {
+    default 0;
+    include /etc/nginx/academy-materials/private-pdf-uuids.map;
+}

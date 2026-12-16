@@ -23,3 +23,19 @@ Evocons Academy usa React 19, Vite 6 e Lucide React. `src/main.jsx` monta `App`;
 **Operativo verificato in 3.5b.04.** La preview protetta serve le letture del catalogo tramite il gateway pubblico e inoltra le sole tre API di orientamento ad Academy TEST. Il candidato sintetico 1.3 è pubblicato in TEST e la v1.1 resta draft amministrativa. Il gateway sostituisce le credenziali del client con una credenziale interna server-side e Directus la verifica insieme al peer fidato. [Runbook preview](../infrastructure/orientation-preview-plan.md)
 
 **Da verificare.** Controlli obbligatori prima del rilascio in produzione. [Matrice](../infrastructure/orientation-preview-plan.md#evidenze-operative-e-controlli-di-rilascio)
+
+
+## Commercial Launch · brochure ed Enrollment
+
+Il candidato collega nove brochure alla scheda corso. `BrochureRequest.jsx` usa i metadati Materials e mostra la CTA quando la versione privacy coincide con `src/config/privacyNotice.js`. La pagina di conferma invia il token solo dopo un gesto esplicito, poi usa il grant di sessione per il recupero del download. `InterestPage.jsx` invia i dati Enrollment con privacy 1.3. La distinzione tra presa visione e scelta marketing appartiene al contratto API.
+
+La configurazione del candidato `academy-commercial-launch-2026-12-16` usa Node 20.14.0, npm 10.7.0 e il lockfile. Dopo `npm ci`, riprodurre gli asset con:
+
+```bash
+VITE_ACADEMY_API_BASE_URL=/api VITE_ACADEMY_MATERIALS_ENABLED=true \
+VITE_ACADEMY_ENROLLMENT_ENABLED=true VITE_ACADEMY_PRIVACY_URL=/privacy/ \
+VITE_ACADEMY_PRIVACY_VERSION=1.3 VITE_ACADEMY_ORIENTATION_ENABLED=false \
+VITE_ACADEMY_UMAMI_MATERIALS_ENABLED=false npm run build
+```
+
+I frammenti Nginx Materials definiscono le route pubbliche autorizzate, separano sessione e scritture dalla cache e prevedono un elenco locale dei PDF privati. La configurazione effettiva comprende il virtual host completo e la lista custodita dall’operatore. Il candidato frontend mantiene Orientation fuori dal perimetro del lancio.
