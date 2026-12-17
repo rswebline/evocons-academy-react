@@ -155,7 +155,7 @@ function InterestPage() {
               {editionId && editionStatus === 'error' && <p className="interest-error" role="alert">Invio disabilitato: edizione non disponibile.</p>}
               {!ENROLLMENT_ENABLED || !PRIVACY_URL || !PRIVACY_VERSION ? <p className="interest-notice" role="status">Modulo in preparazione.</p> : null}
               {error && <p className="interest-error" role="alert">{error}</p>}
-              <button type="submit" className="button button-primary interest-submit" disabled={!ready || !course || status === 'sending'}>{status === 'sending' ? 'Invio in corso…' : 'Invia manifestazione d’interesse'} <ArrowRight size={17}/></button>
+              <button type="submit" className="button button-primary conversion interest-submit" disabled={!ready || !course || status === 'sending'}>{status === 'sending' ? 'Invio in corso…' : 'Invia manifestazione d’interesse'} <ArrowRight size={17}/></button>
             </form>
           </>}
         </div>

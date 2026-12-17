@@ -6,7 +6,7 @@ export default function OrientationLink({ className }) {
   const label = 'Trova il tuo percorso';
 
   return ORIENTATION_ENABLED ? (
-    <a className={className} href={orientationUrl}>{label} <ArrowRight size={17} aria-hidden="true" /></a>
+    <a className={className.includes('home-button-outline') ? className : className + ' conversion'} href={orientationUrl}>{label} <ArrowRight size={17} aria-hidden="true" /></a>
   ) : (
     <button className={className} type="button" disabled title="Orientamento in preparazione" aria-label={label + ' (in preparazione)'}>
       {label} <LockKeyhole size={17} aria-hidden="true" />

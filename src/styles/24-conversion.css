@@ -1,0 +1,101 @@
+:root {
+  --cta-fill: #ffb342;
+  --cta-hover: #ffca70;
+  --cta-ink: #10254d;
+  --cta-blue: #1935b6;
+  scroll-padding-bottom: var(--promo-height, 0px);
+}
+
+:is(.promo, .gift) .conversion {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .6rem;
+  padding: .8rem 1.35rem;
+  font-weight: 750;
+  border-radius: 2rem;
+  text-align: center;
+}
+.conversion svg { flex: none; }
+#root .conversion:not(:disabled) {
+  background: var(--cta-fill);
+  color: var(--cta-ink);
+  border: 1px solid var(--cta-ink);
+  min-height: 44px;
+}
+#root .conversion:not(:disabled):hover { background: var(--cta-hover); }
+#root :is(.conversion, .button, .home-button, .promo button):focus-visible {
+  outline: 3px solid white;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 7px var(--cta-blue);
+}
+
+.promo {
+  position: sticky;
+  bottom: 0;
+  z-index: 15;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 14px 4% calc(14px + env(safe-area-inset-bottom));
+  background: var(--cta-ink);
+  color: white;
+  overflow-wrap: anywhere;
+  max-height: 40dvh;
+  overflow: auto;
+}
+.promo.christmas { background: linear-gradient(110deg, #10254d, #155660); }
+.promo span { display: block; font-size: .94rem; }
+.promo button {
+  display: grid;
+  place-items: center;
+  color: inherit;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  min-width: 44px;
+  min-height: 44px;
+}
+body:has(dialog[open], [aria-modal="true"], form:focus-within, .home-nav.is-open) .promo { display: none; }
+
+.gift { background: linear-gradient(#edf4ff, white); }
+.gift section {
+  width: min(1120px, 90%);
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: 6%;
+  padding: clamp(36px, 6vw, 88px) 0;
+  font-size: clamp(1rem, 1.45vw, 1.24rem);
+  line-height: 1.55;
+}
+.gift section + section { align-items: start; border-top: 1px solid #bccde5; }
+.gift h1 { font-size: clamp(2.4rem, 5vw, 4.7rem); line-height: 1.04; margin: .35em 0; }
+.gift h2 { margin: 0; }
+.gift small { display: block; margin-top: 1rem; }
+.gift a:not(.conversion) { color: var(--cta-blue); text-decoration: underline; }
+.gift-card {
+  display: grid;
+  align-content: space-between;
+  aspect-ratio: 1.65;
+  padding: 8%;
+  color: white;
+  background: radial-gradient(circle at 100% 0, #186672, transparent 70%), var(--cta-ink);
+  border-radius: 1.5rem;
+  box-shadow: 0 18px 36px #10254d30;
+}
+.gift-card svg { color: var(--cta-fill); }
+.gift-card strong { font-size: clamp(2rem, 4vw, 3.8rem); }
+@media (max-width: 760px) {
+  .gift section { grid-template-columns: 1fr; gap: 2rem; }
+  .promo { display: grid; grid-template-columns: 1fr auto; gap: .45rem; }
+  .promo button { grid-area: 1 / 2; }
+  .promo a { grid-column: 1 / -1; }
+  .promo span { display: none; }
+}
+@media (max-height: 450px) {
+  .promo { display: flex; padding-block: 8px; }
+  .promo div { display: none; }
+}

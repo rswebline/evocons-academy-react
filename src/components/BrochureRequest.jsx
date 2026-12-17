@@ -97,7 +97,7 @@ export default function BrochureRequest({ slug }) {
           <h2 id="brochure-banner-title">Il programma in dettaglio</h2>
           <p>Consulta obiettivi formativi, argomenti e competenze del corso.</p>
         </div>
-        <button ref={opener} className="button button-primary" type="button" onClick={open}>
+        <button ref={opener} className="button button-primary conversion" type="button" onClick={open}>
           Scarica il programma <ArrowDownToLine size={17} aria-hidden="true"/>
         </button>
       </div>
@@ -127,7 +127,7 @@ export default function BrochureRequest({ slug }) {
               <label className="brochure-check"><input name="marketing" type="checkbox" />
                 <span>Desidero ricevere aggiornamenti sui corsi e sulle iniziative EvoCons Academy (facoltativo).</span>
               </label>
-              <button className="button button-primary" type="submit">
+              <button className="button button-primary conversion" type="submit">
                 {status === 'sending' ? 'Invio in corso…' : 'Inviami il link'}
               </button>
             </fieldset>

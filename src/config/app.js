@@ -71,8 +71,9 @@ export const careerUrl = withUtm(CAREER_PATH);
 export const methodUrl = withUtm(METHOD_PATH);
 export const orientationUrl = withUtm(ORIENTATION_PATH);
 
+export const isGiftPage = pathname === "/gift-card";
 export const isInnerPage =
-  isCatalogPage || isCoursePage || isInterestPage || isPrivacyPage || isCareerPage || isMethodPage || isOrientationPage;
+  isGiftPage || isCatalogPage || isCoursePage || isInterestPage || isPrivacyPage || isCareerPage || isMethodPage || isOrientationPage;
 export const interestUrl = courseSlug
   ? withUtm(`/manifestazione-interesse?corso=${encodeURIComponent(courseSlug)}`)
   : withUtm('/corsi/');
@@ -129,3 +130,5 @@ export const COURSE_CATEGORY_LABELS = {
   'micro-course': 'CORSO BASE', // Compatibilità durante l'aggiornamento Directus
   specialization: 'PROFESSIONAL' // Compatibilità durante l'aggiornamento Directus
 };
+
+export const PROMOTIONS_URL = API_BASE_URL + '/academy/promotions';

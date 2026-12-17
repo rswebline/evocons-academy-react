@@ -1,5 +1,5 @@
 import React from 'react';
-import { catalogUrl } from '../../config/app';
+import { catalogUrl, ORIENTATION_ENABLED } from '../../config/app';
 import { Building2, ChartNoAxesColumnIncreasing, GraduationCap } from 'lucide-react';
 import heroPhoto from '../../assets/images/academy-hero.webp';
 import OrientationLink from './OrientationLink';
@@ -22,7 +22,7 @@ export default function HomeHero() {
         </p>
         <div className="academy-hero-actions">
           <OrientationLink className="home-button home-button-primary" />
-          <a className="home-button home-button-outline" href={catalogUrl()}>Scopri i corsi</a>
+          <a className={ORIENTATION_ENABLED ? 'home-button home-button-outline' : 'home-button home-button-primary conversion'} href={catalogUrl()}>Scopri i corsi</a>
         </div>
         <ul className="academy-hero-highlights" aria-label="Caratteristiche della formazione">
           {highlights.map(([Icon, firstLine, secondLine]) => (

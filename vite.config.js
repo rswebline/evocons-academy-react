@@ -57,7 +57,7 @@ export default defineConfig(({ isPreview }) => ({
           )
       },
 
-      '^/api/academy/job-(families|roles)([?].*)?$': {
+      '^/api/academy/(job-(families|roles)|promotions)([?].*)?$': {
         target: directusTarget,
         changeOrigin: true,
         rewrite: path => path.replace(/^\/api\/academy\//, '/academy-catalog/')

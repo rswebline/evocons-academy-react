@@ -1,3 +1,5 @@
+import { isGiftPage } from './config/app';
+import { GiftPage, PromotionBar } from './components/Promotions';
 import React from 'react';
 import Header from './components/Header';
 import Footer from './components/Footer';
@@ -24,7 +26,7 @@ function App() {
 
   if (legacyCatalog) return null;
 
-  const page = isCareerPage
+  const page = isGiftPage ? <GiftPage /> : isCareerPage
     ? <CareerPage />
     : isMethodPage
       ? <MethodPage />
@@ -40,7 +42,7 @@ function App() {
                 ? <CatalogPage />
                 : <Home />;
 
-  return <><Header />{page}<Footer /></>;
+  return <><Header />{page}<Footer />{pathname === '/' && <PromotionBar />}</>;
 }
 
 export default App;
