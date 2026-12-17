@@ -47,6 +47,11 @@ export default defineConfig(({ isPreview }) => ({
     cors: false,
 
     proxy: {
+      '^/api/academy/assessment/(start|complete)$': {
+        target: directusTarget,
+        changeOrigin: true,
+        rewrite: path => path.replace('/api/academy/assessment/', '/academy-assessment/')
+      },
       '/api/academy/courses': {
         target: directusTarget,
         changeOrigin: true,

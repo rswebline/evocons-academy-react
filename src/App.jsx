@@ -1,4 +1,5 @@
-import { isGiftPage } from './config/app';
+import AssessmentPage from './pages/AssessmentPage';
+import { isAssessmentPage, isGiftPage } from './config/app';
 import { GiftPage, PromotionBar } from './components/Promotions';
 import React from 'react';
 import Header from './components/Header';
@@ -26,7 +27,7 @@ function App() {
 
   if (legacyCatalog) return null;
 
-  const page = isGiftPage ? <GiftPage /> : isCareerPage
+  const page = isAssessmentPage ? <AssessmentPage /> : isGiftPage ? <GiftPage /> : isCareerPage
     ? <CareerPage />
     : isMethodPage
       ? <MethodPage />

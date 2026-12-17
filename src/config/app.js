@@ -72,7 +72,10 @@ export const methodUrl = withUtm(METHOD_PATH);
 export const orientationUrl = withUtm(ORIENTATION_PATH);
 
 export const isGiftPage = pathname === "/gift-card";
-export const isInnerPage =
+export const assessmentPath = '/ai-literacy-assessment/';
+export const isAssessmentPage = pathname === assessmentPath.slice(0, -1);
+export const assessmentApi = '/api/academy/assessment';
+export const isInnerPage = isAssessmentPage ||
   isGiftPage || isCatalogPage || isCoursePage || isInterestPage || isPrivacyPage || isCareerPage || isMethodPage || isOrientationPage;
 export const interestUrl = courseSlug
   ? withUtm(`/manifestazione-interesse?corso=${encodeURIComponent(courseSlug)}`)

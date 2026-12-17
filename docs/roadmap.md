@@ -1,5 +1,9 @@
 # Roadmap Evocons Academy
 
+## Sprint 4.05 · AI Literacy Assessment v1.0
+
+In collaudo locale. CTA e pagina `/ai-literacy-assessment/`, questionario gratuito di 24 domande, profilo su sei dimensioni, suggerimenti dal catalogo e PDF generato nel browser. Prima del rilascio verificare gateway, statistiche aggregate, informativa e log su TEST con autorizzazione.
+
 ## Release concluse
 
 - **Academy 2.0 — Homepage e Catalogo.** Chiusa il 2 dicembre 2026 dopo il collaudo di produzione del commit `42e6e92b15c1a46633b89be46ca16e624485fc69`. [Documentazione di rilascio](releases/academy-2.0.md)
