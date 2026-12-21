@@ -2,7 +2,7 @@
 
 ## Sprint 4.05 · AI Literacy Assessment v1.0
 
-In collaudo locale. CTA e pagina `/ai-literacy-assessment/`, questionario gratuito di 24 domande, profilo su sei dimensioni, suggerimenti dal catalogo e PDF generato nel browser. Prima del rilascio verificare gateway, statistiche aggregate, informativa e log su TEST con autorizzazione.
+Consolidato il 21 dicembre 2026, in attesa di autorizzazione SA al rilascio. CTA e pagina `/ai-literacy-assessment/`, questionario gratuito di 24 domande, profilo su sei dimensioni, suggerimenti dal catalogo e PDF generato nel browser. Supplemento privacy 1.0 approvato da PO e SA. Cancellazione automatica con finestra di 36 mesi UTC. Prova concorrente MySQL/InnoDB superata su TEST secondo il PO, con 19 contatori corretti. Prossimi passi autorizzati separatamente dal SA: aggiornare TEST, verificare la cancellazione e il ripristino delle brochure, poi promuovere lo stesso pacchetto in PROD.
 
 ## Release concluse
 
@@ -57,7 +57,7 @@ Perimetro, priorità e date delle iniziative seguenti saranno definiti con Produ
 Orientation e Materials devono essere entrambi attivi in fase di compilazione. Nel contesto PROD già configurato, conservando URL privacy, impostazioni Enrollment e gli altri valori approvati, usare:
 
 ```sh
-VITE_ACADEMY_ORIENTATION_ENABLED=true VITE_ACADEMY_MATERIALS_ENABLED=true VITE_ACADEMY_API_BASE_URL=/api VITE_ACADEMY_PRIVACY_VERSION=1.3 npm run build
+bash scripts/build-sprint-405.sh
 ```
 
 I due flag richiedono la stringa esatta true. Il flag Umami non abilita Materials. La configurazione successiva sul server non modifica il bundle già compilato. Verificare anche la pipeline che esegue npm run build durante il rilascio. Il supplemento Assessment 1.0 non sostituisce la versione 1.3 dei moduli.

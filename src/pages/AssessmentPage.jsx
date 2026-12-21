@@ -85,6 +85,7 @@ export default function AssessmentPage() {
       const data = await response.json();
       if (quiz) {
         if (data.version !== quiz.version || data.dimensions?.length !== 6) throw new Error();
+        setAnswers({});
         setResult(data);
       } else {
         if (!data.token || data.questions?.length !== 24) throw new Error();
