@@ -122,7 +122,7 @@ export default function AssessmentPage() {
             {Object.entries(segments).map(([id, label]) => <option key={id} value={id}>{label}</option>)}
           </select>
         </label>
-        <p>Il contesto serve solo alle statistiche aggregate e non incide sul risultato. Le risposte vengono inviate al server per calcolare il profilo e non sono conservate nelle statistiche. <a href="/privacy/">Informativa privacy</a></p>
+        <p>Il contesto serve solo alle statistiche aggregate e non incide sul risultato. Le risposte vengono inviate al server per calcolare il profilo e non sono conservate nelle statistiche. <a href="/privacy/#assessment">Informativa privacy sull’Assessment</a></p>
         <button className="button button-primary" onClick={submit} disabled={busy}>{busy ? 'Attendi…' : 'Inizia'}</button>
       </>}
       {error && <p role="alert" className="orientation-error">{error}</p>}

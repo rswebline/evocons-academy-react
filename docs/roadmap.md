@@ -51,3 +51,13 @@ Perimetro, priorità e date delle iniziative seguenti saranno definiti con Produ
 | Evocons CRM | Gestione centralizzata di lead e clienti. Definire titolarità, finalità, accessi, conservazione e migrazione delle manifestazioni di interesse. |
 | Evocons Editorial Agent | Automazione editoriale con supervisione umana. Definire le fasi in cui l'agente prepara il contenuto e quelle in cui un revisore approva o pubblica. |
 | Integrazione reciproca evocons.it e academy.evocons.it | Collegamenti coordinati tra le piattaforme, con voci di navigazione e convenzioni di attribuzione condivise. Il collegamento Academy → Evocons introdotto in H.05 precede l'intervento sul sito corporate. |
+
+### Sprint 4.05 · Build PROD
+
+Orientation e Materials devono essere entrambi attivi in fase di compilazione. Nel contesto PROD già configurato, conservando URL privacy, impostazioni Enrollment e gli altri valori approvati, usare:
+
+```sh
+VITE_ACADEMY_ORIENTATION_ENABLED=true VITE_ACADEMY_MATERIALS_ENABLED=true VITE_ACADEMY_API_BASE_URL=/api VITE_ACADEMY_PRIVACY_VERSION=1.3 npm run build
+```
+
+I due flag richiedono la stringa esatta true. Il flag Umami non abilita Materials. La configurazione successiva sul server non modifica il bundle già compilato. Verificare anche la pipeline che esegue npm run build durante il rilascio. Il supplemento Assessment 1.0 non sostituisce la versione 1.3 dei moduli.
