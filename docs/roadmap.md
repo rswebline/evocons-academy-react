@@ -1,8 +1,14 @@
 # Roadmap Evocons Academy
 
-## Sprint 4.05 · AI Literacy Assessment v1.0
+## Roadmap approvata dal Product Owner · 22 dicembre 2026
 
-Consolidato il 21 dicembre 2026, in attesa di autorizzazione SA al rilascio. CTA e pagina `/ai-literacy-assessment/`, questionario gratuito di 24 domande, profilo su sei dimensioni, suggerimenti dal catalogo e PDF generato nel browser. Supplemento privacy 1.0 approvato da PO e SA. Cancellazione automatica con finestra di 36 mesi UTC. Prova concorrente MySQL/InnoDB superata su TEST secondo il PO, con 19 contatori corretti. Prossimi passi autorizzati separatamente dal SA: aggiornare TEST, verificare la cancellazione e il ripristino delle brochure, poi promuovere lo stesso pacchetto in PROD.
+| Sprint | Obiettivo | Perimetro approvato |
+| --- | --- | --- |
+| 4.06 | Academy for Business & Contatti | Realizzare la pagina Aziende e la pagina Contatti Academy. Riallineare le CTA alle nuove destinazioni. |
+| 4.07 | Area Risorse | Realizzare l’Area Risorse di Academy. |
+| 4.08 | Consolidamento e chiusura | Consolidare Academy e chiudere la milestone. |
+
+**Milestone successiva · Rivisitazione di evocons.it.** Valorizzare anche l’offerta Academy B2C sul sito istituzionale. Il [backlog di evocons.it](backlog-evocons-it.md) registra il problema del box LinkedIn non cliccabile.
 
 ## Release concluse
 
@@ -12,6 +18,7 @@ Consolidato il 21 dicembre 2026, in attesa di autorizzazione SA al rilascio. CTA
 
 | Sprint | Esito |
 | --- | --- |
+| 4.05 — AI Literacy Assessment 1.0 | Chiuso il 22 dicembre 2026 con approvazione del Solution Architect e pubblicazione in TEST e PROD. Collaudo funzionale positivo e nove brochure su nove verificate in PROD. Revisioni GitHub main React `c13fe49` e API `1a3fc77`. [Registro di chiusura](releases/sprint-4.05.md) |
 | 4.01 — Scopri il metodo | Accettato il 4 dicembre 2026 da Stefano (PO) e Charlie (SA). Pagina `/metodo/` completata. Reva **PASS** sul commit `87c0b65ff623eeba4a5599a900b6a7e38f882c20`. Tempo di esecuzione **5 minuti e 7 secondi**. Il commit accettato è la baseline incrementale per lo Sprint 4.02. [Registro di esecuzione](sprint-4.01-registro-esecuzione.md) |
 | 3.5b.05 e Sprint 3.5b | Chiusura formale il 4 dicembre 2026. Matrice tecnica approvata dal Solution Architect con 7 PASS su 7 e valutazione funzionale del questionario in preview accettata dal Product Owner. Release di riferimento `9932ed3bd770-1154efe68c1f`. [Matrice](infrastructure/orientation-preview-plan.md#chiusura-tecnica-35b-e-collaudo-browser-35b05) |
 | 3.5b.04 | Gateway preview approvato. Le tre API di orientamento raggiungono Academy TEST e richiedono Basic Auth. [Evidenze e controlli aperti](infrastructure/orientation-preview-plan.md#evidenze-operative-e-controlli-di-rilascio) |
@@ -26,22 +33,11 @@ Consolidato il 21 dicembre 2026, in attesa di autorizzazione SA al rilascio. CTA
 
 H.06 precede C.03 nella genealogia di `main`. Consulta la [documentazione della pagina Corsi](architecture/catalog-page.md).
 
-## Roadmap approvata · 16 dicembre 2026
+## Pianificazione precedente · 16 dicembre 2026
 
-1. **Release Consolidation.** Identificare i sorgenti del Commercial Launch e riconciliarli con gli artefatti PROD.
-2. **Commercial Lead Management.** Notifiche interne, conferma Enrollment al prospect e dashboard Directus.
-3. **Metodo, formatori e Academy for Business.** Usare la pagina Metodo già disponibile e completare i contenuti approvati.
-4. **Orientation e AI Literacy Assessment.** Riprendere il gate pubblico di Orientation e definire l’assessment come percorso distinto.
-5. **Career Development.** Evolvere la pagina Sviluppo professionale e il collegamento al catalogo.
-6. **Knowledge Hub.** Consolidare risorse, tassonomia e responsabilità editoriali.
+La sequenza del 22 dicembre sostituisce le priorità del 16 dicembre. La [roadmap precedente](https://github.com/rswebline/evocons-academy-react/blob/c13fe49/docs/roadmap.md) conserva le iniziative allora previste.
 
-La roadmap registra l’ordine approvato. Le singole iniziative seguono il mandato di avvio applicabile.
-
-## Iniziative future
-
-La 3.5b.01 ha definito le destinazioni della preview. [Decisioni e contratto](architecture/api-contract.md#integrazione-frontend-35b01-e-35b02)
-
-**Sprint 3.5c da avviare.** Il nuovo modello operativo multi-agent richiede l’approvazione del Solution Architect e del Product Owner. La [checklist 3.5c](infrastructure/orientation-preview-plan.md#controlli-trasferiti-alla-35c) raccoglie i controlli editoriali, funzionali, algoritmici e di sicurezza obbligatori prima del rilascio.
+## Altre iniziative senza sprint assegnato
 
 Perimetro, priorità e date delle iniziative seguenti saranno definiti con Product Owner e Solution Architect.
 
@@ -51,13 +47,3 @@ Perimetro, priorità e date delle iniziative seguenti saranno definiti con Produ
 | Evocons CRM | Gestione centralizzata di lead e clienti. Definire titolarità, finalità, accessi, conservazione e migrazione delle manifestazioni di interesse. |
 | Evocons Editorial Agent | Automazione editoriale con supervisione umana. Definire le fasi in cui l'agente prepara il contenuto e quelle in cui un revisore approva o pubblica. |
 | Integrazione reciproca evocons.it e academy.evocons.it | Collegamenti coordinati tra le piattaforme, con voci di navigazione e convenzioni di attribuzione condivise. Il collegamento Academy → Evocons introdotto in H.05 precede l'intervento sul sito corporate. |
-
-### Sprint 4.05 · Build PROD
-
-Orientation e Materials devono essere entrambi attivi in fase di compilazione. Nel contesto PROD già configurato, conservando URL privacy, impostazioni Enrollment e gli altri valori approvati, usare:
-
-```sh
-bash scripts/build-sprint-405.sh
-```
-
-I due flag richiedono la stringa esatta true. Il flag Umami non abilita Materials. La configurazione successiva sul server non modifica il bundle già compilato. Verificare anche la pipeline che esegue npm run build durante il rilascio. Il supplemento Assessment 1.0 non sostituisce la versione 1.3 dei moduli.
