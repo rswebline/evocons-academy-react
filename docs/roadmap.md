@@ -4,7 +4,6 @@
 
 | Sprint | Obiettivo | Perimetro approvato |
 | --- | --- | --- |
-| 4.06 | Academy for Business & Contatti | Realizzare la pagina Aziende e la pagina Contatti Academy. Riallineare le CTA alle nuove destinazioni. |
 | 4.07 | Area Risorse | Realizzare l’Area Risorse di Academy. |
 | 4.08 | Consolidamento e chiusura | Consolidare Academy e chiudere la milestone. |
 
@@ -18,6 +17,7 @@
 
 | Sprint | Esito |
 | --- | --- |
+| 4.06 — Academy for Business & Contatti | Completato il 23 dicembre 2026. Validazione PO–SA positiva in TEST e PROD per Academy-4.06-r2. React `4b5204a` consolidato su main. [Registro di chiusura](releases/sprint-4.06.md) |
 | 4.05 — AI Literacy Assessment 1.0 | Chiuso il 22 dicembre 2026 con approvazione del Solution Architect e pubblicazione in TEST e PROD. Collaudo funzionale positivo e nove brochure su nove verificate in PROD. Revisioni GitHub main React `c13fe49` e API `1a3fc77`. [Registro di chiusura](releases/sprint-4.05.md) |
 | 4.01 — Scopri il metodo | Accettato il 4 dicembre 2026 da Stefano (PO) e Charlie (SA). Pagina `/metodo/` completata. Reva **PASS** sul commit `87c0b65ff623eeba4a5599a900b6a7e38f882c20`. Tempo di esecuzione **5 minuti e 7 secondi**. Il commit accettato è la baseline incrementale per lo Sprint 4.02. [Registro di esecuzione](sprint-4.01-registro-esecuzione.md) |
 | 3.5b.05 e Sprint 3.5b | Chiusura formale il 4 dicembre 2026. Matrice tecnica approvata dal Solution Architect con 7 PASS su 7 e valutazione funzionale del questionario in preview accettata dal Product Owner. Release di riferimento `9932ed3bd770-1154efe68c1f`. [Matrice](infrastructure/orientation-preview-plan.md#chiusura-tecnica-35b-e-collaudo-browser-35b05) |
