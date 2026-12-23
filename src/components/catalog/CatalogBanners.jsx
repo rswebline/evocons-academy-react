@@ -1,6 +1,6 @@
 import React from 'react';
 import { ArrowRight, CheckCircle2, LockKeyhole, MessageCircle, Target, UserRound } from 'lucide-react';
-import { contactUrl, ORIENTATION_ENABLED, withEvoconsUtm } from '../../config/app';
+import { contactUrl, ORIENTATION_ENABLED } from '../../config/app';
 import OrientationLink from '../home/OrientationLink';
 import heroPhoto from '../../assets/images/academy-catalog-hero.webp';
 import advisorPhoto from '../../assets/images/academy-catalog-advisor.webp';
@@ -67,7 +67,7 @@ export function CatalogFirstSteps() {
         <p>Confrontati con noi per individuare il percorso più coerente con le tue esigenze e aspirazioni professionali.</p>
         <ul>{firstSteps.map(step => <li key={step}><CheckCircle2 size={18} aria-hidden="true" /> {step}</li>)}</ul>
         <div className="catalog-actions">
-          <a className="home-button home-button-primary" href={withEvoconsUtm(contactUrl)} referrerPolicy="no-referrer"><MessageCircle size={17} aria-hidden="true" /> Parla con noi</a>
+          <a className="home-button home-button-primary" href={contactUrl} referrerPolicy="no-referrer"><MessageCircle size={17} aria-hidden="true" /> Parla con noi</a>
           <OrientationLink className="home-button home-button-outline catalog-light-button" />
         </div>
       </div>

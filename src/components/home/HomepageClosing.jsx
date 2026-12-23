@@ -1,6 +1,6 @@
 import React from 'react';
 import { MessageCircle } from 'lucide-react';
-import { contactUrl, withEvoconsUtm } from '../../config/app';
+import { contactUrl } from '../../config/app';
 import OrientationLink from './OrientationLink';
 
 export default function HomepageClosing() {
@@ -11,7 +11,7 @@ export default function HomepageClosing() {
         <p>Scopri il percorso più adatto a te e trasforma le tue competenze in opportunità reali.</p>
         <div className="academy-home-closing-actions">
           <OrientationLink className="home-button home-button-primary academy-home-closing-orientation" />
-          <a className="home-button academy-home-closing-contact" href={withEvoconsUtm(contactUrl)} referrerPolicy="no-referrer">
+          <a className="home-button academy-home-closing-contact" href={contactUrl} referrerPolicy="no-referrer">
             <MessageCircle size={17} aria-hidden="true" /> Parla con noi
           </a>
         </div>

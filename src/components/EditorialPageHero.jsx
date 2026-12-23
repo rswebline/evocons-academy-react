@@ -15,7 +15,7 @@ export default function EditorialPageHero({ titleId, title, breadcrumb, image, p
           </nav>
           <h1 id={titleId}>{title}</h1>
           {children}
-          <p className="method-hero-principles">{principles}</p>
+          {principles && <p className="method-hero-principles">{principles}</p>}
         </div>
         <img src={image} alt="" className="method-hero-image" fetchPriority="high" />
       </div>

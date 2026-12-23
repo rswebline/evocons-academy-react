@@ -1,0 +1,29 @@
+.contacts { background: linear-gradient(#eaf3ff,#fff); padding-block: clamp(28px,4vw,60px); }
+.contacts .academy-home-container { max-width: 1140px; }
+.contacts h1 { margin: 28px 0 36px; font-size: clamp(2.35rem,4.65vw,4.6rem); letter-spacing: -.05em; line-height: 1.04; }
+.contacts h1 span, .contacts a:not(.home-button), .contacts aside button { color: var(--method-blue); }
+.contacts nav a, .contacts aside a { text-decoration: underline; text-underline-offset: 4px; }
+.contact-grid { display: grid; grid-template-columns: minmax(0,1.8fr) minmax(300px,1fr); gap: 26px; }
+.contact-grid section, .contact-grid aside { border: 1px solid var(--method-line); border-radius: 20px; background: white; padding: clamp(20px,3vw,40px); }
+.contact-choice { display: grid; grid-template-columns: 1fr 1.35fr; gap: 10px; }
+.contacts button, .contacts aside a { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font: inherit; font-weight: 700; }
+.contacts button { background: transparent; padding: 0; border: 0; cursor: pointer; }
+.contact-choice button { border-radius: 12px; padding: 12px; justify-content: center; color: var(--method-text); border: 1px solid #93aac8; }
+.contact-choice button[aria-pressed=true], .contact-choice button:hover { color: var(--method-blue); background: #edf4ff; border-color: currentColor; }
+.contact-choice button[aria-pressed=true] { box-shadow: inset 0 0 0 1px currentColor; }
+.contacts h2 { font-size: clamp(1.55rem,2.3vw,2.125rem); }
+.contact-message h2 { margin: 30px 0 14px; }
+.contact-message p { margin-bottom: 20px; }
+.contacts small { display: block; font-size: .92rem; color: var(--method-text); line-height: 1.45; margin-top: 12px; }
+.contacts aside { display: flex; align-items: flex-start; flex-direction: column; }
+.contacts aside strong { font-size: 1.2rem; margin-top: 24px; user-select: all; }
+.contacts aside small { width: 100%; border-bottom: 1px solid var(--method-line); padding-bottom: 16px; margin: 0 0 16px; }
+.contacts nav:last-child { display: flex; flex-wrap: wrap; gap: 18px 36px; margin-top: 32px; font-weight: 700; }
+@media (max-width: 850px) {
+  .contact-grid { grid-template-columns: minmax(0,1fr); gap: 16px; }
+}
+@media (max-width: 560px) {
+  .contact-choice { grid-template-columns: 1fr; }
+  .contacts h1 { margin: 20px 0; }
+  .contact-message h2 { margin-top: 20px; }
+}

@@ -75,12 +75,20 @@ export const isGiftPage = pathname === "/gift-card";
 export const assessmentPath = '/ai-literacy-assessment/';
 export const isAssessmentPage = pathname === assessmentPath.slice(0, -1);
 export const assessmentApi = '/api/academy/assessment';
-export const isInnerPage = isAssessmentPage ||
+const BUSINESS_PATH = '/aziende/';
+const CONTACT_PATH = '/contatti/';
+export const isBusinessPage = pathname === BUSINESS_PATH.slice(0, -1);
+export const isContactPage = pathname === CONTACT_PATH.slice(0, -1);
+export const businessUrl = withUtm(BUSINESS_PATH);
+export const contactUrl = withUtm(CONTACT_PATH);
+export const companyContactUrl = withUtm(CONTACT_PATH + '?tipo=azienda' +
+  (courseSlug ? '&corso=' + encodeURIComponent(courseSlug) : ''));
+export const linkedInUrl = 'https://it.linkedin.com/company/evocons';
+export const isInnerPage = isBusinessPage || isContactPage || isAssessmentPage ||
   isGiftPage || isCatalogPage || isCoursePage || isInterestPage || isPrivacyPage || isCareerPage || isMethodPage || isOrientationPage;
 export const interestUrl = courseSlug
   ? withUtm(`/manifestazione-interesse?corso=${encodeURIComponent(courseSlug)}`)
   : withUtm('/corsi/');
-export const contactUrl = 'https://www.evocons.it/contatti';
 export const evoconsUrl = 'https://www.evocons.it/';
 
 const evoconsUtmValues = {
@@ -89,7 +97,7 @@ const evoconsUtmValues = {
 };
 
 export function withEvoconsUtm(url) {
-  if (url !== evoconsUrl && url !== contactUrl) return url;
+  if (url !== evoconsUrl) return url;
 
   const target = new URL(url);
   const attribution = getUtmParameters();

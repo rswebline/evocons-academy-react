@@ -1,6 +1,6 @@
 import React from 'react';
 import { ArrowUpRight, Linkedin } from 'lucide-react';
-import { careerUrl, catalogUrl, contactUrl, evoconsUrl, isCareerPage, isInnerPage, isMethodPage, methodUrl, orientationUrl, ORIENTATION_ENABLED, withEvoconsUtm, withUtm } from '../config/app';
+import { businessUrl, isBusinessPage, isContactPage, linkedInUrl, careerUrl, catalogUrl, contactUrl, evoconsUrl, isCareerPage, isInnerPage, isMethodPage, methodUrl, orientationUrl, ORIENTATION_ENABLED, withEvoconsUtm, withUtm } from '../config/app';
 
 const footerGroups = [
   {
@@ -18,7 +18,7 @@ const footerGroups = [
       { label: 'Orientamento', orientation: true },
       { label: 'AI Literacy Assessment', anchor: 'assessment' },
       { label: 'Sviluppo professionale', pageUrl: careerUrl, current: isCareerPage },
-      { label: 'Per le aziende', anchor: 'aziende' },
+      { label: 'Per le aziende', pageUrl: businessUrl, current: isBusinessPage },
     ],
   },
   {
@@ -36,17 +36,16 @@ const footerGroups = [
       { label: 'Chi siamo', anchor: 'perche-academy' },
       { label: 'Il metodo', pageUrl: methodUrl, current: isMethodPage },
       { label: 'I formatori', anchor: 'formatori' },
-      { label: 'Contatti', external: contactUrl },
+      { label: 'Contatti', pageUrl: contactUrl, current: isContactPage },
     ],
   },
 ];
 
-function FooterLink({ label, discipline, anchor, pageUrl, current, orientation, external }) {
+function FooterLink({ label, discipline, anchor, pageUrl, current, orientation }) {
   if (discipline) return <a href={catalogUrl(discipline)}>{label}</a>;
   if (pageUrl) return <a href={pageUrl} aria-current={current ? 'page' : undefined}>{label}</a>;
   if (anchor) return <a href={isInnerPage ? withUtm(`/#${anchor}`) : `#${anchor}`}>{label}</a>;
   if (orientation && ORIENTATION_ENABLED) return <a href={orientationUrl}>{label}</a>;
-  if (external) return <a href={withEvoconsUtm(external)} referrerPolicy="no-referrer">{label}</a>;
 
   return <span className="footer-link-unavailable" aria-disabled="true">{label} <small>In preparazione</small></span>;
 }
@@ -61,7 +60,7 @@ export default function Footer() {
           </a>
           <p>Formazione sulle competenze digitali per persone e aziende.</p>
           <p className="footer-online">Online, ovunque tu sia.</p>
-          <a className="footer-social" href="https://it.linkedin.com/company/evocons" aria-label="EvoCons su LinkedIn" referrerPolicy="no-referrer">
+          <a className="footer-social" href={linkedInUrl} aria-label="EvoCons su LinkedIn" referrerPolicy="no-referrer">
             <Linkedin size={19} aria-hidden="true" />
           </a>
           <p className="footer-ecosystem">Evocons Academy è parte dell’ecosistema Evocons.</p>

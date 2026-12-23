@@ -1,12 +1,12 @@
 import React from 'react';
 import { Layers, TrendingUp, Users } from 'lucide-react';
 import businessPhoto from '../../assets/images/academy-business.webp';
-import UnavailableHomeAction from './UnavailableHomeAction';
+import { businessUrl } from '../../config/app';
 
 const benefits = [
-  { text: 'Percorsi personalizzati per team e ruoli.', Icon: Users },
-  { text: 'Assessment e analisi dei fabbisogni.', Icon: Layers },
-  { text: 'Accompagnamento alla trasformazione.', Icon: TrendingUp },
+  { text: 'Assessment e scelta dei corsi.', Icon: Users },
+  { text: 'Formazione a catalogo nel contesto aziendale.', Icon: Layers },
+  { text: 'Applicazione e verifica dei risultati.', Icon: TrendingUp },
 ];
 
 export default function AcademyBusiness() {
@@ -17,9 +17,9 @@ export default function AcademyBusiness() {
         <div>
           <p className="academy-home-eyebrow">Academy for Business</p>
           <h2 className="academy-pathways-title" id="academy-business-title">Le stesse competenze,<br /> un valore per la tua azienda.</h2>
-          <p className="academy-pathways-intro">Percorsi formativi, assessment e progetti su misura per sviluppare le competenze del tuo team e accompagnare la trasformazione digitale della tua organizzazione.</p>
+          <p className="academy-pathways-intro">Scegli i percorsi del catalogo Academy per il tuo team. Portiamo in aula esempi ed esercitazioni legati ai ruoli, ai processi e agli strumenti della tua azienda.</p>
           <div className="academy-learning-action">
-            <UnavailableHomeAction>Scopri le soluzioni per le aziende</UnavailableHomeAction>
+            <a className="home-button home-button-primary" href={businessUrl}>Scopri le soluzioni per le aziende</a>
           </div>
         </div>
         <ul className="academy-business-benefits">

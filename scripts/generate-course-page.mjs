@@ -78,3 +78,17 @@ await generate({
   description: 'Scopri come costruire il tuo percorso professionale con EvoCons Academy, dalla consapevolezza digitale alla competenza applicativa e alla specializzazione.',
   pageType: 'WebPage',
 });
+
+await generate({
+  route: '/aziende/',
+  title: 'Academy for Business | EvoCons Academy',
+  description: 'Scegli i corsi per il tuo team e applica le competenze ai processi e agli strumenti della tua azienda.',
+  pageType: 'WebPage',
+});
+
+await generate({
+  route: '/contatti/',
+  title: 'Contatti | EvoCons Academy',
+  description: 'Scrivi a EvoCons Academy per informazioni sui percorsi del catalogo e sulla formazione per la tua azienda.',
+  pageType: 'ContactPage',
+});
