@@ -96,7 +96,7 @@ export default function ContactPage() {
           <strong>{address}</strong>
           <button type="button" onClick={copyAddress}><Copy size={17} aria-hidden="true" />Copia indirizzo</button>
           <small role="status">{feedback}</small>
-          <a href={linkedInUrl}><Linkedin size={19} aria-hidden="true" />EvoCons su LinkedIn</a>
+          <a href={linkedInUrl} target="_blank" rel="noopener noreferrer"><Linkedin size={19} aria-hidden="true" />EvoCons su LinkedIn</a>
           <a href={withUtm('/privacy/')}>Informativa privacy Academy</a>
         </aside>
       </div>

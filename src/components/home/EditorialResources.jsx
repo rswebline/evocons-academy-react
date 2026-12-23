@@ -41,7 +41,7 @@ export default function EditorialResources() {
         <ul className="academy-resources-cards">
           {resources.map(({ discipline, title, url, image }) => (
             <li key={discipline}>
-              <a className="academy-resource-card" href={url}>
+              <a className="academy-resource-card" href={url} target="_blank" rel="noopener noreferrer">
                 <img src={image} alt="" loading="lazy" decoding="async" />
                 <div className="academy-resource-copy">
                   <p className="academy-resource-discipline">{discipline}</p>

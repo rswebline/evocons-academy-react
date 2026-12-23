@@ -60,7 +60,7 @@ export default function Footer() {
           </a>
           <p>Formazione sulle competenze digitali per persone e aziende.</p>
           <p className="footer-online">Online, ovunque tu sia.</p>
-          <a className="footer-social" href={linkedInUrl} aria-label="EvoCons su LinkedIn" referrerPolicy="no-referrer">
+          <a className="footer-social" href={linkedInUrl} target="_blank" rel="noopener noreferrer" aria-label="EvoCons su LinkedIn" referrerPolicy="no-referrer">
             <Linkedin size={19} aria-hidden="true" />
           </a>
           <p className="footer-ecosystem">Evocons Academy è parte dell’ecosistema Evocons.</p>
